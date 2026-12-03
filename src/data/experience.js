@@ -1,5 +1,16 @@
 export const experience = [
   {
+    role: "Co-Founder & Technical Lead",
+    company: "SchoolOS AI · Lahore",
+    period: "Aug 2026 — Present",
+    bullets: [
+      "Co-founded SchoolOS AI, a school management platform for private schools in Pakistan, and lead its product and technical work.",
+      "Designed and built admissions, attendance with fingerprint devices, timetable, class diary, fees and challans in PKR, expenses, results, notices, and parent and student portals.",
+      "Built the SchoolOS assistant, an AI helper for owners, principals, accountants and teachers that answers in English, Urdu and Roman Urdu.",
+      "Set up multi-school data on one database with role-based access, row-level security, a Super Admin console, automated testing, nightly backups and error monitoring.",
+    ],
+  },
+  {
     role: "Customer Service Sales Representative",
     company: "Pakistan Law Bot · Pixel PK",
     period: "Jan 2026 — Present",

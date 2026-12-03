@@ -1,4 +1,7 @@
 const palettes = {
+  calc: ["#3e8a72", "#5b8cff", "#efeae0"],
+  school: ["#5b8cff", "#22d3ee", "#a78bfa"],
+  npm: ["#f43f5e", "#5b8cff", "#f59e0b"],
   neural: ["#5b8cff", "#7c3aed", "#22d3ee"],
   library: ["#f59e0b", "#5b8cff", "#efeae0"],
   waste: ["#34d399", "#0ea5e9", "#5b8cff"],

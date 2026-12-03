@@ -15,8 +15,8 @@ export default function Projects() {
         <SectionHeader
           index="03"
           kicker="Projects"
-          title="Selected work across AI, data, and systems."
-          copy="From a DistilBERT classifier to assembly and digital logic — a spread of what I like to build."
+          title="Live products, open source and selected course work."
+          copy="Two products in real use, an npm package, and the strongest projects from my degree."
         />
       </Reveal>
 
@@ -24,7 +24,7 @@ export default function Projects() {
         <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-line bg-card/70 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium text-cream">Code profile</p>
-            <p className="mt-1 text-sm text-mute">Repositories will be linked project-by-project as they are prepared for public review.</p>
+            <p className="mt-1 text-sm text-mute">Open-source work lives on GitHub. Product codebases stay private, and their live sites are linked below.</p>
           </div>
           <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-line px-4 py-2 text-sm text-cream transition hover:border-blue/50 hover:text-blue sm:self-auto">
             <Github size={16} /> View GitHub

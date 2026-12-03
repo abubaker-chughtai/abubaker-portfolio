@@ -17,7 +17,7 @@ from reportlab.platypus import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "output" / "pdf" / "Abubaker-Chughtai-Resume.pdf"
+OUTPUT = ROOT / "public" / "Abubaker-Chughtai-Resume.pdf"
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
 INK = colors.HexColor("#101828")
@@ -52,13 +52,13 @@ def role_row(title, org, dates):
 story = []
 header_left = [
     Paragraph("Abubaker Chughtai", styles["Name"]),
-    Paragraph("Software Engineering Student | Python, FastAPI and AI/ML Projects", styles["Role"]),
+    Paragraph("Full-Stack Developer | Next.js, TypeScript, Supabase | BS Software Engineering @ UMT", styles["Role"]),
 ]
 header_right = Paragraph(
     "Lahore, Punjab, Pakistan<br/>"
     "0323 1011927 | mabubakerchughtai120@gmail.com<br/>"
     "<link href='https://www.linkedin.com/in/abubaker-chughtai-a386aa337' color='#255DD9'>LinkedIn</link> | "
-    "<link href='https://github.com/abubaker07-creator' color='#255DD9'>GitHub</link> | "
+    "<link href='https://github.com/abubaker-chughtai' color='#255DD9'>GitHub</link> | "
     "<link href='https://abubakerchughtai.me/' color='#255DD9'>Portfolio</link>",
     styles["Contact"],
 )
@@ -67,23 +67,25 @@ header.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("ALIGN", (1, 0
 story.extend([header, Spacer(1, 4)])
 
 story += section("Profile")
-story.append(Paragraph("Software Engineering student at UMT Lahore building practical systems across backend development, machine learning deployment and relational databases. Brings hands-on academic project experience together with customer support, CRM record management and education-sector operations.", styles["Body"]))
+story.append(Paragraph("Full-stack developer and BS Software Engineering student at UMT Lahore. Co-founder and technical lead of SchoolOS AI, a school management platform for private schools in Pakistan, and builder of BuildCalcs, a free set of 30 home-improvement calculators for US homeowners. Builds with Next.js, TypeScript, Supabase and PostgreSQL, with a focus on tests, accessibility, speed and clear interfaces.", styles["Body"]))
 
 story += section("Technical Skills")
-story.append(Paragraph("<b>Languages:</b> Python, C++, JavaScript, HTML, CSS, SQL, Assembly (EMU8086)<br/><b>Engineering and AI:</b> FastAPI, DistilBERT, machine learning deployment, requirements engineering, system design<br/><b>Data and tools:</b> Relational database design, 3NF normalization, stored procedures, EER diagrams, CRM, Google Workspace, Microsoft Office", styles["Body"]))
+story.append(Paragraph("<b>Full-stack:</b> Next.js, React, TypeScript, Tailwind CSS, Node.js, FastAPI<br/><b>Data and cloud:</b> Supabase, PostgreSQL, row-level security, Cloudflare Pages and D1, Vercel, SQL<br/><b>Quality and SEO:</b> Vitest, Playwright, accessibility (WCAG, axe), Lighthouse, technical SEO, structured data<br/><b>AI and languages:</b> AI assistants (Gemini, Claude), DistilBERT, Python, JavaScript, C++<br/><b>Professional:</b> Requirements engineering, system design, customer service, CRM, Google Workspace", styles["Body"]))
 
-story += section("Selected Projects")
+story += section("Projects")
 projects = [
-    ("Full-Stack Sentiment Analysis", "Python, FastAPI, DistilBERT, HTML", "Built a movie-review classifier with a DistilBERT model, FastAPI service layer and browser-based frontend."),
-    ("LibTrack - Library Management", "SQL, Database Design", "Designed an online library data model using EER diagrams, 3NF normalization and stored procedures for core operations."),
-    ("Smart Waste Management", "Requirements Engineering, SRS", "Produced requirements, system design and structured documentation for a smart waste-collection concept."),
-    ("Phone Directory and Assembly Calculator", "C++, DSA, EMU8086", "Implemented record search and management with data structures, plus a functional calculator in Assembly."),
+    ("BuildCalcs - buildcalcs.app", "Next.js, TypeScript, Cloudflare Pages and D1, Vitest, Playwright", "30 free home-improvement calculators with ft-in input, metric mode and printable shopping lists. Formulas checked against manufacturer data and building codes; 757 unit tests, 96 end-to-end tests, zero accessibility violations, Lighthouse 97-100."),
+    ("SchoolOS AI - schoolosai.com", "Next.js, TypeScript, Supabase (PostgreSQL), Vercel", "Multi-school management platform for private schools in Pakistan, with an AI assistant that answers in English, Urdu and Roman Urdu."),
+    ("buildcalcs - open-source npm package", "JavaScript, npm", "Zero-dependency estimators for concrete, paint, tile, drywall, flooring, mulch, roofing and fences."),
+    ("Full-Stack Sentiment Analysis", "Python, FastAPI, DistilBERT, HTML", "Movie-review classifier with a DistilBERT model, FastAPI service layer and browser-based frontend."),
+    ("LibTrack - Library Management", "SQL, Database Design", "Library data model with EER diagrams, 3NF normalization and stored procedures for core operations."),
 ]
 for title, tech, result in projects:
     story.append(KeepTogether([role_row(title, tech, ""), Paragraph(f"- {result}", styles["ResumeBullet"])]))
 
 story += section("Experience")
 experience = [
+    ("Co-Founder and Technical Lead", "SchoolOS AI - Lahore", "Aug 2026 - Present", ["Lead product and engineering for a school management platform for private schools in Pakistan.", "Built admissions, attendance with fingerprint devices, timetable, fees and challans in PKR, results, notices, and parent and student portals.", "Built the SchoolOS assistant, an AI helper that answers in English, Urdu and Roman Urdu.", "Set up multi-school data with role-based access, row-level security, a Super Admin console, automated tests and nightly backups."]),
     ("Customer Service Sales Representative", "Pakistan Law Bot - Pixel PK", "Jan 2026 - Present", ["Support customer queries and product use for Pakistan LawBot.", "Maintain lead records in CRM and Google Sheets to support accurate tracking and follow-up."]),
     ("Educational Consultant", "Four partner schools, Lahore", "Jan 2024 - Present", ["Coordinate school registration, Education Department requirements and BISE Lahore affiliation.", "Manage 9th and 10th grade registration and admission workflows across four institutions."]),
     ("Account Manager", "Unique Science Academy - Shama Chapter", "Jul 2024 - Dec 2025", ["Managed accounts, administrative operations and organized records supporting day-to-day coordination."]),

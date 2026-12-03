@@ -20,7 +20,7 @@ const channels = [
   {
     label: "GitHub",
     href: profile.github,
-    value: "abubaker07-creator",
+    value: "abubaker-chughtai",
     Icon: Github,
     external: true,
   },

@@ -73,7 +73,7 @@ export default function ProjectCard({ project, featured = false, index = 0 }) {
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-sm text-blue hover:underline"
             >
-              Live demo <ArrowUpRight size={14} />
+              {project.liveLabel ?? "Live demo"} <ArrowUpRight size={14} />
             </a>
           ) : null}
           {project.githubUrl ? (
@@ -85,11 +85,12 @@ export default function ProjectCard({ project, featured = false, index = 0 }) {
             >
               <Github size={14} /> Code
             </a>
-          ) : (
+          ) : null}
+          {project.note ? (
             <span className="inline-flex items-center gap-1.5 text-xs text-mute/80">
-              <CheckCircle2 size={13} className="text-blue" /> Documented academic build
+              <CheckCircle2 size={13} className="text-blue" /> {project.note}
             </span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

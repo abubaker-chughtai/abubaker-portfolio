@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Code2, Database, Wrench } from "lucide-react";
+import { BriefcaseBusiness, Code2, Database, Gauge, Wrench } from "lucide-react";
 import { skills } from "../data/skills.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
@@ -7,6 +7,7 @@ const icons = {
   languages: Code2,
   frameworks: Wrench,
   databases: Database,
+  quality: Gauge,
   professional: BriefcaseBusiness,
 };
 
@@ -18,8 +19,8 @@ export default function Skills() {
           <SectionHeader
             index="02"
             kicker="Skills"
-            title="A stack shaped by coursework and real clients."
-            copy="Languages, tools, and database craft — grouped the way I actually use them."
+            title="A stack shaped by real products and real users."
+            copy="The tools I use every week to build, test and ship SchoolOS AI and BuildCalcs."
           />
         </Reveal>
 
