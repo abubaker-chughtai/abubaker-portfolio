@@ -1,12 +1,13 @@
 {
   "name": "abubaker-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "build": "node scripts/generate-og.mjs && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "lucide-react": "^0.544.0",
@@ -14,8 +15,13 @@
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.58.0",
     "@tailwindcss/vite": "^4.1.13",
     "@vitejs/plugin-react": "^5.0.2",
+    "chrome-launcher": "^1.2.0",
+    "lighthouse": "^13.0.0",
+    "sharp": "^0.34.0",
     "tailwindcss": "^4.1.13",
     "vite": "^7.1.5"
   }
