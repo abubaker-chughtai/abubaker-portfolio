@@ -1,28 +1,37 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function Reveal({ children, className = "", delay = 0 }) {
+export default function Reveal({ children, className = "" }) {
   const ref = useRef(null);
-  const [shown, setShown] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
+    const node = ref.current;
+    if (!node) return;
+
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setShown(true);
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.08 },
     );
-    io.observe(el);
-    return () => io.disconnect();
+
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${shown ? "is-in" : ""} ${className}`}
-    >
+    <div ref={ref} className={`nb-reveal ${visible ? "is-visible" : ""} ${className}`.trim()}>
       {children}
     </div>
   );

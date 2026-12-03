@@ -1,59 +1,48 @@
-import { BriefcaseBusiness, Code2, Database, Gauge, Wrench } from "lucide-react";
 import { skills } from "../data/skills.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
-const icons = {
-  languages: Code2,
-  frameworks: Wrench,
-  databases: Database,
-  quality: Gauge,
-  professional: BriefcaseBusiness,
-};
-
 export default function Skills() {
   return (
-    <section id="skills" className="border-y border-line bg-navy/40">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+    <section id="skills" className="nb-section">
+      <div className="nb-container">
         <Reveal>
           <SectionHeader
-            index="02"
-            kicker="Skills"
-            title="A stack shaped by real products and real users."
-            copy="The tools I use every week to build, test and ship SchoolOS AI and BuildCalcs."
+            index="04 — Stack & Capabilities"
+            title="Tools I use in shipped systems."
+            copy="Grouped by where they run in production—no arbitrary percentages or progress bars."
           />
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {skills.map((group, i) => {
-            const Icon = icons[group.id] ?? Code2;
-            return (
-              <Reveal key={group.id} delay={i * 90}>
-                <article className="h-full rounded-3xl border border-line bg-card p-6">
-                  <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue/10 text-blue">
-                    <Icon size={20} />
-                  </div>
-                  <h3 className="font-display text-xl font-semibold">{group.title}</h3>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-line bg-night/40 px-3 py-1.5 text-sm text-cream/85"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-mute">
-                    {group.evidence}
-                  </p>
-                </article>
-              </Reveal>
-            );
-          })}
+        <div className="grid gap-5 sm:grid-cols-2">
+          {skills.map((group) => (
+            <Reveal key={group.id}>
+              <article className="nb-surface h-full rounded-md p-5 sm:p-6">
+                <h3 className="text-[1.15rem] font-medium text-[var(--text-ink)]">
+                  {group.title}
+                </h3>
+                <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
+                  {group.evidence}
+                </p>
+
+                <ul
+                  aria-label={group.title}
+                  className="mt-4 flex list-none flex-wrap gap-2 p-0"
+                >
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-1 text-[var(--text-ink)]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
   );
 }
-

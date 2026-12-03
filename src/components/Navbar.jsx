@@ -1,104 +1,106 @@
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Moon, Search, Sun } from "lucide-react";
 import { profile } from "../data/profile.js";
-import ThemeToggle from "./ThemeToggle.jsx";
+import { useRouter } from "../utils/router.js";
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+const NAV_LINKS = [
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Resume", href: "/resume.html", staticDoc: true },
 ];
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
+  const { path, navigate } = useRouter();
+  const isHome = path === "/";
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const handleLinkClick = (e, href, staticDoc) => {
+    if (staticDoc) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(href);
+  };
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+  const contactHref = isHome ? "/#contact" : "#contact";
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled || open
-          ? "border-b border-line bg-night/80 backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-[4.5rem] sm:px-8">
-        <a href="#top" className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-cream">
-          <img
-            src={profile.photoUrl}
-            alt=""
-            width="32"
-            height="32"
-            decoding="async"
-            className="h-8 w-8 rounded-full object-cover object-[center_18%] ring-1 ring-white/20"
-          />
-          AC<span className="text-blue">.</span>
+    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-paper)]/96">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <div className="nb-container flex min-h-[3.75rem] items-center justify-between gap-2 py-1.5">
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, "/", false)}
+          className="inline-flex min-h-[2.75rem] items-center gap-2 text-[var(--text-ink)] no-underline"
+        >
+          <span className="font-editorial text-[1.125rem] font-medium tracking-[-0.02em] sm:text-[1.25rem]">
+            <span className="hidden min-[380px]:inline">{profile.name}</span>
+            <span className="min-[380px]:hidden">A. Chughtai</span>
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm text-mute transition-colors hover:text-cream"
-              >
-                {link.label}
-              </a>
-            </li>
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={(e) => handleLinkClick(e, item.href, item.staticDoc)}
+              className="inline-flex min-h-[2.75rem] items-center rounded-md px-3 text-[0.9375rem] text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-ink)]"
+            >
+              {item.label}
+            </a>
           ))}
-        </ul>
+        </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="hidden rounded-full border border-line bg-cream/5 px-4 py-2 text-sm text-cream transition hover:border-blue/40 hover:bg-blue/10 md:inline-flex"
-          >
-            Let’s talk
-          </a>
-          <ThemeToggle />
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-cream md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={onOpenCommandMenu}
+            aria-label="Open command menu Ctrl K"
+            aria-keyshortcuts="Control+K Meta+K"
+            className="nb-icon-btn"
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            <Search size={16} aria-hidden="true" />
+            <span className="nb-mono hidden text-[var(--text-muted)] sm:inline" aria-hidden="true">
+              Ctrl K
+            </span>
           </button>
-        </div>
-      </nav>
 
-      {open ? (
-        <div className="border-t border-line bg-night/95 px-5 py-6 backdrop-blur-xl md:hidden">
-          <ul className="flex flex-col gap-1">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-3 text-lg text-cream"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="nb-icon-btn"
+          >
+            {theme === "dark" ? (
+              <Sun size={17} aria-hidden="true" />
+            ) : (
+              <Moon size={17} aria-hidden="true" />
+            )}
+          </button>
+
+          <a
+            href={contactHref}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              if (!isHome) {
+                const localTarget = document.querySelector("#contact");
+                if (localTarget) {
+                  localTarget.scrollIntoView({ behavior: "smooth" });
+                  return;
+                }
+              }
+              navigate("/#contact");
+            }}
+            className="nb-btn-primary !px-3 sm:!px-4 !text-[0.9375rem]"
+          >
+            Contact
+          </a>
         </div>
-      ) : null}
+      </div>
     </header>
   );
 }

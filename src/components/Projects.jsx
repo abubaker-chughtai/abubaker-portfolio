@@ -1,49 +1,223 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { caseStudyList } from "../data/caseStudies.js";
 import { projects } from "../data/projects.js";
-import ProjectCard from "./ProjectCard.jsx";
+import { useRouter } from "../utils/router.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
-import { Github } from "lucide-react";
-import { profile } from "../data/profile.js";
 
 export default function Projects() {
-  const featured = projects.find((p) => p.featured) ?? projects[0];
-  const rest = projects.filter((p) => p.id !== featured.id);
+  const { navigate } = useRouter();
+
+  const npmProject = projects.find((p) => p.id === "buildcalcs-js");
+  const courseProjects = projects.filter((p) => p.id === "sentiment" || p.id === "libtrack");
+
+  const handleCaseStudyClick = (e, route) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(route);
+  };
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      <Reveal>
-        <SectionHeader
-          index="03"
-          kicker="Projects"
-          title="Live products, open source and selected course work."
-          copy="Two products in real use, an npm package, and the strongest projects from my degree."
-        />
-      </Reveal>
+    <section id="work" className="nb-section">
+      <div className="nb-container">
+        <Reveal>
+          <SectionHeader
+            index="01 — Selected Work"
+            title="Products built, tested, and shipped."
+            copy="Two production platforms with full engineering case studies, an open-source JavaScript library on npm, and foundational university systems work."
+          />
+        </Reveal>
 
-      <Reveal>
-        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-line bg-card/70 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-medium text-cream">Code profile</p>
-            <p className="mt-1 text-sm text-mute">Open-source work lives on GitHub. Product codebases stay private, and their live sites are linked below.</p>
-          </div>
-          <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-line px-4 py-2 text-sm text-cream transition hover:border-blue/50 hover:text-blue sm:self-auto">
-            <Github size={16} /> View GitHub
-          </a>
+        {/* Flagship Case Study Cards */}
+        <div className="space-y-8 sm:space-y-10">
+          {caseStudyList.map((study) => (
+            <Reveal key={study.slug}>
+              <article className="nb-surface overflow-hidden rounded-md">
+                <div className="grid lg:grid-cols-[1.12fr_0.88fr]">
+                  <a
+                    href={study.route}
+                    onClick={(e) => handleCaseStudyClick(e, study.route)}
+                    aria-label={`Read the ${study.name} case study`}
+                    className="block border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 sm:p-5 lg:border-r lg:border-b-0"
+                  >
+                    <picture>
+                      <source srcSet={study.screenshots.hero.avif} type="image/avif" />
+                      <img
+                        src={study.screenshots.hero.webp}
+                        alt={study.screenshots.hero.alt}
+                        width={study.screenshots.hero.width}
+                        height={study.screenshots.hero.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/10] h-auto w-full rounded-sm border border-[var(--border-hairline)] object-cover object-top"
+                      />
+                    </picture>
+                  </a>
+
+                  <div className="flex flex-col justify-between p-5 sm:p-7">
+                    <div>
+                      <div className="nb-mono flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)]">
+                        <span>{study.role}</span>
+                        <span>{study.year}</span>
+                      </div>
+
+                      <h3 className="mt-3 text-[length:var(--text-h3)] font-medium tracking-[-0.015em]">
+                        <a
+                          href={study.route}
+                          onClick={(e) => handleCaseStudyClick(e, study.route)}
+                          className="text-[var(--text-ink)] no-underline hover:text-[var(--accent)]"
+                        >
+                          {study.headline}
+                        </a>
+                      </h3>
+
+                      <p className="mt-3 text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
+                        {study.outcomeOneLiner}
+                      </p>
+
+                      <ul
+                        aria-label={`${study.name} tech stack`}
+                        className="mt-4 flex list-none flex-wrap gap-1.5 p-0"
+                      >
+                        {study.stack.map((tech) => (
+                          <li
+                            key={tech}
+                            className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-0.5 text-[var(--text-secondary)]"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5">
+                      <a
+                        href={study.route}
+                        onClick={(e) => handleCaseStudyClick(e, study.route)}
+                        className="nb-btn-primary !text-[0.9375rem]"
+                      >
+                        <span>Read case study</span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </a>
+
+                      {study.links[0] ? (
+                        <a
+                          href={study.links[0].href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="nb-btn-secondary !text-[0.9375rem]"
+                        >
+                          <span>{study.links[0].label}</span>
+                          <ArrowUpRight size={16} aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </Reveal>
 
-      <Reveal>
-        <ProjectCard project={featured} featured index={0} />
-      </Reveal>
+        {/* Open-Source npm Package */}
+        {npmProject ? (
+          <Reveal className="mt-8 sm:mt-10">
+            <article className="nb-surface rounded-md p-5 sm:p-7">
+              <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div>
+                  <div className="nb-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
+                    <span>Author &amp; Maintainer · Open Source</span>
+                    <span>2026</span>
+                  </div>
+                  <h3 className="mt-2 text-[length:var(--text-h3)] font-medium">
+                    {npmProject.title}
+                  </h3>
+                  <p className="mt-2 max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
+                    {npmProject.outcome}
+                  </p>
+                  <ul
+                    aria-label="buildcalcs npm tech stack"
+                    className="mt-3.5 flex list-none flex-wrap gap-1.5 p-0"
+                  >
+                    {npmProject.tech.map((item) => (
+                      <li
+                        key={item}
+                        className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-0.5 text-[var(--text-secondary)]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        {rest.map((project, i) => (
-          <Reveal key={project.id} delay={i * 70}>
-            <ProjectCard project={project} index={i + 1} />
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={npmProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="nb-btn-secondary !text-[0.9375rem]"
+                  >
+                    <span>{npmProject.liveLabel}</span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                  {npmProject.githubUrl ? (
+                    <a
+                      href={npmProject.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="nb-link inline-flex min-h-[2.75rem] items-center gap-1 px-2 text-[0.9375rem]"
+                    >
+                      <span>GitHub source</span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </article>
           </Reveal>
-        ))}
+        ) : null}
+
+        {/* Two Course Projects (Compact Archive Cards) */}
+        <Reveal className="mt-8">
+          <div className="grid gap-5 md:grid-cols-2">
+            {courseProjects.map((project) => (
+              <article key={project.id} className="nb-surface flex flex-col justify-between rounded-md p-5">
+                <div>
+                  <div className="nb-mono flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)]">
+                    <span>Developer · {project.category}</span>
+                    <span>2025 · {project.note}</span>
+                  </div>
+                  <h3 className="mt-2 text-[1.15rem] font-medium text-[var(--text-ink)]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-[var(--text-secondary)]">
+                    {project.outcome} {project.contribution}
+                  </p>
+                </div>
+
+                <div className="mt-4 border-t border-[var(--border-hairline)] pt-3.5">
+                  <ul
+                    aria-label={`${project.title} stack`}
+                    className="flex list-none flex-wrap items-center justify-between gap-2 p-0"
+                  >
+                    <li className="flex flex-wrap gap-1.5">
+                      {project.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2 py-0.5 text-[var(--text-secondary)]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </li>
+                    <li className="nb-mono text-[var(--text-muted)]">UMT coursework</li>
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
-

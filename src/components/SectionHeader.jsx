@@ -1,16 +1,14 @@
-export default function SectionHeader({ index, kicker, title, copy }) {
+export default function SectionHeader({ index, title, copy }) {
   return (
-    <div className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p className="mb-3 font-mono text-xs tracking-[0.22em] text-blue uppercase">
-          {index} — {kicker}
-        </p>
-        <h2 className="font-display text-3xl font-bold tracking-tight text-cream sm:text-4xl md:text-5xl">
-          {title}
-        </h2>
-      </div>
+    <div className="mb-8 sm:mb-10">
+      <p className="nb-mono mb-2 text-[var(--accent)]">
+        {index}
+      </p>
+      <h2 className="text-[length:var(--text-h2)] leading-[1.14] tracking-[-0.02em]">
+        {title}
+      </h2>
       {copy ? (
-        <p className="max-w-md text-sm leading-relaxed text-mute md:text-right md:text-base">
+        <p className="mt-3 max-w-[60ch] text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
           {copy}
         </p>
       ) : null}

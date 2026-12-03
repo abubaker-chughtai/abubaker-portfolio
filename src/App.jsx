@@ -1,55 +1,99 @@
-import { useEffect, useState } from "react";
-import Navbar from "./components/Navbar.jsx";
-import Hero from "./components/Hero.jsx";
+import { useCallback, useEffect, useState } from "react";
 import About from "./components/About.jsx";
-import Skills from "./components/Skills.jsx";
-import Projects from "./components/Projects.jsx";
-import Experience from "./components/Experience.jsx";
-import Education from "./components/Education.jsx";
-import Research from "./components/Research.jsx";
+import CommandMenu from "./components/CommandMenu.jsx";
 import Contact from "./components/Contact.jsx";
+import Education from "./components/Education.jsx";
+import Experience from "./components/Experience.jsx";
 import Footer from "./components/Footer.jsx";
+import Hero from "./components/Hero.jsx";
+import Navbar from "./components/Navbar.jsx";
+import Projects from "./components/Projects.jsx";
+import Skills from "./components/Skills.jsx";
+import { caseStudies } from "./data/caseStudies.js";
+import CaseStudyPage from "./pages/CaseStudyPage.jsx";
+import { RouterProvider, useRouter } from "./utils/router.js";
+import { useTheme } from "./utils/theme.js";
 
-export default function App() {
-  const [progress, setProgress] = useState(0);
+const HOME_TITLE = "Abubaker Chughtai — Full-Stack Developer";
 
+function PortfolioShell() {
+  const { path } = useRouter();
+  const { theme, toggleTheme } = useTheme();
+  const [commandOpen, setCommandOpen] = useState(false);
+
+  const openCommandMenu = useCallback(() => setCommandOpen(true), []);
+  const closeCommandMenu = useCallback(() => setCommandOpen(false), []);
+
+  // Mark JS ready for progressive reveal & attach Ctrl/Cmd+K shortcut
   useEffect(() => {
-    const onScroll = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      setProgress(max > 0 ? h.scrollTop / max : 0);
+    document.documentElement.classList.add("js-ready");
+
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Update document title on client-side route transitions
   useEffect(() => {
-    const onPointerMove = (event) => {
-      document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
-      document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
-    };
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onPointerMove);
-  }, []);
+    if (path === "/work/buildcalcs/") {
+      document.title = caseStudies.buildcalcs.seoTitle;
+    } else if (path === "/work/schoolos-ai/") {
+      document.title = caseStudies["schoolos-ai"].seoTitle;
+    } else {
+      document.title = HOME_TITLE;
+    }
+  }, [path]);
+
+  const renderRoute = () => {
+    if (path === "/work/buildcalcs/") {
+      return <CaseStudyPage slug="buildcalcs" />;
+    }
+    if (path === "/work/schoolos-ai/") {
+      return <CaseStudyPage slug="schoolos-ai" />;
+    }
+    return (
+      <div className="nb-page-enter">
+        <Hero />
+        <Projects />
+        <About />
+        <Experience />
+        <Skills />
+        <Education />
+        <Contact />
+      </div>
+    );
+  };
 
   return (
     <>
-      <div className="progress" style={{ transform: `scaleX(${progress})` }} />
-      <div className="grain" aria-hidden="true" />
-      <div className="cursor-aurora" aria-hidden="true" />
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <Research />
-        <Contact />
+      <Navbar
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenCommandMenu={openCommandMenu}
+      />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+        {renderRoute()}
       </main>
       <Footer />
+      <CommandMenu
+        open={commandOpen}
+        onClose={closeCommandMenu}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
     </>
+  );
+}
+
+export default function App({ initialPath = "/" }) {
+  return (
+    <RouterProvider initialPath={initialPath}>
+      <PortfolioShell />
+    </RouterProvider>
   );
 }

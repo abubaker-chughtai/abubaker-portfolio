@@ -1,112 +1,149 @@
-import { ArrowDownRight, ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowDownRight, Download, Mail } from "lucide-react";
 import { profile } from "../data/profile.js";
-import { marquee } from "../data/skills.js";
-import SocialLinks from "./SocialLinks.jsx";
+import { useRouter } from "../utils/router.js";
+
+const PROOF_CHIPS = [
+  "2 live products",
+  "30 calculators",
+  "Co-founder of 2 companies",
+];
 
 export default function Hero() {
+  const { navigate } = useRouter();
+
+  const handleJump = (e, hash) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(`/${hash}`);
+  };
+
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32">
-      <div className="orb orb-a" />
-      <div className="orb orb-b" />
-
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid min-w-0 items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+    <section id="top" className="py-7 sm:py-12 lg:py-14">
+      <div className="nb-container">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-3 text-sm text-mute">
-              <span className="availability inline-flex items-center gap-2 rounded-full border border-line bg-cream/5 px-3 py-1">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue" />
-                Open to internships & collaborations
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin size={14} className="text-blue" />
-                {profile.location}
-              </span>
-            </div>
+            {/* Status line + compact mobile portrait */}
+            <div className="flex items-center justify-between gap-3">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[0.875rem] text-[var(--text-secondary)]">
+                <span
+                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+                  aria-hidden="true"
+                />
+                <span>Available for internships and freelance work</span>
+              </p>
 
-            <p className="mt-8 font-mono text-xs tracking-[0.28em] text-blue uppercase">Engineer · Builder · Explorer</p>
-            <h1 className="hero-title relative z-20 mt-4 max-w-full font-display text-[clamp(2.3rem,11.2vw,4.75rem)] leading-[0.9] font-extrabold tracking-[-0.05em] text-cream lg:text-[5.65rem] xl:text-[6.1rem]">
-              {profile.firstName}
-              <br />
-              <span className="bg-gradient-to-r from-blue via-sky-300 to-cream bg-clip-text text-transparent">
-                {profile.lastName}
-              </span>
-            </h1>
-
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-mute sm:text-xl">
-              {profile.title}
-              <span className="mx-2 text-blue">/</span>
-              {profile.tagline}
-            </p>
-            <p className="mt-3 max-w-lg text-base text-cream/80">{profile.pitch}</p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-3 text-sm font-medium text-night transition hover:brightness-110"
-              >
-                View Projects <ArrowDownRight size={16} />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-cream transition hover:border-blue/50 hover:bg-blue/10"
-              >
-                Contact Me <ArrowUpRight size={16} />
-              </a>
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-mute transition hover:text-cream"
-              >
-                <Download size={16} /> Resume
-              </a>
-            </div>
-            <SocialLinks className="mt-6" />
-          </div>
-
-          <div className="portrait-stage relative mx-auto min-w-0 w-full max-w-[24rem]">
-            <div className="portrait-orbit" aria-hidden="true"><span /><span /><span /></div>
-            <div className="portrait-shell">
-              <div className="portrait-number" aria-hidden="true">01</div>
               <img
                 src={profile.photoUrl}
-                alt={`${profile.name}, software engineering student`}
+                alt={`${profile.name}, full-stack developer in Lahore`}
                 width="1024"
                 height="1024"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 aspect-[4/5] w-full rounded-[2rem] object-cover object-[center_12%]"
+                className="h-12 w-12 shrink-0 rounded-full border border-[var(--border-strong)] object-cover object-[center_12%] lg:hidden"
               />
-              <div className="portrait-scan" aria-hidden="true" />
             </div>
-            <div className="floating-chip chip-a" aria-hidden="true">FASTAPI</div>
-            <div className="floating-chip chip-b" aria-hidden="true">AI / ML</div>
-            <div className="relative z-20 -mt-9 ml-4 rounded-3xl border border-line bg-card/90 p-5 backdrop-blur-xl sm:ml-8">
-              <p className="text-xs tracking-[0.2em] text-mute uppercase">Currently</p>
-              <ul className="mt-3 space-y-2.5">
-                {profile.focus.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm text-cream/90">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div className="mt-16 border-y border-line bg-navy/60 py-4">
-        <div className="overflow-hidden">
-          <div className="marquee-track gap-10 px-6 text-sm tracking-[0.18em] text-mute uppercase">
-            {[...marquee, ...marquee].map((item, i) => (
-              <span key={`${item}-${i}`} className="flex items-center gap-10">
-                {item}
-                <span className="text-blue">◆</span>
-              </span>
-            ))}
+            {/* Name & Value Proposition */}
+            <h1 className="mt-4 text-[length:var(--text-hero)] leading-[1.03] tracking-[-0.028em] sm:mt-5">
+              {profile.name}
+            </h1>
+
+            <p className="mt-3 max-w-[54ch] text-[length:var(--text-lead)] font-medium leading-[1.45] text-[var(--text-ink)] sm:mt-4">
+              Full-stack developer building{" "}
+              <a
+                href="/work/schoolos-ai/"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate("/work/schoolos-ai/");
+                }}
+                className="nb-link"
+              >
+                SchoolOS AI
+              </a>{" "}
+              and{" "}
+              <a
+                href="/work/buildcalcs/"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate("/work/buildcalcs/");
+                }}
+                className="nb-link"
+              >
+                BuildCalcs
+              </a>
+              .
+            </p>
+
+            <p className="mt-2.5 max-w-[58ch] text-[1rem] leading-[1.58] text-[var(--text-secondary)]">
+              BS Software Engineering student at UMT Lahore shipping tested web applications with Next.js, TypeScript, Supabase, and PostgreSQL.
+            </p>
+
+            {/* Proof chips */}
+            <ul
+              aria-label="Key milestones"
+              className="mt-4 flex list-none flex-wrap gap-2 p-0 sm:mt-5"
+            >
+              {PROOF_CHIPS.map((chip) => (
+                <li
+                  key={chip}
+                  className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-secondary)]"
+                >
+                  {chip}
+                </li>
+              ))}
+            </ul>
+
+            {/* Primary & Secondary Actions + Resume download */}
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
+              <a
+                href="#work"
+                onClick={(e) => handleJump(e, "#work")}
+                className="nb-btn-primary"
+              >
+                <span>See my work</span>
+                <ArrowDownRight size={17} aria-hidden="true" />
+              </a>
+
+              <a
+                href="#contact"
+                onClick={(e) => handleJump(e, "#contact")}
+                className="nb-btn-secondary"
+              >
+                <Mail size={16} aria-hidden="true" />
+                <span>Contact me</span>
+              </a>
+
+              <a
+                href={profile.resumeUrl}
+                download="Abubaker-Chughtai-Resume.pdf"
+                className="nb-link inline-flex min-h-[2.75rem] items-center gap-1.5 px-2 text-[0.9375rem]"
+              >
+                <Download size={15} aria-hidden="true" />
+                <span>Download resume</span>
+              </a>
+            </div>
           </div>
+
+          {/* Editorial Portrait Card (Desktop) */}
+          <figure className="m-0 hidden justify-self-end lg:block">
+            <div className="nb-surface w-[16.5rem] rounded-md p-2.5 xl:w-[17.5rem]">
+              <img
+                src={profile.photoUrl}
+                alt={`Portrait of ${profile.name}`}
+                width="1024"
+                height="1024"
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[4/4.6] w-full rounded-sm object-cover object-[center_12%]"
+              />
+              <figcaption className="nb-mono mt-2.5 flex items-center justify-between border-t border-[var(--border-hairline)] pt-2 text-[var(--text-muted)]">
+                <span>Lahore, PK</span>
+                <span>BSSE · UMT</span>
+              </figcaption>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
