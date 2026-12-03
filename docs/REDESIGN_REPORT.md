@@ -92,4 +92,16 @@ Every page exceeds the `>= 95` mobile requirement, achieves `100` in Accessibili
 
 ## 7. Commits & Deployment
 
-_Populated upon git commit, push, and Vercel deployment check._
+### Logical Commits Pushed to `main`
+- `b0c478b` — `docs: add portfolio research, Engineer's Notebook design spec, and progress tracker`
+- `3fcf15f` — `feat(design): add Engineer's Notebook tokens, self-hosted WOFF2 fonts, and theme/router utilities`
+- `10b23db` — `feat(ui): build editorial layout, case study pages, Ctrl+K menu, and Web3Forms contact`
+- `33a033d` — `feat(seo): add static route prerendering, 1200x630 OG cards, JSON-LD, and 1-page resume`
+- `2ed6825` — `test: add Playwright E2E + axe verification suite, screenshots, and redesign report`
+
+### Vercel Production Deployment
+- **Vercel Account:** `mabubakerchughtai120-8968` (`abubakerchughtai`)
+- **Production URL (Aliased):** `https://abubakerchughtai.me`
+- **Deployment URL:** `https://abubakerchughtai-bvv9nc84k-mabubakerchughtai120-8968s-projects.vercel.app`
+- **Status:** `READY`
+
