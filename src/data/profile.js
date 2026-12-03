@@ -17,7 +17,7 @@ export const profile = {
   siteUrl: "https://abubakerchughtai.me/",
   photoUrl: `${import.meta.env.BASE_URL}abubaker-profile.webp`,
   resumeUrl: `${import.meta.env.BASE_URL}Abubaker-Chughtai-Resume.pdf`,
-  bio: "I’m a Software Engineering student at the University of Management and Technology (UMT), Lahore, passionate about building practical and meaningful software. My work spans FastAPI, machine-learning deployment, database systems, requirements engineering, and system design. Experience in customer service and educational consulting has also sharpened how I understand users, communicate clearly, and solve problems with empathy.",
+  bio: "I’m a Software Engineering student at the University of Management and Technology (UMT), Lahore, and a full-stack developer who ships real products. I co-founded SchoolOS AI, a school management platform for private schools in Pakistan, where I lead product and engineering, and SkyBizz Technologies, a software house that builds business software. I also built BuildCalcs, a free set of 30 home-improvement calculators for US homeowners. My work covers Next.js, TypeScript, Supabase and PostgreSQL, automated testing, technical SEO and AI features. Years of customer service and school operations work taught me to start with the user and keep software simple.",
   focus: [
     "Full-stack products with Next.js, TypeScript and Supabase",
     "AI assistants grounded in real business data",
@@ -26,7 +26,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "02", label: "Live products" },
+  { value: "02", label: "Companies co-founded" },
   { value: "30", label: "Calculators shipped" },
   { value: "2024", label: "BSSE journey began" },
 ];
