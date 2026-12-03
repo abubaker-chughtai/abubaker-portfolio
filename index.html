@@ -2,84 +2,79 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Abubaker Chughtai, full-stack developer in Lahore and co-founder of SchoolOS AI. Builder of BuildCalcs. Next.js, TypeScript, Supabase and AI."
-    />
     <meta name="author" content="Abubaker Chughtai" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="LaHfPSH6GSRACRhPYqxeYPp1fQfHQYkeCS9ZIJy9FfM" />
     <meta name="google-site-verification" content="qM0G5Qrz2IQWKUrBrz51IYztgz8--EXfkV8X3WT1964" />
     <meta name="google-site-verification" content="1u8J51UdXL3ymgdW7Lkte88dcD0IKgnLOpGiRGiCRzI" />
-    <meta name="theme-color" content="#05070c" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F4EF" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          const osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const resolved = saved === "dark" || saved === "light" ? saved : osDark ? "dark" : "light";
+          document.documentElement.dataset.theme = resolved;
+          if (saved === "dark" || saved === "light") {
+            document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", saved);
+          }
+          document.querySelector('meta[name="theme-color"]')?.setAttribute(
+            "content",
+            resolved === "dark" ? "#0E0E0C" : "#F6F4EF",
+          );
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
     <link
       rel="preload"
-      as="image"
-      href="./abubaker-profile.webp"
-      type="image/webp"
-      fetchpriority="high"
+      href="/fonts/newsreader-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/instrument-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!--HEAD_START-->
+    <title>Abubaker Chughtai — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Full-stack developer in Lahore building SchoolOS AI and BuildCalcs with Next.js, TypeScript, Supabase, and PostgreSQL. BSSE at UMT."
+    />
+    <link rel="preload" as="image" href="/abubaker-profile.webp" type="image/webp" fetchpriority="high" />
     <link rel="canonical" href="https://abubakerchughtai.me/" />
     <link rel="alternate" hreflang="en" href="https://abubakerchughtai.me/" />
     <link rel="alternate" hreflang="x-default" href="https://abubakerchughtai.me/" />
-    <meta
-      property="og:title"
-      content="Hafiz Muhammad Abubakar Chughtai | Software Engineer & Full-Stack Developer"
-    />
+    <meta property="og:title" content="Abubaker Chughtai — Full-Stack Developer" />
     <meta
       property="og:description"
-      content="Portfolio of Hafiz Muhammad Abubakar Chughtai, full-stack developer in Lahore, co-founder of SchoolOS AI and builder of BuildCalcs."
+      content="Full-stack developer in Lahore building SchoolOS AI and BuildCalcs with Next.js, TypeScript, Supabase, and PostgreSQL. BSSE at UMT."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_PK" />
-    <meta property="og:site_name" content="Hafiz Muhammad Abubakar Chughtai" />
-    <meta property="og:url" content="https://abubakerchughtai.me" />
-    <meta
-      property="og:image"
-      content="https://abubakerchughtai.me/abubaker-profile.jpg"
-    />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Portrait of Hafiz Muhammad Abubakar Chughtai" />
+    <meta property="og:site_name" content="Abubaker Chughtai" />
+    <meta property="og:url" content="https://abubakerchughtai.me/" />
+    <meta property="og:image" content="https://abubakerchughtai.me/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abubaker Chughtai — Full-stack developer building SchoolOS AI and BuildCalcs" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Hafiz Muhammad Abubakar Chughtai | Software Engineer & Full-Stack Developer"
-    />
+    <meta name="twitter:title" content="Abubaker Chughtai — Full-Stack Developer" />
     <meta
       name="twitter:description"
-      content="Portfolio of Hafiz Muhammad Abubakar Chughtai, full-stack developer in Lahore, co-founder of SchoolOS AI and builder of BuildCalcs."
+      content="Full-stack developer in Lahore building SchoolOS AI and BuildCalcs with Next.js, TypeScript, Supabase, and PostgreSQL. BSSE at UMT."
     />
-    <meta
-      name="twitter:image"
-      content="https://abubakerchughtai.me/abubaker-profile.jpg"
-    />
-    <meta name="twitter:image:alt" content="Portrait of Hafiz Muhammad Abubakar Chughtai" />
-    <script>
-      (() => {
-        const saved = localStorage.getItem("portfolio-theme");
-        const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.dataset.theme = saved || preferred;
-      })();
-    </script>
-    <title>Abubaker Chughtai</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <meta name="twitter:image" content="https://abubakerchughtai.me/og/home.png" />
+    <meta name="twitter:image:alt" content="Abubaker Chughtai — Full-stack developer building SchoolOS AI and BuildCalcs" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -88,10 +83,10 @@
             "@type": "ProfilePage",
             "@id": "https://abubakerchughtai.me/#profile-page",
             "url": "https://abubakerchughtai.me/",
-            "name": "Hafiz Muhammad Abubakar Chughtai",
-            "description": "Portfolio of Hafiz Muhammad Abubakar Chughtai, full-stack developer, co-founder of SchoolOS AI and builder of BuildCalcs.",
+            "name": "Abubaker Chughtai — Full-Stack Developer",
+            "description": "Full-stack developer in Lahore building SchoolOS AI and BuildCalcs with Next.js, TypeScript, Supabase, and PostgreSQL.",
             "inLanguage": "en-PK",
-            "dateModified": "2026-12-04T02:00:00+05:00",
+            "dateModified": "2026-12-04",
             "mainEntity": { "@id": "https://abubakerchughtai.me/#person" },
             "isPartOf": { "@id": "https://abubakerchughtai.me/#website" }
           },
@@ -99,15 +94,16 @@
             "@type": "WebSite",
             "@id": "https://abubakerchughtai.me/#website",
             "url": "https://abubakerchughtai.me/",
-            "name": "Hafiz Muhammad Abubakar Chughtai",
-            "alternateName": "Abubaker Chughtai",
+            "name": "Abubaker Chughtai",
+            "alternateName": "Hafiz Muhammad Abubakar Chughtai",
             "inLanguage": "en-PK",
             "publisher": { "@id": "https://abubakerchughtai.me/#person" }
           },
           {
             "@type": "Person",
             "@id": "https://abubakerchughtai.me/#person",
-            "name": "Hafiz Muhammad Abubakar Chughtai",
+            "name": "Abubaker Chughtai",
+            "alternateName": "Hafiz Muhammad Abubakar Chughtai",
             "url": "https://abubakerchughtai.me/",
             "image": {
               "@type": "ImageObject",
@@ -115,9 +111,10 @@
               "width": 1024,
               "height": 1024
             },
-            "jobTitle": "Full-Stack Developer and Co-Founder of SchoolOS AI",
-            "description": "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-founder and technical lead of SchoolOS AI, and builder of BuildCalcs.",
+            "jobTitle": "Full-Stack Developer & Co-Founder of SchoolOS AI",
+            "description": "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-founder and technical lead of SchoolOS AI, co-founder of SkyBizz Technologies, and builder of BuildCalcs.",
             "email": "mailto:mabubakerchughtai120@gmail.com",
+            "telephone": "+92-323-1011927",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Lahore",
@@ -130,24 +127,31 @@
               "alternateName": "UMT Lahore",
               "description": "BS Software Engineering"
             },
-            "worksFor": {
-              "@type": "Organization",
-              "name": "SchoolOS AI",
-              "url": "https://www.schoolosai.com"
-            },
+            "worksFor": [
+              {
+                "@type": "Organization",
+                "name": "SchoolOS AI",
+                "url": "https://www.schoolosai.com"
+              },
+              {
+                "@type": "Organization",
+                "name": "SkyBizz Technologies"
+              }
+            ],
             "knowsAbout": [
               "Next.js",
               "TypeScript",
+              "React",
               "Supabase",
               "PostgreSQL",
+              "Row-Level Security",
+              "Cloudflare Pages",
+              "Cloudflare D1",
+              "Vitest",
+              "Playwright",
               "Technical SEO",
               "Python",
-              "FastAPI",
-              "Artificial Intelligence",
-              "Machine Learning",
-              "Database Design",
-              "Full-Stack Development",
-              "Software Requirements Engineering"
+              "FastAPI"
             ],
             "sameAs": [
               "https://www.linkedin.com/in/abubaker-chughtai-a386aa337",
@@ -161,6 +165,7 @@
         ]
       }
     </script>
+    <!--HEAD_END-->
   </head>
   <body>
     <div id="root"></div>
