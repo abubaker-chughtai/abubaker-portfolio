@@ -1,6 +1,11 @@
 node_modules
 dist
+.cache
+.vercel
 .DS_Store
 *.local
 .env
 .env.*
+!.env.example
+test-results
+playwright-report

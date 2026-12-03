@@ -1,0 +1,117 @@
+# Design System — "Engineer's Notebook"
+
+**Site:** `abubakerchughtai.me`  
+**Aesthetic Direction:** Confident, calm, editorial engineering notebook—generous paper margins, large high-contrast display type, crisp `1px` architectural hairlines, tabular metadata, and a single warm vermilion-terracotta ink accent. Zero gradients, zero blurs/glows, zero glassmorphism, zero floating decorative chrome.
+
+---
+
+## 1. Theme Strategy & Default Choice
+
+- **Chosen Default:** **Light Mode (`#F6F4EF` Warm Paper)** when the visitor has no stored preference and their OS is not explicitly requesting dark mode; seamlessly switches to **Dark Mode (`#0E0E0C` Warm Carbon)** when `prefers-color-scheme: dark` is active or when toggled manually via the header button or `Ctrl/Cmd + K` command menu.
+- **Why Light by Default (Grounded in `RESEARCH.md`):**
+  1. **Anti-AI Differentiation:** Nearly every AI-generated developer template defaults to dark navy/black with glowing blue/purple orbs. Opening on warm `#F6F4EF` paper with crisp `#141413` ink immediately signals human editorial craft (echoing Paco Coursey, Shu Ding, Josh Comeau, and Guillermo Rauch).
+  2. **Daytime Recruiter Context & Screenshot Harmony:** Hiring managers review resumes, LinkedIn profiles, and portfolios predominantly in light-mode daytime browser sessions, and our fresh live captures of `buildcalcs.app` and `schoolosai.com` are rendered in light theme per project rules—sitting naturally on `#FFFFFF` cards over `#F6F4EF` paper.
+  3. **Zero-FOUC System Respect:** An inline `<head>` script resolves `localStorage.getItem("portfolio-theme")` or `prefers-color-scheme: dark` before first paint and updates both `document.documentElement.dataset.theme` and `<meta name="color-scheme">` + `<meta name="theme-color">`.
+
+---
+
+## 2. Color Tokens (Single Source of Truth in `src/index.css`)
+
+All colors live in `:root` (Light) and `html[data-theme="dark"]` (Dark). No gradients (`linear-gradient` / `radial-gradient`) or secondary accents are permitted anywhere in UI surfaces.
+
+| Token | Light (`#F6F4EF` Paper) | Dark (`#0E0E0C` Carbon) | Usage & WCAG AA Contrast Verification |
+| :--- | :--- | :--- | :--- |
+| `--bg-paper` | `#F6F4EF` | `#0E0E0C` | Primary page canvas |
+| `--bg-surface` | `#FFFFFF` | `#171715` | Elevated cards, dialogs, inputs, architectural diagram mats |
+| `--bg-subtle` | `#ECE9E1` | `#1F1F1C` | Subtle hover rows, code/chip backgrounds (`>= 4.5:1` with ink) |
+| `--text-ink` | `#141413` | `#F2F0EA` | Headings, primary prose, primary button fill (`16.7:1` light / `16.9:1` dark) |
+| `--text-secondary` | `#55534E` | `#C9C5BC` | Lead descriptions, bullet copy (`6.9:1` light / `11.4:1` dark) |
+| `--text-muted` | `#6E6B64` | `#9C978C` | Captions, dates, mono indices (`4.84:1` on paper, `5.32:1` on surface; `6.17:1` dark) |
+| `--border-hairline` | `rgba(20, 20, 19, 0.10)` | `rgba(242, 240, 234, 0.10)` | Section dividers, card borders, grid rules |
+| `--border-strong` | `rgba(20, 20, 19, 0.24)` | `rgba(242, 240, 234, 0.24)` | Form input borders, interactive chip outlines, active hovers |
+| `--accent` | `#B53D22` | `#E46F50` | **Single accent** — inline links, `:focus-visible` ring, status dot, 1 highlight/section (`5.23:1` on `#F6F4EF`, `5.75:1` on `#FFFFFF`; `6.16:1` on `#0E0E0C`, `5.72:1` on `#171715`) |
+| `--accent-tint` | `rgba(181, 61, 34, 0.08)` | `rgba(228, 111, 80, 0.12)` | Subtle active command-menu row or focus wash (same single hue) |
+
+### Accent Discipline Rules
+1. **Links & Interactive Accents:** Inline text links, active nav markers, and external arrow hover states.
+2. **Focus Ring:** `2px solid var(--accent)` with `3px` offset on `:focus-visible`.
+3. **Availability Dot:** Solid `8px` `--accent` dot beside *"Available for internships and freelance work"*.
+4. **Section Index Marker:** Monospace section index (`01`, `02`, …) — at most one accent highlight per section.
+5. **Primary Buttons:** Solid `--text-ink` background with `--bg-paper` label so the accent is never overused as a giant banner fill.
+
+---
+
+## 3. Typography System (SIL OFL, Self-Hosted WOFF2, Zero Google Fonts)
+
+All fonts are self-hosted in `public/fonts/` as Latin `.woff2` variable files under the **SIL Open Font License 1.1**, loaded with `font-display: swap`, `font-size-adjust: from-font`, and metric-matched `@font-face` fallbacks (`size-adjust`, `ascent-override`, `descent-override`) for `CLS = 0`. First-screen fonts (`Newsreader` Roman & `Instrument Sans` Roman) are `<link rel="preload">`ed in `index.html`.
+
+| Role | Family | License | Weights / Styles | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| **Display (`--font-display`)** | **Newsreader Variable** | SIL OFL 1.1 | `400–600`, Roman & Italic | Hero H1, page titles, section headings, pull numbers |
+| **Body (`--font-sans`)** | **Instrument Sans Variable** | SIL OFL 1.1 | `400–600` | Body prose (`16px+`), buttons, form fields, navigation |
+| **Mono (`--font-mono`)** | **JetBrains Mono Variable** | SIL OFL 1.1 | `400–500` | Section indices, dates, stack tags, `Ctrl K` badge, diagram labels |
+
+### Fluid Type Scale (`clamp()`, WCAG 1.4.4 200%-Zoom Safe: `max <= 2.5 × min`)
+
+| Token | Value | Mobile (`375px`) | Desktop (`1366px`) | Line Height | Tracking |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `--text-hero` | `clamp(2.35rem, 1.55rem + 3.2vw, 4.4rem)` | `~39.6px` | `~69.3px` | `1.04` | `-0.028em` |
+| `--text-h1` | `clamp(2.05rem, 1.45rem + 2.4vw, 3.5rem)` | `~33.8px` | `~55.0px` | `1.08` | `-0.024em` |
+| `--text-h2` | `clamp(1.65rem, 1.25rem + 1.5vw, 2.5rem)` | `~26.4px` | `~40.0px` | `1.15` | `-0.02em` |
+| `--text-h3` | `clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem)` | `~19.5px` | `~24.0px` | `1.3` | `-0.012em` |
+| `--text-lead` | `clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)` | `17px` | `20px` | `1.6` | `-0.005em` |
+| `--text-body` | `1rem` (`16px` min everywhere) | `16px` | `16px` | `1.65` | `0` |
+| `--text-small` | `0.875rem` (`14px` absolute floor) | `14px` | `14px` | `1.5` | `0.01em` |
+| `--text-mono` | `0.875rem` (`14px` — never `< 14px`) | `14px` | `14px` | `1.45` | `0.03em` |
+
+*Hard Rule Enforced:* No visible text element anywhere in the DOM drops below `0.875rem` (`14px`), and all body paragraphs sit at `1rem` (`16px`) or above with max measure `65ch`.
+
+---
+
+## 4. Spacing & Grid Scale
+
+- **Container (`--container-max`):** `72rem` (`1152px`) centered with responsive inline gutters `clamp(1.25rem, 4vw, 3rem)` (`20px` at `320–375px`, `48px` at `1366px+`).
+- **Editorial Prose Measure:** `65ch` max width for long-form case study sections and About narrative.
+- **Spacing Scale (`4px` / `0.25rem` base):**
+  - `--space-1`: `0.25rem` (`4px`)
+  - `--space-2`: `0.5rem` (`8px`)
+  - `--space-3`: `0.75rem` (`12px`)
+  - `--space-4`: `1rem` (`16px`)
+  - `--space-6`: `1.5rem` (`24px`)
+  - `--space-8`: `2rem` (`32px`)
+  - `--space-12`: `3rem` (`48px`)
+  - `--space-16`: `4rem` (`64px`)
+  - `--space-20`: `clamp(3.5rem, 6vw, 5.5rem)` (Section vertical padding)
+- **Touch Target Floor:** Every interactive `<button>`, `<a>` nav/CTA control, `<input>`, `<select>`, and command item enforces `min-height: 2.75rem` (`44px`) and `min-width: 2.75rem` (`44px`) without fixed `height` clipping.
+
+---
+
+## 5. Motion Principles
+
+- **Reveal on Scroll:** Optional progressive enhancement under `320ms` (`opacity` + `translateY(10px)` with `cubic-bezier(0.22, 1, 0.36, 1)`). Above-the-fold hero content is **never** hidden at `opacity: 0` so LCP fires immediately on static HTML paint.
+- **Interactive Hover & Focus:** `160ms` border-color, background-color, and subtle `translate(1px, -1px)` arrow shifts.
+- **Route Transitions:** Clean `200ms` opacity fade on client-side route navigation + scroll-to-top (or hash target).
+- **Reduced Motion:** `@media (prefers-reduced-motion: reduce)` disables all transitions, animations, and smooth scrolling instantaneously (`duration: 0.01ms`).
+
+---
+
+## 6. Core Component Specifications
+
+1. **Sticky Minimal Header (`Navbar`):**
+   - `1px` bottom hairline (`--border-hairline`), solid `--bg-paper` (96% opacity, no heavy glass blur), skip-to-content link as first focusable element, brand wordmark (`Abubaker Chughtai`), section/work links, `Ctrl K` search trigger button (`>= 44px`), theme toggle (`>= 44px`), and `Contact` link. Mobile (`< 768px`) keeps header clean with direct `Work`, `Contact`, `Menu / Cmd+K`, and `Theme` controls meeting `44×44px` targets without horizontal overflow at `320px`.
+2. **Hero Notebook Masthead:**
+   - Fits comfortably above the fold at both `1366×768` and `375×812`.
+   - Status row with `--accent` dot: *"Available for internships and freelance work"*.
+   - Large `Newsreader` display heading + crisp one-line value proposition grounded in `src/data`.
+   - Compact tabular proof chips (`2 live products`, `30 calculators`, `Co-founder of 2 companies`).
+   - Primary CTA (`See my work`), Secondary CTA (`Contact me`), inline `Download resume (PDF)` link, and clean editorial portrait on desktop (compact framed avatar beside status/bio on mobile so nothing pushes CTAs below `812px`).
+3. **Flagship Case Study Cards (`BuildCalcs` & `SchoolOS AI`):**
+   - `1px` `--border-hairline` `--bg-surface` cards with real light-mode product screenshots (`<picture>` AVIF + WebP, explicit `width` & `height`), structured metadata row (`Role · Year · Stack`), one-line outcome, *"Read case study"* internal route link (`/work/buildcalcs/`, `/work/schoolos-ai/`), and *"Visit live site"* external link.
+4. **Open-Source & Archive Project Cards:**
+   - Dedicated mid-size artifact card for `buildcalcs` npm package (`v0.1.1`, npm + GitHub links) and a clean two-column compact index for the two university course projects (`Full-Stack Sentiment Analysis` & `LibTrack`).
+5. **Case Study Template (`CaseStudyPage`):**
+   - Breadcrumb (`← All work`), Overview spec table (`Role`, `Timeline`, `Stack`, `Links`), sticky table-of-contents rail on desktop (`>= 1024px`), and the 9 required narrative sections including a custom accessible `<svg role="img">` architecture diagram and screenshots gallery, ending with a direct jump/form CTA for Contact.
+6. **Command Palette (`CommandMenu`):**
+   - Native `<dialog closedby="any">` modal (`Ctrl/Cmd + K`), instant client-side filtering over Sections, Case Studies, Copy Email (with live confirmation), Toggle Theme, and Download Resume (`Abubaker-Chughtai-Resume.pdf`). Full `combobox` + `listbox` ARIA pattern and `Esc` / backdrop light-dismiss.
+7. **Contact Section (`ContactForm`):**
+   - Two-column notebook layout: direct contact ledger on the left (Email with one-click copy, LinkedIn, GitHub, Phone `0323 1011927`) and the Web3Forms message form on the right (`Name`, `Email`, `Topic` select, `Message` min 20 chars, hidden `botcheck` honeypot, minimum time-on-form spam guard, post-interaction inline errors, and graceful missing-key fallback).
