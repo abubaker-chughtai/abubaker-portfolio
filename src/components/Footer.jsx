@@ -27,7 +27,7 @@ export default function Footer() {
         </nav>
 
         <p className="text-[0.875rem] text-[var(--text-muted)]">
-          Built with React 19, Vite, and Tailwind CSS — prerendered to static HTML on Vercel.
+          © {new Date().getFullYear()} {profile.name} · Lahore, Pakistan
         </p>
       </div>
     </footer>
