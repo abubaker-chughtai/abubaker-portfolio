@@ -5,10 +5,10 @@ export const projects = [
     title: "BuildCalcs — Free DIY Material Calculators",
     category: "Full-Stack Product",
     challenge: "Homeowners guess how much material to buy and end up making two trips to the store.",
-    contribution: "30 calculators with ft-in input, metric mode and shopping lists, checked against maker data.",
-    outcome: "Live site with 757 unit tests, 96 end-to-end tests and Lighthouse scores of 97 to 100.",
+    contribution: "36 calculators with ft-in input, metric mode and shopping lists, checked against maker data.",
+    outcome: "Live site with 853 unit tests, 102 end-to-end tests and Lighthouse scores of 97 to 100.",
     description:
-      "A free website with 30 home-improvement calculators for concrete, decks, fences, flooring, paint and landscaping. Each one shows the exact amount to buy, with a printable shopping list.",
+      "A free website with 36 home-improvement calculators for concrete, decks, fences, flooring, paint and landscaping. Each one shows the exact amount to buy, with a printable shopping list.",
     tech: ["Next.js", "TypeScript", "Cloudflare Pages", "Cloudflare D1", "Vitest", "Playwright"],
     liveUrl: "https://buildcalcs.app",
     liveLabel: "Visit buildcalcs.app",

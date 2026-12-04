@@ -11,14 +11,14 @@ export default function ArchitectureDiagram({ type }) {
         >
           <title id="bc-arch-title">BuildCalcs System Architecture</title>
           <desc id="bc-arch-desc">
-            Pure TypeScript estimator modules feed both the Next.js web application on Cloudflare Pages and D1 and the open-source buildcalcs npm package, verified by 757 Vitest unit tests and 96 Playwright E2E tests.
+            Pure TypeScript estimator modules feed both the Next.js web application on Cloudflare Pages and D1 and the open-source buildcalcs npm package, verified by 853 Vitest unit tests and 102 Playwright E2E tests.
           </desc>
 
           {/* Box 1: Estimator Core */}
           <rect x="16" y="34" width="230" height="198" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
           <text x="32" y="64" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">01 · ESTIMATOR CORE</text>
           <text x="32" y="92" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">Pure TypeScript Modules</text>
-          <text x="32" y="118" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• 30+ material formulas</text>
+          <text x="32" y="118" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• 36 material calculators</text>
           <text x="32" y="140" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• ft-in &amp; metric conversions</text>
           <text x="32" y="162" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Checked vs. PS 20 / maker data</text>
           <rect x="32" y="182" width="198" height="34" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
@@ -36,7 +36,7 @@ export default function ArchitectureDiagram({ type }) {
           <text x="334" y="140" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Printable &amp; shareable shopping lists</text>
           <text x="334" y="162" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• JSON-LD &amp; strict CSP headers</text>
           <rect x="334" y="182" width="212" height="34" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-          <text x="344" y="204" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12.5">757 Vitest · 96 Playwright</text>
+          <text x="344" y="204" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12.5">853 Vitest · 102 Playwright</text>
 
           {/* Arrow 2 -> 3 */}
           <line x1="562" y1="112" x2="622" y2="112" stroke="var(--text-muted)" strokeWidth="1.5" />
@@ -73,7 +73,7 @@ export default function ArchitectureDiagram({ type }) {
           <text x="24" y="186" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">02 · WEB INTERFACE &amp; QA</text>
           <text x="24" y="212" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">Next.js + TypeScript UI</text>
           <text x="24" y="236" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">Printable shopping lists · axe 0</text>
-          <text x="24" y="260" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">757 Vitest · 96 Playwright E2E</text>
+          <text x="24" y="260" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">853 Vitest · 102 Playwright E2E</text>
 
           <line x1="170" y1="278" x2="170" y2="302" stroke="var(--text-muted)" strokeWidth="1.5" />
           <polygon points="165,300 170,308 175,300" fill="var(--text-muted)" />

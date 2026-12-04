@@ -154,7 +154,7 @@ const ROUTES = [
     meta: {
       title: "BuildCalcs Case Study — Abubaker Chughtai",
       description:
-        "How I built BuildCalcs: 30 free DIY material calculators in Next.js and TypeScript with 757 unit tests, 96 Playwright tests, and Lighthouse 97–100.",
+        "How I built BuildCalcs: 36 free DIY material calculators in Next.js and TypeScript with 853 unit tests, 102 Playwright tests, and Lighthouse 97–100.",
       canonical: "https://abubakerchughtai.me/work/buildcalcs/",
       ogType: "article",
       ogImage: "https://abubakerchughtai.me/og/work-buildcalcs.png",
@@ -170,7 +170,7 @@ const ROUTES = [
             name: "BuildCalcs — Free DIY Material Calculators (Case Study)",
             headline: "BuildCalcs — Free DIY Material Calculators",
             description:
-              "Engineering case study of BuildCalcs: 30 home-improvement material calculators built with Next.js, TypeScript, Cloudflare Pages and D1, 757 unit tests, and 96 Playwright tests.",
+              "Engineering case study of BuildCalcs: 36 home-improvement material calculators built with Next.js, TypeScript, Cloudflare Pages and D1, 853 unit tests, and 102 Playwright tests.",
             dateModified: "2026-12-04",
             inLanguage: "en-PK",
             author: {
@@ -189,7 +189,7 @@ const ROUTES = [
             applicationCategory: "UtilitiesApplication",
             operatingSystem: "Web",
             description:
-              "Free website with 30 home-improvement calculators with feet-and-inches input, metric mode, and printable shopping lists.",
+              "Free website with 36 home-improvement calculators with feet-and-inches input, metric mode, and printable shopping lists.",
             author: {
               "@type": "Person",
               name: "Abubaker Chughtai",

@@ -184,7 +184,7 @@ story.extend([header, Spacer(1, 3.5)])
 story += section("Profile")
 story.append(
     Paragraph(
-        "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-founder and technical lead of SchoolOS AI, a school management platform for private schools in Pakistan, co-founder of SkyBizz Technologies, and builder of BuildCalcs, a free set of 30 home-improvement calculators for US homeowners. Builds with Next.js, TypeScript, Supabase and PostgreSQL, with a focus on tests, accessibility, speed and clear interfaces.",
+        "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-founder and technical lead of SchoolOS AI, a school management platform for private schools in Pakistan, co-founder of SkyBizz Technologies, and builder of BuildCalcs, a free set of 36 home-improvement calculators for US homeowners. Builds with Next.js, TypeScript, Supabase and PostgreSQL, with a focus on tests, accessibility, speed and clear interfaces.",
         styles["Body"],
     )
 )
@@ -206,7 +206,7 @@ projects = [
     (
         "BuildCalcs - buildcalcs.app",
         "Next.js, TypeScript, Cloudflare Pages and D1, Vitest, Playwright",
-        "30 free home-improvement calculators with ft-in input, metric mode and printable shopping lists. Formulas checked against manufacturer data and building codes; 757 unit tests, 96 end-to-end tests, zero accessibility violations, Lighthouse 97-100.",
+        "36 free home-improvement calculators with ft-in input, metric mode and printable shopping lists. Formulas checked against manufacturer data and building codes; 853 unit tests, 102 end-to-end tests, zero accessibility violations, Lighthouse 97-100.",
     ),
     (
         "SchoolOS AI - schoolosai.com",

@@ -4,7 +4,7 @@ import { useRouter } from "../utils/router.js";
 
 const PROOF_CHIPS = [
   "2 live products",
-  "30 calculators",
+  "36 calculators",
   "Co-founder of 2 companies",
 ];
 

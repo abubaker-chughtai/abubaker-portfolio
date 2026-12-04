@@ -6,10 +6,10 @@ export const caseStudies = {
     name: "BuildCalcs",
     headline: "BuildCalcs — Free DIY Material Calculators",
     subtitle:
-      "30 home-improvement material calculators with feet-and-inches input, metric mode, and printable store-ready shopping lists—backed by 757 unit tests and 96 end-to-end tests.",
+      "36 home-improvement material calculators with feet-and-inches input, metric mode, and printable store-ready shopping lists—backed by 853 unit tests and 102 end-to-end tests.",
     seoTitle: "BuildCalcs Case Study — Abubaker Chughtai",
     seoDescription:
-      "How I built BuildCalcs: 30 free DIY material calculators in Next.js and TypeScript with 757 unit tests, 96 Playwright tests, and Lighthouse 97–100.",
+      "How I built BuildCalcs: 36 free DIY material calculators in Next.js and TypeScript with 853 unit tests, 102 Playwright tests, and Lighthouse 97–100.",
     ogImage: "https://abubakerchughtai.me/og/work-buildcalcs.png",
     role: "Creator & Full-Stack Developer",
     year: "2026 — Present",
@@ -24,7 +24,7 @@ export const caseStudies = {
       "Playwright",
     ],
     outcomeOneLiner:
-      "Live site with 757 unit tests, 96 end-to-end tests, zero axe violations, and Lighthouse scores of 97 to 100, plus an open-source npm package.",
+      "Live site with 853 unit tests, 102 end-to-end tests, zero axe violations, and Lighthouse scores of 97 to 100, plus an open-source npm package.",
     links: [
       { label: "Visit buildcalcs.app", href: "https://buildcalcs.app", primary: true },
       { label: "npm package (v0.1.1)", href: "https://www.npmjs.com/package/buildcalcs" },
@@ -65,7 +65,7 @@ export const caseStudies = {
       "JavaScript developers who need verified construction estimators without rewriting material math from scratch, served through the companion open-source buildcalcs npm package.",
     ],
     whatIBuilt: [
-      "A free web platform launched with 30 home-improvement calculators across concrete and masonry, decking, fencing, flooring, roofing, walls and drywall, insulation, painting, and landscaping.",
+      "A free web platform with 36 home-improvement calculators across concrete and masonry, decking, fencing, flooring, roofing, walls and drywall, insulation, painting, and landscaping.",
       "Dual-unit inputs supporting US feet-and-inches (ft-in) and metric measurements, dimension or total-area modes, and preset project sizes.",
       "Purchasable retail outputs—such as 80 lb vs. 60 lb concrete bag counts alongside ready-mix cubic yards, paint gallons with door and window deductions, and 20-ft rebar bar counts—paired with one-click print, copy, and share shopping lists.",
       "A zero-dependency open-source JavaScript library published on npm as buildcalcs (v0.1.1) containing concrete, paint, tile, drywall, flooring, mulch, roofing, and fence estimators.",
@@ -89,15 +89,15 @@ export const caseStudies = {
     ],
     diagramType: "buildcalcs",
     quality: [
-      "757 automated unit tests in Vitest covering estimator formulas, imperial/metric conversions, waste factors, and boundary inputs.",
-      "96 end-to-end tests in Playwright verifying interactive calculator flows, shopping list outputs, and navigation across devices.",
+      "853 automated unit tests in Vitest covering estimator formulas, imperial/metric conversions, waste factors, and boundary inputs.",
+      "102 end-to-end tests in Playwright verifying interactive calculator flows, shopping list outputs, and navigation across devices.",
       "Zero accessibility violations verified with axe (WCAG), keyboard-navigable controls, and clear form labels.",
       "Lighthouse scores of 97 to 100, strict Content Security Policy headers, and structured data markup across calculators.",
     ],
     results: [
       "Shipped and live at buildcalcs.app with free, no-account access across desktop and mobile.",
       "Published the open-source companion library buildcalcs (v0.1.1) on npm and GitHub with Node.js test runner coverage.",
-      "Maintained 757 unit tests, 96 Playwright E2E tests, zero axe accessibility violations, and 97–100 Lighthouse performance.",
+      "Maintained 853 unit tests, 102 Playwright E2E tests, zero axe accessibility violations, and 97–100 Lighthouse performance.",
     ],
     whatsNext: [
       "Continuing to expand calculator coverage across remodeling trades while checking every new formula against manufacturer labels and building codes.",
