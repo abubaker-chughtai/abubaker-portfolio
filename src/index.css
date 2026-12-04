@@ -170,21 +170,23 @@ body {
   overflow-x: clip;
 }
 
-h1,
-h2,
-h3,
-.font-editorial {
-  font-family: var(--font-display);
-  font-weight: 460;
-  color: var(--text-ink);
-  text-wrap: balance;
-  margin: 0;
-}
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-display);
+    font-weight: 460;
+    color: var(--text-ink);
+    text-wrap: balance;
+    margin: 0;
+  }
 
-p {
-  margin: 0;
-  text-wrap: pretty;
-  overflow-wrap: break-word;
+  p {
+    margin: 0;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
 }
 
 a,

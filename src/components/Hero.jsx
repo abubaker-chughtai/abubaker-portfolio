@@ -4,7 +4,6 @@ import { useRouter } from "../utils/router.js";
 
 const PROOF_CHIPS = [
   "2 live products",
-  "36 calculators",
   "Co-founder of 2 companies",
 ];
 
@@ -24,7 +23,7 @@ export default function Hero() {
           <div className="min-w-0">
             {/* Status line + compact mobile portrait */}
             <div className="flex items-center justify-between gap-3">
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[0.875rem] text-[var(--text-secondary)]">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[0.875rem] leading-snug text-[var(--text-secondary)]">
                 <span
                   className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
                   aria-hidden="true"
@@ -44,7 +43,7 @@ export default function Hero() {
             </div>
 
             {/* Name & Value Proposition */}
-            <h1 className="mt-4 text-[length:var(--text-hero)] leading-[1.03] tracking-[-0.028em] sm:mt-5">
+            <h1 className="mt-5 text-[length:var(--text-hero)] leading-[1.08] tracking-[-0.028em] sm:mt-6">
               {profile.name}
             </h1>
 
