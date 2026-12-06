@@ -6,6 +6,7 @@ import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const BUILD_TIME = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
 const DIST_DIR = path.resolve(__dirname, "../dist");
 
 function escapeHtml(str) {
@@ -67,7 +68,7 @@ const ROUTES = [
             description:
               "Full-stack developer in Lahore building SchoolOS AI and BuildCalcs with Next.js, TypeScript, Supabase, and PostgreSQL.",
             inLanguage: "en-PK",
-            dateModified: "2026-12-04",
+            dateModified: BUILD_TIME,
             mainEntity: { "@id": "https://abubakerchughtai.me/#person" },
             isPartOf: { "@id": "https://abubakerchughtai.me/#website" },
           },
@@ -171,7 +172,7 @@ const ROUTES = [
             headline: "BuildCalcs — Free DIY Material Calculators",
             description:
               "Engineering case study of BuildCalcs: 36 home-improvement material calculators built with Next.js, TypeScript, Cloudflare Pages and D1, 853 unit tests, and 102 Playwright tests.",
-            dateModified: "2026-12-04",
+            dateModified: BUILD_TIME,
             inLanguage: "en-PK",
             author: {
               "@type": "Person",
@@ -228,7 +229,7 @@ const ROUTES = [
             headline: "SchoolOS AI — School Management Platform",
             description:
               "Engineering case study of SchoolOS AI: multi-school management platform for private schools in Pakistan built with Next.js, TypeScript, and Supabase PostgreSQL with Row-Level Security.",
-            dateModified: "2026-12-04",
+            dateModified: BUILD_TIME,
             inLanguage: "en-PK",
             author: {
               "@type": "Person",
