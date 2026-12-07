@@ -13,7 +13,7 @@ export const experience = [
   {
     role: "Co-Founder",
     company: "SkyBizz Technologies · Lahore",
-    period: "2026 — Present",
+    period: "Aug 2026 — Present",
     bullets: [
       "Co-founded SkyBizz Technologies with Muhammad Aazib Shahbaz, an AI-native software house that builds custom software for clients and its own business products.",
       "SkyBizz Desktop: sales, purchase, stock and ledger software, in daily use at a distribution business with real data.",
@@ -23,10 +23,10 @@ export const experience = [
   {
     role: "Customer Service Sales Representative",
     company: "Pakistan Law Bot · Pixel PK",
-    period: "Jan 2026 — Present",
+    period: "Jan 2026 — Nov 2026",
     bullets: [
-      "Respond to customer queries and provide product support for Pakistan LawBot.",
-      "Maintain and update lead records in CRM and Google Sheets for accurate tracking and follow-up.",
+      "Responded to customer queries and provided product support for Pakistan LawBot.",
+      "Maintained and updated lead records in CRM and Google Sheets for accurate tracking and follow-up.",
     ],
   },
   {

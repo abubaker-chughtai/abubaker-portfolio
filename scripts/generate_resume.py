@@ -249,7 +249,7 @@ experience = [
     (
         "Co-Founder",
         "SkyBizz Technologies - Lahore",
-        "2026 - Present",
+        "Aug 2026 - Present",
         [
             "Co-founded an AI-native software house with Muhammad Aazib Shahbaz that builds custom software for clients and its own business products.",
             "SkyBizz Desktop: sales, purchase, stock and ledger software in daily use at a distribution business. Building SkyBizz Cloud for shops, marts, distributors and pharmacies.",
@@ -258,8 +258,8 @@ experience = [
     (
         "Customer Service Sales Representative",
         "Pakistan Law Bot - Pixel PK",
-        "Jan 2026 - Present",
-        ["Support Pakistan LawBot customers and maintain lead records in CRM and Google Sheets."],
+        "Jan 2026 - Nov 2026",
+        ["Supported Pakistan LawBot customers and maintained lead records in CRM and Google Sheets."],
     ),
     (
         "Educational Consultant",
