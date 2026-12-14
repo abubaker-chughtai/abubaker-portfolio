@@ -1,14 +1,34 @@
 export const projects = [
   {
+    id: "schoolos",
+    featured: true,
+    title: "SchoolOS AI — School Management Platform",
+    category: "SaaS · Co-Founder & Technical Lead",
+    challenge: "Private schools in Pakistan run admissions, fees and attendance on paper, Excel and separate apps.",
+    contribution:
+      "Lead technical architecture, development, testing and deployment: admissions, attendance with fingerprint devices, timetable, fees and challans in PKR, results, notices, a Super Admin console and an AI assistant in English, Urdu and Roman Urdu.",
+    outcome:
+      "Live multi-school platform with role-based access, PostgreSQL row-level security, automated tests, and nightly encrypted backups.",
+    description:
+      "One workspace for the whole school day, from admission to fee challans, for owners, principals, accountants, teachers, parents and students.",
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel", "AI Assistant"],
+    liveUrl: "https://www.schoolosai.com",
+    liveLabel: "Visit schoolosai.com",
+    githubUrl: null,
+    note: "Live product",
+    visual: "school",
+  },
+  {
     id: "buildcalcs",
     featured: true,
     title: "BuildCalcs — Free DIY Material Calculators",
     category: "Full-Stack Product",
     challenge: "Homeowners guess how much material to buy and end up making two trips to the store.",
-    contribution: "36 calculators with ft-in input, metric mode and shopping lists, checked against maker data.",
-    outcome: "Live site with 853 unit tests, 102 end-to-end tests and Lighthouse scores of 97 to 100.",
+    contribution: "48 free calculators with ft-in input, metric mode and shopping lists, checked against maker data.",
+    outcome:
+      "Live site with 48 free calculators, 1,116 unit tests, 147 end-to-end tests, mobile Lighthouse 96 to 100, and 0 axe violations, plus an open-source npm package.",
     description:
-      "A free website with 36 home-improvement calculators for concrete, decks, fences, flooring, paint and landscaping. Each one shows the exact amount to buy, with a printable shopping list.",
+      "A free website with 48 home-improvement calculators for concrete, decks, fences, flooring, paint and landscaping. Each one shows the exact amount to buy, with a printable shopping list.",
     tech: ["Next.js", "TypeScript", "Cloudflare Pages", "Cloudflare D1", "Vitest", "Playwright"],
     liveUrl: "https://buildcalcs.app",
     liveLabel: "Visit buildcalcs.app",
@@ -17,21 +37,23 @@ export const projects = [
     visual: "calc",
   },
   {
-    id: "schoolos",
-    featured: false,
-    title: "SchoolOS AI — School Management Platform",
-    category: "SaaS · Co-Founder & Technical Lead",
-    challenge: "Private schools in Pakistan run admissions, fees and attendance on paper, Excel and separate apps.",
-    contribution: "Built the full platform: admissions, attendance with fingerprint devices, timetable, fees and challans in PKR, results, notices, a Super Admin console and an AI assistant that answers in English, Urdu and Roman Urdu.",
-    outcome: "A multi-school platform with role-based access, row-level security, automated tests and nightly backups, now preparing its first school pilot.",
+    id: "skybizz",
+    featured: true,
+    title: "SkyBizz — ERP for Trading Businesses",
+    category: "Co-Founder & Product Lead",
+    challenge: "Distributors, wholesalers and shops track stock, sales and credit across registers and spreadsheets, or get tied to one desktop PC.",
+    contribution:
+      "Lead product discovery, trader workflows (bills, khata, petty cash, GRN, rate list), owner-first business rules, Cloud scope register, and release verification.",
+    outcome:
+      "SkyBizz Desktop, a Windows ERP on sale with a one-time license and in use with multiple businesses, and SkyBizz Cloud, a multi-business cloud ERP in development, for distributors, wholesalers and retailers.",
     description:
-      "One workspace for the whole school day, from admission to fee challans, for owners, principals, accountants, teachers, parents and students.",
-    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel", "AI Assistant"],
-    liveUrl: "https://www.schoolosai.com",
-    liveLabel: "Visit schoolosai.com",
+      "Commercial Windows ERP on sale and multi-tenant cloud ERP in active development for trading businesses.",
+    tech: ["Product Strategy", "Requirements", "Workflow Design", "Electron", "Next.js", "PostgreSQL (RLS)"],
+    liveUrl: null,
+    liveLabel: null,
     githubUrl: null,
-    note: "Pilot in preparation",
-    visual: "school",
+    note: "Desktop on sale · Cloud in development",
+    visual: "erp",
   },
   {
     id: "buildcalcs-js",

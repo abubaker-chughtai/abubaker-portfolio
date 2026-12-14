@@ -33,10 +33,10 @@ styles.add(
         name="Name",
         parent=styles["Heading1"],
         fontName="Times-Bold",
-        fontSize=22,
-        leading=24,
+        fontSize=21,
+        leading=23,
         textColor=INK,
-        spaceAfter=2,
+        spaceAfter=1.5,
     )
 )
 styles.add(
@@ -44,8 +44,8 @@ styles.add(
         name="Role",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=9.8,
-        leading=12.5,
+        fontSize=9.3,
+        leading=11.8,
         textColor=ACCENT,
     )
 )
@@ -54,8 +54,8 @@ styles.add(
         name="Contact",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8.0,
-        leading=10.8,
+        fontSize=7.9,
+        leading=10.4,
         textColor=SECONDARY,
     )
 )
@@ -64,11 +64,11 @@ styles.add(
         name="Section",
         parent=styles["Heading2"],
         fontName="Helvetica-Bold",
-        fontSize=8.8,
-        leading=11,
+        fontSize=8.5,
+        leading=10.5,
         textColor=ACCENT,
-        spaceBefore=5.5,
-        spaceAfter=2.5,
+        spaceBefore=4.8,
+        spaceAfter=2,
     )
 )
 styles.add(
@@ -76,8 +76,8 @@ styles.add(
         name="Job",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=8.8,
-        leading=10.8,
+        fontSize=8.5,
+        leading=10.4,
         textColor=INK,
     )
 )
@@ -86,8 +86,8 @@ styles.add(
         name="Meta",
         parent=styles["Normal"],
         fontName="Courier",
-        fontSize=7.8,
-        leading=10,
+        fontSize=7.6,
+        leading=9.6,
         textColor=MUTED,
         alignment=TA_RIGHT,
     )
@@ -97,8 +97,8 @@ styles.add(
         name="Body",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8.2,
-        leading=10.4,
+        fontSize=8.0,
+        leading=10.0,
         textColor=INK,
     )
 )
@@ -108,7 +108,7 @@ styles.add(
         parent=styles["Body"],
         leftIndent=8,
         firstLineIndent=-7,
-        spaceAfter=1.2,
+        spaceAfter=1.0,
         textColor=SECONDARY,
     )
 )
@@ -117,8 +117,8 @@ styles.add(
         name="Small",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=7.8,
-        leading=9.8,
+        fontSize=7.6,
+        leading=9.5,
         textColor=SECONDARY,
     )
 )
@@ -127,14 +127,14 @@ styles.add(
 def section(title):
     return [
         Paragraph(title.upper(), styles["Section"]),
-        HRFlowable(width="100%", thickness=0.6, color=LINE, spaceAfter=3.5),
+        HRFlowable(width="100%", thickness=0.6, color=LINE, spaceAfter=3),
     ]
 
 
 def role_row(title, org, dates):
     left = Paragraph(f"{title}<br/><font color='#55534E'>{org}</font>", styles["Job"])
     right = Paragraph(dates, styles["Meta"])
-    table = Table([[left, right]], colWidths=[142 * mm, 38 * mm])
+    table = Table([[left, right]], colWidths=[142 * mm, 40 * mm])
     table.setStyle(
         TableStyle(
             [
@@ -142,7 +142,7 @@ def role_row(title, org, dates):
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                 ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0.8),
             ]
         )
     )
@@ -153,7 +153,7 @@ story = []
 header_left = [
     Paragraph("Abubaker Chughtai", styles["Name"]),
     Paragraph(
-        "Full-Stack Developer | Next.js, TypeScript, Supabase | BS Software Engineering @ UMT",
+        "Full-Stack Developer | Co-Founder at SchoolOS AI & SkyBizz | BSSE @ UMT",
         styles["Role"],
     ),
 ]
@@ -166,7 +166,7 @@ header_right = Paragraph(
     "<link href='https://abubakerchughtai.me/' color='#B53D22'>abubakerchughtai.me</link>",
     styles["Contact"],
 )
-header = Table([[header_left, header_right]], colWidths=[106 * mm, 74 * mm])
+header = Table([[header_left, header_right]], colWidths=[108 * mm, 74 * mm])
 header.setStyle(
     TableStyle(
         [
@@ -179,80 +179,47 @@ header.setStyle(
         ]
     )
 )
-story.extend([header, Spacer(1, 3.5)])
+story.extend([header, Spacer(1, 3)])
 
 story += section("Profile")
 story.append(
     Paragraph(
-        "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-founder and technical lead of SchoolOS AI, a school management platform for private schools in Pakistan, co-founder of SkyBizz Technologies, and builder of BuildCalcs, a free set of 36 home-improvement calculators for US homeowners. Builds with Next.js, TypeScript, Supabase and PostgreSQL, with a focus on tests, accessibility, speed and clear interfaces.",
+        "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-Founder and Technical Lead of SchoolOS AI (school management platform for private schools in Pakistan), Co-Founder and Product Lead of SkyBizz Technologies (SkyBizz Desktop Windows ERP on sale and SkyBizz Cloud ERP in development), and creator of BuildCalcs (48 free DIY material calculators). Builds with Next.js, TypeScript, Supabase and PostgreSQL, focused on clear workflows, tests, accessibility and speed.",
         styles["Body"],
     )
 )
 
-story += section("Technical Skills")
+story += section("Technical and Product Skills")
 story.append(
     Paragraph(
         "<b>Full-stack:</b> Next.js, React, TypeScript, Tailwind CSS, Node.js, FastAPI<br/>"
         "<b>Data and cloud:</b> Supabase, PostgreSQL, row-level security, Cloudflare Pages and D1, Vercel, SQL<br/>"
         "<b>Quality and SEO:</b> Vitest, Playwright, accessibility (WCAG, axe), Lighthouse, technical SEO, structured data<br/>"
-        "<b>AI and languages:</b> AI assistants (Gemini, Claude), DistilBERT, Python, JavaScript, C++<br/>"
-        "<b>Professional:</b> Requirements engineering, system design, customer service, CRM, Google Workspace",
+        "<b>Product, AI and languages:</b> Product strategy, requirements and workflow design, AI assistants (Gemini, Claude), DistilBERT, Python, JavaScript, C++",
         styles["Body"],
     )
 )
 
-story += section("Projects")
-projects = [
-    (
-        "BuildCalcs - buildcalcs.app",
-        "Next.js, TypeScript, Cloudflare Pages and D1, Vitest, Playwright",
-        "36 free home-improvement calculators with ft-in input, metric mode and printable shopping lists. Formulas checked against manufacturer data and building codes; 853 unit tests, 102 end-to-end tests, zero accessibility violations, Lighthouse 97-100.",
-    ),
-    (
-        "SchoolOS AI - schoolosai.com",
-        "Next.js, TypeScript, Supabase (PostgreSQL), Vercel",
-        "Multi-school management platform for private schools in Pakistan, with an AI assistant that answers in English, Urdu and Roman Urdu.",
-    ),
-    (
-        "buildcalcs - open-source npm package",
-        "JavaScript, npm (v0.1.1)",
-        "Zero-dependency estimators for concrete, paint, tile, drywall, flooring, mulch, roofing and fences.",
-    ),
-    (
-        "Sentiment Analysis and LibTrack",
-        "Python, FastAPI, DistilBERT, SQL",
-        "DistilBERT review classifier served through FastAPI, and a 3NF library database with EER diagrams and stored procedures.",
-    ),
-]
-for title, tech, result in projects:
-    story.append(
-        KeepTogether(
-            [
-                role_row(title, tech, ""),
-                Paragraph(f"- {result}", styles["ResumeBullet"]),
-            ]
-        )
-    )
-
 story += section("Experience")
 experience = [
     (
-        "Co-Founder and Technical Lead",
+        "Co-Founder & Technical Lead",
         "SchoolOS AI - Lahore",
         "Aug 2026 - Present",
         [
-            "Lead product and engineering for a school management platform for private schools in Pakistan.",
-            "Built admissions, attendance with fingerprint devices, timetable, fees and challans in PKR, results and parent portals, plus an AI assistant that answers in English, Urdu and Roman Urdu.",
-            "Set up multi-school data with role-based access, row-level security, automated tests and nightly backups.",
+            "Lead technical architecture, development, automated testing and deployment for a multi-school platform in Pakistan, working with Co-Founder & Product Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
+            "Built admissions, attendance with fingerprint devices, timetable, diary, PKR fees and challans, results, parent/student portals, and an AI assistant in English, Urdu and Roman Urdu.",
+            "Configured multi-school PostgreSQL row-level security, role-based access, Super Admin console, nightly encrypted backups and error monitoring.",
         ],
     ),
     (
-        "Co-Founder",
+        "Co-Founder & Product Lead",
         "SkyBizz Technologies - Lahore",
         "Aug 2026 - Present",
         [
-            "Co-founded an AI-native software house with Muhammad Aazib Shahbaz that builds custom software for clients and its own business products.",
-            "SkyBizz Desktop: sales, purchase, stock and ledger software in daily use at a distribution business. Building SkyBizz Cloud for shops, marts, distributors and pharmacies.",
+            "Gathered requirements from trading businesses and designed daily ERP workflows—bills, customer ledger (khata), petty cash, GRN and rate list—using the names staff already use.",
+            "Set owner-first business rules (owner-only bill price edits, credit approvals, cost and profit visibility; solo-owner operation) and cut unused scope to keep screens simple.",
+            "Defined the SkyBizz Cloud scope register, online-first pilot and business-type packs, and verified each Desktop release against real business use with Technical Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
         ],
     ),
     (
@@ -273,7 +240,7 @@ experience = [
         "Account Manager",
         "Unique Science Academy - Shama Chapter",
         "Jul 2024 - Dec 2025",
-        ["Managed academy accounts, administration and records."],
+        ["Managed academy accounts, administration and institutional records."],
     ),
 ]
 for title, org, dates, bullets in experience:
@@ -282,25 +249,58 @@ for title, org, dates, bullets in experience:
     ]
     story.append(KeepTogether(block))
 
+story += section("Selected Projects")
+projects = [
+    (
+        "SchoolOS AI - schoolosai.com",
+        "Next.js, TypeScript, Supabase (PostgreSQL RLS), Vercel",
+        "Live multi-school management platform for private schools in Pakistan with an English, Urdu and Roman Urdu AI assistant.",
+    ),
+    (
+        "BuildCalcs - buildcalcs.app",
+        "Next.js, TypeScript, Cloudflare Pages and D1, Vitest, Playwright",
+        "48 free home-improvement calculators with ft-in input, metric mode and printable shopping lists; 1,116 unit tests, 147 end-to-end tests, 0 axe violations, mobile Lighthouse 96-100.",
+    ),
+    (
+        "SkyBizz ERP - Desktop and Cloud",
+        "Product Strategy, Requirements, Electron, Next.js, PostgreSQL (RLS)",
+        "SkyBizz Desktop (Windows ERP on sale with a one-time license, in use with multiple businesses) and SkyBizz Cloud (multi-business cloud ERP in development for distributors, wholesalers and retailers).",
+    ),
+    (
+        "buildcalcs npm package, Sentiment Analysis and LibTrack",
+        "JavaScript (npm v0.1.1), Python, FastAPI, DistilBERT, SQL",
+        "Zero-dependency JavaScript material estimators on npm, plus a FastAPI DistilBERT classifier and a 3NF library database.",
+    ),
+]
+for title, tech, result in projects:
+    story.append(
+        KeepTogether(
+            [
+                role_row(title, tech, ""),
+                Paragraph(f"- {result}", styles["ResumeBullet"]),
+            ]
+        )
+    )
+
 story += section("Education and Research")
 education = Table(
     [
         [
             Paragraph(
-                "<b>BS Software Engineering</b><br/><font color='#55534E'>University of Management and Technology (UMT), Lahore</font>",
+                "<b>BS Software Engineering</b> — <font color='#55534E'>University of Management and Technology (UMT), Lahore</font>",
                 styles["Body"],
             ),
             Paragraph("Oct 2024 - Present", styles["Meta"]),
         ],
         [
             Paragraph(
-                "<b>ICS (Physics)</b><br/><font color='#55534E'>Crescent Model Higher Secondary School</font>",
+                "<b>ICS (Physics)</b> — <font color='#55534E'>Crescent Model Higher Secondary School</font>",
                 styles["Body"],
             ),
             Paragraph("Aug 2022 - Apr 2024", styles["Meta"]),
         ],
     ],
-    colWidths=[142 * mm, 38 * mm],
+    colWidths=[142 * mm, 40 * mm],
 )
 education.setStyle(
     TableStyle(
@@ -308,8 +308,8 @@ education.setStyle(
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 0),
             ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 1),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+            ("TOPPADDING", (0, 0), (-1, -1), 0.5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
         ]
     )
 )
@@ -324,10 +324,10 @@ story.append(
 doc = SimpleDocTemplate(
     str(OUTPUT),
     pagesize=A4,
-    rightMargin=15 * mm,
-    leftMargin=15 * mm,
-    topMargin=12 * mm,
-    bottomMargin=11 * mm,
+    rightMargin=14 * mm,
+    leftMargin=14 * mm,
+    topMargin=10.5 * mm,
+    bottomMargin=10 * mm,
     title="Abubaker Chughtai - Resume",
     author="Abubaker Chughtai",
 )

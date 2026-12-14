@@ -18,10 +18,13 @@ function escapeHtml(str) {
 }
 
 function buildHeadMarkup(meta) {
+  const preloadTag = meta.preloadImage
+    ? `\n    <link rel="preload" as="image" href="${escapeHtml(meta.preloadImage.href)}" type="${escapeHtml(meta.preloadImage.type)}" fetchpriority="high" />`
+    : "";
+
   return `<!--HEAD_START-->
     <title>${escapeHtml(meta.title)}</title>
-    <meta name="description" content="${escapeHtml(meta.description)}" />
-    <link rel="preload" as="image" href="${escapeHtml(meta.preloadImage.href)}" type="${escapeHtml(meta.preloadImage.type)}" fetchpriority="high" />
+    <meta name="description" content="${escapeHtml(meta.description)}" />${preloadTag}
     <link rel="canonical" href="${escapeHtml(meta.canonical)}" />
     <link rel="alternate" hreflang="en" href="${escapeHtml(meta.canonical)}" />
     <link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.canonical)}" />
@@ -49,13 +52,13 @@ const ROUTES = [
     route: "/",
     outFile: path.join(DIST_DIR, "index.html"),
     meta: {
-      title: "Abubaker Chughtai — Full-Stack Developer",
+      title: "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs",
       description:
-        "Full-stack developer in Lahore building SchoolOS AI and BuildCalcs with Next.js, TypeScript, Supabase, and PostgreSQL. BSSE at UMT.",
+        "Full-stack developer in Lahore. Co-founder of SchoolOS AI and SkyBizz Technologies, creator of BuildCalcs, and BS Software Engineering student at UMT.",
       canonical: "https://abubakerchughtai.me/",
       ogType: "website",
       ogImage: "https://abubakerchughtai.me/og/home.png",
-      ogAlt: "Abubaker Chughtai — Full-stack developer building SchoolOS AI and BuildCalcs",
+      ogAlt: "Abubaker Chughtai — Co-founder of SchoolOS AI & SkyBizz Technologies, creator of BuildCalcs",
       preloadImage: { href: "/abubaker-profile.webp", type: "image/webp" },
       jsonLd: {
         "@context": "https://schema.org",
@@ -64,9 +67,9 @@ const ROUTES = [
             "@type": "ProfilePage",
             "@id": "https://abubakerchughtai.me/#profile-page",
             url: "https://abubakerchughtai.me/",
-            name: "Abubaker Chughtai — Full-Stack Developer",
+            name: "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs",
             description:
-              "Full-stack developer in Lahore building SchoolOS AI and BuildCalcs with Next.js, TypeScript, Supabase, and PostgreSQL.",
+              "Full-stack developer in Lahore. Co-founder of SchoolOS AI and SkyBizz Technologies, creator of BuildCalcs, and BS Software Engineering student at UMT.",
             inLanguage: "en-PK",
             dateModified: BUILD_TIME,
             mainEntity: { "@id": "https://abubakerchughtai.me/#person" },
@@ -93,9 +96,10 @@ const ROUTES = [
               width: 1024,
               height: 1024,
             },
-            jobTitle: "Full-Stack Developer & Co-Founder of SchoolOS AI",
+            jobTitle:
+              "Co-Founder & Technical Lead, SchoolOS AI · Co-Founder & Product Lead, SkyBizz Technologies",
             description:
-              "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-founder and technical lead of SchoolOS AI, co-founder of SkyBizz Technologies, and builder of BuildCalcs.",
+              "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-Founder & Technical Lead of SchoolOS AI, Co-Founder & Product Lead of SkyBizz Technologies, and creator of BuildCalcs.",
             email: "mailto:mabubakerchughtai120@gmail.com",
             telephone: "+92-323-1011927",
             address: {
@@ -128,13 +132,13 @@ const ROUTES = [
               "Supabase",
               "PostgreSQL",
               "Row-Level Security",
+              "Product Strategy",
+              "ERP Workflow Design",
               "Cloudflare Pages",
               "Cloudflare D1",
               "Vitest",
               "Playwright",
               "Technical SEO",
-              "Python",
-              "FastAPI",
             ],
             sameAs: [
               "https://www.linkedin.com/in/abubaker-chughtai-a386aa337",
@@ -144,63 +148,6 @@ const ROUTES = [
               "https://www.facebook.com/share/18eg42Yd5H/",
               "https://www.instagram.com/abubakerchughtai07",
             ],
-          },
-        ],
-      },
-    },
-  },
-  {
-    route: "/work/buildcalcs/",
-    outFile: path.join(DIST_DIR, "work/buildcalcs/index.html"),
-    meta: {
-      title: "BuildCalcs Case Study — Abubaker Chughtai",
-      description:
-        "How I built BuildCalcs: 36 free DIY material calculators in Next.js and TypeScript with 853 unit tests, 102 Playwright tests, and Lighthouse 97–100.",
-      canonical: "https://abubakerchughtai.me/work/buildcalcs/",
-      ogType: "article",
-      ogImage: "https://abubakerchughtai.me/og/work-buildcalcs.png",
-      ogAlt: "BuildCalcs Case Study by Abubaker Chughtai",
-      preloadImage: { href: "/images/work/buildcalcs-desktop.avif", type: "image/avif" },
-      jsonLd: {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "CreativeWork",
-            "@id": "https://abubakerchughtai.me/work/buildcalcs/#case-study",
-            url: "https://abubakerchughtai.me/work/buildcalcs/",
-            name: "BuildCalcs — Free DIY Material Calculators (Case Study)",
-            headline: "BuildCalcs — Free DIY Material Calculators",
-            description:
-              "Engineering case study of BuildCalcs: 36 home-improvement material calculators built with Next.js, TypeScript, Cloudflare Pages and D1, 853 unit tests, and 102 Playwright tests.",
-            dateModified: BUILD_TIME,
-            inLanguage: "en-PK",
-            author: {
-              "@type": "Person",
-              "@id": "https://abubakerchughtai.me/#person",
-              name: "Abubaker Chughtai",
-              url: "https://abubakerchughtai.me/",
-            },
-            about: { "@id": "https://buildcalcs.app/#software" },
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://buildcalcs.app/#software",
-            name: "BuildCalcs",
-            url: "https://buildcalcs.app",
-            applicationCategory: "UtilitiesApplication",
-            operatingSystem: "Web",
-            description:
-              "Free website with 36 home-improvement calculators with feet-and-inches input, metric mode, and printable shopping lists.",
-            author: {
-              "@type": "Person",
-              name: "Abubaker Chughtai",
-              url: "https://abubakerchughtai.me/",
-            },
-            offers: {
-              "@type": "Offer",
-              price: "0",
-              priceCurrency: "USD",
-            },
           },
         ],
       },
@@ -228,7 +175,7 @@ const ROUTES = [
             name: "SchoolOS AI — School Management Platform (Case Study)",
             headline: "SchoolOS AI — School Management Platform",
             description:
-              "Engineering case study of SchoolOS AI: multi-school management platform for private schools in Pakistan built with Next.js, TypeScript, and Supabase PostgreSQL with Row-Level Security.",
+              "Technical case study of SchoolOS AI: multi-school management platform for private schools in Pakistan built with Next.js, TypeScript, and Supabase PostgreSQL with Row-Level Security.",
             dateModified: BUILD_TIME,
             inLanguage: "en-PK",
             author: {
@@ -247,12 +194,134 @@ const ROUTES = [
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             description:
-              "Multi-school management platform for private schools in Pakistan covering admissions, biometric attendance, PKR fee challans, portals, and an English/Urdu/Roman Urdu AI assistant.",
-            creator: {
+              "Multi-school management platform for private schools in Pakistan covering admissions, attendance, PKR fee challans, portals, and an English, Urdu, and Roman Urdu AI assistant.",
+            creator: [
+              {
+                "@type": "Person",
+                name: "Abubaker Chughtai",
+                url: "https://abubakerchughtai.me/",
+              },
+              {
+                "@type": "Person",
+                name: "Muhammad Aazib Shahbaz",
+                url: "https://aazibshahbaz.me/",
+              },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    route: "/work/buildcalcs/",
+    outFile: path.join(DIST_DIR, "work/buildcalcs/index.html"),
+    meta: {
+      title: "BuildCalcs Case Study — Abubaker Chughtai",
+      description:
+        "How I built BuildCalcs: 48 free DIY material calculators in Next.js and TypeScript with 1,116 unit tests, 147 Playwright tests, and mobile Lighthouse 96–100.",
+      canonical: "https://abubakerchughtai.me/work/buildcalcs/",
+      ogType: "article",
+      ogImage: "https://abubakerchughtai.me/og/work-buildcalcs.png",
+      ogAlt: "BuildCalcs Case Study by Abubaker Chughtai",
+      preloadImage: { href: "/images/work/buildcalcs-desktop.avif", type: "image/avif" },
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CreativeWork",
+            "@id": "https://abubakerchughtai.me/work/buildcalcs/#case-study",
+            url: "https://abubakerchughtai.me/work/buildcalcs/",
+            name: "BuildCalcs — Free DIY Material Calculators (Case Study)",
+            headline: "BuildCalcs — Free DIY Material Calculators",
+            description:
+              "Engineering case study of BuildCalcs: 48 home-improvement material calculators built with Next.js, TypeScript, Cloudflare Pages and D1, 1,116 unit tests, and 147 Playwright tests.",
+            dateModified: BUILD_TIME,
+            inLanguage: "en-PK",
+            author: {
+              "@type": "Person",
+              "@id": "https://abubakerchughtai.me/#person",
+              name: "Abubaker Chughtai",
+              url: "https://abubakerchughtai.me/",
+            },
+            about: { "@id": "https://buildcalcs.app/#software" },
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://buildcalcs.app/#software",
+            name: "BuildCalcs",
+            url: "https://buildcalcs.app",
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Web",
+            description:
+              "Free website with 48 home-improvement calculators with feet-and-inches input, metric mode, and printable shopping lists.",
+            author: {
               "@type": "Person",
               name: "Abubaker Chughtai",
               url: "https://abubakerchughtai.me/",
             },
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+            },
+          },
+        ],
+      },
+    },
+  },
+  {
+    route: "/work/skybizz/",
+    outFile: path.join(DIST_DIR, "work/skybizz/index.html"),
+    meta: {
+      title: "SkyBizz Case Study — Abubaker Chughtai",
+      description:
+        "Product case study for SkyBizz Desktop and SkyBizz Cloud: Windows and cloud ERP for distributors, wholesalers, and retailers in Pakistan.",
+      canonical: "https://abubakerchughtai.me/work/skybizz/",
+      ogType: "article",
+      ogImage: "https://abubakerchughtai.me/og/work-skybizz.png",
+      ogAlt: "SkyBizz ERP Case Study by Abubaker Chughtai",
+      preloadImage: null,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CreativeWork",
+            "@id": "https://abubakerchughtai.me/work/skybizz/#case-study",
+            url: "https://abubakerchughtai.me/work/skybizz/",
+            name: "SkyBizz · ERP for trading businesses (Case Study)",
+            headline: "SkyBizz · ERP for trading businesses",
+            description:
+              "Product case study covering SkyBizz Desktop (Windows ERP on sale with a one-time license and in use with multiple businesses) and SkyBizz Cloud (multi-business cloud ERP in development).",
+            dateModified: BUILD_TIME,
+            inLanguage: "en-PK",
+            author: {
+              "@type": "Person",
+              "@id": "https://abubakerchughtai.me/#person",
+              name: "Abubaker Chughtai",
+              url: "https://abubakerchughtai.me/",
+            },
+            about: [
+              { "@id": "https://abubakerchughtai.me/work/skybizz/#skybizz-desktop" },
+              { "@id": "https://abubakerchughtai.me/work/skybizz/#skybizz-cloud" },
+            ],
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://abubakerchughtai.me/work/skybizz/#skybizz-desktop",
+            name: "SkyBizz Desktop",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Windows",
+            description:
+              "Windows ERP with a one-time license for trading businesses: sales, returns, GRN with barcode scanning, customer and supplier ledgers, weighted average inventory costing, expenses, petty cash, and PDF invoices.",
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://abubakerchughtai.me/work/skybizz/#skybizz-cloud",
+            name: "SkyBizz Cloud",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description:
+              "Multi-business cloud ERP in development for distributors, wholesalers, and retailers with PostgreSQL row-level security and role-based workflows.",
           },
         ],
       },
@@ -270,7 +339,7 @@ try {
   const baseTemplate = await readFile(path.join(DIST_DIR, "index.html"), "utf8");
 
   if (!baseTemplate.includes('<div id="root"></div>')) {
-    throw new Error("Prerender target <div id=\"root\"></div> was not found in dist/index.html");
+    throw new Error('Prerender target <div id="root"></div> was not found in dist/index.html');
   }
 
   const headBlockRegex = /<!--HEAD_START-->[\s\S]*?<!--HEAD_END-->/;

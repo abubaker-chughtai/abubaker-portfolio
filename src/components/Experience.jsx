@@ -9,7 +9,7 @@ export default function Experience() {
         <Reveal>
           <SectionHeader
             index="03 — Experience"
-            title="Engineering, company building, and school operations."
+            title="Engineering, product leadership, and school operations."
           />
         </Reveal>
 
@@ -31,9 +31,24 @@ export default function Experience() {
                     </p>
 
                     <ul className="mt-3.5 max-w-[65ch] space-y-2 pl-4 text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
-                      {job.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
+                      {job.bullets.map((bullet, idx) =>
+                        typeof bullet === "string" ? (
+                          <li key={bullet}>{bullet}</li>
+                        ) : (
+                          <li key={`${job.company}-linked-${idx}`}>
+                            {bullet.prefix}
+                            <a
+                              href={bullet.linkHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="nb-link"
+                            >
+                              {bullet.linkText}
+                            </a>
+                            {bullet.suffix}
+                          </li>
+                        ),
+                      )}
                     </ul>
                   </div>
                 </div>

@@ -3,32 +3,32 @@ import { profile } from "../data/profile.js";
 import { useRouter } from "../utils/router.js";
 
 const PROOF_CHIPS = [
-  "2 live products",
+  "3 shipped products",
   "Co-founder of 2 companies",
 ];
 
 export default function Hero() {
   const { navigate } = useRouter();
 
-  const handleJump = (e, hash) => {
+  const handleNav = (e, route) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    navigate(`/${hash}`);
+    navigate(route);
   };
 
   return (
-    <section id="top" className="py-7 sm:py-12 lg:py-14">
+    <section id="top" className="py-6 sm:py-11 lg:py-13">
       <div className="nb-container">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.36fr_0.64fr] lg:gap-12">
           <div className="min-w-0">
-            {/* Status line + compact mobile portrait */}
+            {/* Availability chip + compact mobile portrait */}
             <div className="flex items-center justify-between gap-3">
               <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[0.875rem] leading-snug text-[var(--text-secondary)]">
                 <span
                   className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
                   aria-hidden="true"
                 />
-                <span>Available for internships and freelance work</span>
+                <span>Taking on freelance builds · Open to engineering roles</span>
               </p>
 
               <img
@@ -42,41 +42,41 @@ export default function Hero() {
               />
             </div>
 
-            {/* Name & Value Proposition */}
-            <h1 className="mt-5 text-[length:var(--text-hero)] leading-[1.08] tracking-[-0.028em] sm:mt-6">
+            {/* Name above headline + Stronger Hero Hook */}
+            <p className="mt-4 font-editorial text-[1.25rem] font-medium tracking-[-0.015em] text-[var(--text-secondary)] sm:mt-5 sm:text-[1.375rem]">
               {profile.name}
+            </p>
+
+            <h1 className="mt-1.5 max-w-[22ch] text-[length:var(--text-h1)] leading-[1.08] tracking-[-0.026em]">
+              I build software that office staff trust without reading a manual.
             </h1>
 
-            <p className="mt-3 max-w-[54ch] text-[length:var(--text-lead)] font-medium leading-[1.45] text-[var(--text-ink)] sm:mt-4">
-              Full-stack developer building{" "}
+            <p className="mt-3 max-w-[60ch] text-[1rem] leading-[1.58] text-[var(--text-secondary)] sm:mt-4 sm:text-[1.0625rem]">
+              Co-founder of{" "}
               <a
                 href="/work/schoolos-ai/"
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                  e.preventDefault();
-                  navigate("/work/schoolos-ai/");
-                }}
-                className="nb-link"
+                onClick={(e) => handleNav(e, "/work/schoolos-ai/")}
+                className="nb-link font-medium"
               >
                 SchoolOS AI
               </a>{" "}
               and{" "}
               <a
+                href="/work/skybizz/"
+                onClick={(e) => handleNav(e, "/work/skybizz/")}
+                className="nb-link font-medium"
+              >
+                SkyBizz Technologies
+              </a>
+              . Creator of{" "}
+              <a
                 href="/work/buildcalcs/"
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                  e.preventDefault();
-                  navigate("/work/buildcalcs/");
-                }}
-                className="nb-link"
+                onClick={(e) => handleNav(e, "/work/buildcalcs/")}
+                className="nb-link font-medium"
               >
                 BuildCalcs
               </a>
-              .
-            </p>
-
-            <p className="mt-2.5 max-w-[58ch] text-[1rem] leading-[1.58] text-[var(--text-secondary)]">
-              BS Software Engineering student at UMT Lahore shipping tested web applications with Next.js, TypeScript, Supabase, and PostgreSQL.
+              . Full-stack developer and BS Software Engineering student at UMT Lahore.
             </p>
 
             {/* Proof chips */}
@@ -92,13 +92,16 @@ export default function Hero() {
                   {chip}
                 </li>
               ))}
+              <li className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-muted)] lg:hidden">
+                Lahore, PK · BSSE · UMT
+              </li>
             </ul>
 
             {/* Primary & Secondary Actions + Resume download */}
-            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
               <a
                 href="#work"
-                onClick={(e) => handleJump(e, "#work")}
+                onClick={(e) => handleNav(e, "/#work")}
                 className="nb-btn-primary"
               >
                 <span>See my work</span>
@@ -107,7 +110,7 @@ export default function Hero() {
 
               <a
                 href="#contact"
-                onClick={(e) => handleJump(e, "#contact")}
+                onClick={(e) => handleNav(e, "/#contact")}
                 className="nb-btn-secondary"
               >
                 <Mail size={16} aria-hidden="true" />

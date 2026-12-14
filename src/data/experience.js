@@ -4,20 +4,30 @@ export const experience = [
     company: "SchoolOS AI · Lahore",
     period: "Aug 2026 — Present",
     bullets: [
-      "Co-founded SchoolOS AI, a school management platform for private schools in Pakistan, and lead its product and technical work.",
+      "Co-founded SchoolOS AI, a school management platform for private schools in Pakistan, and lead its technical work across architecture, development, automated testing, and deployment.",
+      {
+        prefix: "Work across the full product lifecycle with Co-Founder & Product Lead ",
+        linkText: "Muhammad Aazib Shahbaz",
+        linkHref: "https://aazibshahbaz.me",
+        suffix: " to ship and verify every release.",
+      },
       "Designed and built admissions, attendance with fingerprint devices, timetable, class diary, fees and challans in PKR, expenses, results, notices, and parent and student portals.",
-      "Built the SchoolOS assistant, an AI helper for owners, principals, accountants and teachers that answers in English, Urdu and Roman Urdu.",
-      "Set up multi-school data on one database with role-based access, row-level security, a Super Admin console, automated testing, nightly backups and error monitoring.",
+      "Built the SchoolOS assistant (answering in English, Urdu, and Roman Urdu from school records) and set up multi-school PostgreSQL row-level security, role-based access, a Super Admin console, nightly backups, and error monitoring.",
     ],
   },
   {
-    role: "Co-Founder",
+    role: "Co-Founder & Product Lead",
     company: "SkyBizz Technologies · Lahore",
     period: "Aug 2026 — Present",
     bullets: [
-      "Co-founded SkyBizz Technologies with Muhammad Aazib Shahbaz, an AI-native software house that builds custom software for clients and its own business products.",
-      "SkyBizz Desktop: sales, purchase, stock and ledger software, in daily use at a distribution business with real data.",
-      "Building SkyBizz Cloud, a business management platform for shops, marts, distributors and pharmacies.",
+      "Gathered requirements from real trading businesses and designed the daily workflows staff use most: bills, the customer ledger (khata), petty cash, GRN, and the rate list, using the names staff already use.",
+      "Set the business rules and cut unused scope: price edits on a bill are owner-only, credit only for owner-approved customers, cost and profit visible to the owner only, and an owner with no staff can run the whole business.",
+      {
+        prefix: "Defined the SkyBizz Cloud scope register, online-first pilot, and business-type packs (wholesale and distribution, retail, pharmacy), and verified each Desktop release against real business use with Technical Lead ",
+        linkText: "Muhammad Aazib Shahbaz",
+        linkHref: "https://aazibshahbaz.me",
+        suffix: " before delivery.",
+      },
     ],
   },
   {

@@ -38,6 +38,17 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
         },
       },
       {
+        id: "cmd-cs-schoolos",
+        group: "Case Study",
+        label: "Open Case Study: SchoolOS AI",
+        keywords: "schoolos ai school pakistan supabase postgresql rls",
+        Icon: FolderOpen,
+        action: () => {
+          onClose();
+          navigate("/work/schoolos-ai/");
+        },
+      },
+      {
         id: "cmd-cs-buildcalcs",
         group: "Case Study",
         label: "Open Case Study: BuildCalcs",
@@ -49,14 +60,14 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
         },
       },
       {
-        id: "cmd-cs-schoolos",
+        id: "cmd-cs-skybizz",
         group: "Case Study",
-        label: "Open Case Study: SchoolOS AI",
-        keywords: "schoolos ai school pakistan supabase postgresql rls",
+        label: "Open Case Study: SkyBizz",
+        keywords: "skybizz erp desktop cloud electron postgresql trading khata grn",
         Icon: FolderOpen,
         action: () => {
           onClose();
-          navigate("/work/schoolos-ai/");
+          navigate("/work/skybizz/");
         },
       },
       {

@@ -8,6 +8,8 @@ const FOOTER_LINKS = [
   { label: "Resume", href: "/resume.html", external: false },
 ];
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="border-t border-[var(--border-hairline)] py-8">
@@ -27,7 +29,7 @@ export default function Footer() {
         </nav>
 
         <p className="text-[0.875rem] text-[var(--text-muted)]">
-          © {new Date().getFullYear()} {profile.name} · Lahore, Pakistan
+          © {CURRENT_YEAR} {profile.name} · Lahore, Pakistan
         </p>
       </div>
     </footer>

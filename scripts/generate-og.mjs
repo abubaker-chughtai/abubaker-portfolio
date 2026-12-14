@@ -17,13 +17,13 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight }) {
   const titleSvg = titleLines
     .map(
       (line, idx) =>
-        `<text x="84" y="${238 + idx * 72}" fill="#141413" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="600" letter-spacing="-1.2">${escapeXml(
+        `<text x="84" y="${238 + idx * 70}" fill="#141413" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="600" letter-spacing="-1.1">${escapeXml(
           line,
         )}</text>`,
     )
     .join("\n");
 
-  const subY = 238 + titleLines.length * 72 + 22;
+  const subY = 238 + titleLines.length * 70 + 22;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F6F4EF" />
@@ -41,7 +41,7 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight }) {
   ${titleSvg}
 
   <!-- Subtitle -->
-  <text x="84" y="${subY}" fill="#55534E" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="400">${escapeXml(
+  <text x="84" y="${subY}" fill="#55534E" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="400">${escapeXml(
     subtitle,
   )}</text>
 
@@ -59,33 +59,41 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight }) {
 const cards = [
   {
     file: "home.png",
-    kicker: "PORTFOLIO · AVAILABLE FOR INTERNSHIPS & FREELANCE",
-    titleLines: ["Abubaker Chughtai", "Full-Stack Developer"],
-    subtitle: "Building SchoolOS AI and BuildCalcs with Next.js, TypeScript & PostgreSQL.",
-    footerLeft: "2 LIVE PRODUCTS · 36 CALCULATORS · CO-FOUNDER OF 2 COMPANIES",
+    kicker: "TAKING ON FREELANCE BUILDS · OPEN TO ENGINEERING ROLES",
+    titleLines: ["Abubaker Chughtai", "Software Office Staff Trust"],
+    subtitle: "Co-founder of SchoolOS AI & SkyBizz Technologies · Creator of BuildCalcs.",
+    footerLeft: "3 SHIPPED PRODUCTS · CO-FOUNDER OF 2 COMPANIES",
     footerRight: "LAHORE, PAKISTAN",
   },
   {
-    file: "work-buildcalcs.png",
-    kicker: "CASE STUDY 01 · LIVE PRODUCT",
-    titleLines: ["BuildCalcs — Free DIY", "Material Calculators"],
-    subtitle: "36 calculators · 853 Vitest unit tests · 102 Playwright E2E tests · Lighthouse 97–100.",
-    footerLeft: "NEXT.JS · TYPESCRIPT · CLOUDFLARE PAGES & D1 · NPM",
-    footerRight: "buildcalcs.app",
-  },
-  {
     file: "work-schoolos-ai.png",
-    kicker: "CASE STUDY 02 · CO-FOUNDER & TECHNICAL LEAD",
+    kicker: "CASE STUDY 01 · CO-FOUNDER & TECHNICAL LEAD",
     titleLines: ["SchoolOS AI — School", "Management Platform"],
     subtitle: "Multi-school operations in PKR with PostgreSQL RLS & Urdu/English AI assistant.",
     footerLeft: "NEXT.JS · TYPESCRIPT · SUPABASE · POSTGRESQL · VERCEL",
     footerRight: "schoolosai.com",
   },
   {
+    file: "work-buildcalcs.png",
+    kicker: "CASE STUDY 02 · LIVE PRODUCT",
+    titleLines: ["BuildCalcs — Free DIY", "Material Calculators"],
+    subtitle: "48 free calculators · 1,116 Vitest tests · 147 Playwright tests · Lighthouse 96–100.",
+    footerLeft: "NEXT.JS · TYPESCRIPT · CLOUDFLARE PAGES & D1 · NPM",
+    footerRight: "buildcalcs.app",
+  },
+  {
+    file: "work-skybizz.png",
+    kicker: "CASE STUDY 03 · CO-FOUNDER & PRODUCT LEAD",
+    titleLines: ["SkyBizz — ERP for", "Trading Businesses"],
+    subtitle: "SkyBizz Desktop on sale (one-time license) & SkyBizz Cloud in development.",
+    footerLeft: "PRODUCT STRATEGY · WORKFLOWS · ELECTRON · POSTGRESQL RLS",
+    footerRight: "abubakerchughtai.me/work/skybizz",
+  },
+  {
     file: "resume.png",
     kicker: "CURRICULUM VITAE · ONE-PAGE RESUME",
     titleLines: ["Abubaker Chughtai", "Software Engineering Resume"],
-    subtitle: "Co-Founder of SchoolOS AI & SkyBizz Technologies · Creator of BuildCalcs.",
+    subtitle: "Co-Founder at SchoolOS AI & SkyBizz Technologies · Creator of BuildCalcs.",
     footerLeft: "BS SOFTWARE ENGINEERING @ UMT LAHORE",
     footerRight: "abubakerchughtai.me/resume.html",
   },

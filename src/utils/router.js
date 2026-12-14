@@ -3,8 +3,9 @@ import { createContext, createElement, useCallback, useContext, useEffect, useSt
 export function normalizePath(rawPath = "/") {
   const clean = (rawPath || "/").split("?")[0].split("#")[0] || "/";
   if (clean === "/" || clean === "/index.html") return "/";
-  if (clean.startsWith("/work/buildcalcs")) return "/work/buildcalcs/";
   if (clean.startsWith("/work/schoolos-ai")) return "/work/schoolos-ai/";
+  if (clean.startsWith("/work/buildcalcs")) return "/work/buildcalcs/";
+  if (clean.startsWith("/work/skybizz")) return "/work/skybizz/";
   return clean.endsWith("/") ? clean : `${clean}/`;
 }
 

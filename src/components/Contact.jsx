@@ -8,6 +8,7 @@ const TOPICS = [
   "Hiring / internship",
   "Freelance project",
   "SchoolOS AI",
+  "SkyBizz",
   "BuildCalcs",
   "Something else",
 ];
@@ -202,7 +203,7 @@ export default function Contact({
           <SectionHeader
             index={sectionIndex}
             title="Start a conversation."
-            copy="Send a direct note about an internship, freelance build, SchoolOS AI, or BuildCalcs—or reach out through email, LinkedIn, or phone."
+            copy="I am open to internships, full-time engineering roles, and freelance projects. Send a direct note about an opportunity, SchoolOS AI, SkyBizz, or BuildCalcs—or reach out through email, LinkedIn, or phone."
           />
         </Reveal>
 

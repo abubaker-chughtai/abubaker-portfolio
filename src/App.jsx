@@ -14,7 +14,7 @@ import CaseStudyPage from "./pages/CaseStudyPage.jsx";
 import { RouterProvider, useRouter } from "./utils/router.js";
 import { useTheme } from "./utils/theme.js";
 
-const HOME_TITLE = "Abubaker Chughtai — Full-Stack Developer";
+const HOME_TITLE = "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs";
 
 function PortfolioShell() {
   const { path } = useRouter();
@@ -40,21 +40,26 @@ function PortfolioShell() {
 
   // Update document title on client-side route transitions
   useEffect(() => {
-    if (path === "/work/buildcalcs/") {
-      document.title = caseStudies.buildcalcs.seoTitle;
-    } else if (path === "/work/schoolos-ai/") {
+    if (path === "/work/schoolos-ai/") {
       document.title = caseStudies["schoolos-ai"].seoTitle;
+    } else if (path === "/work/buildcalcs/") {
+      document.title = caseStudies.buildcalcs.seoTitle;
+    } else if (path === "/work/skybizz/") {
+      document.title = caseStudies.skybizz.seoTitle;
     } else {
       document.title = HOME_TITLE;
     }
   }, [path]);
 
   const renderRoute = () => {
+    if (path === "/work/schoolos-ai/") {
+      return <CaseStudyPage slug="schoolos-ai" />;
+    }
     if (path === "/work/buildcalcs/") {
       return <CaseStudyPage slug="buildcalcs" />;
     }
-    if (path === "/work/schoolos-ai/") {
-      return <CaseStudyPage slug="schoolos-ai" />;
+    if (path === "/work/skybizz/") {
+      return <CaseStudyPage slug="skybizz" />;
     }
     return (
       <div className="nb-page-enter">

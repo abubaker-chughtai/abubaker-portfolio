@@ -8,20 +8,20 @@ export const skills = [
   {
     id: "databases",
     title: "Data & Cloud",
-    evidence: "Multi-school data with row-level security, plus edge analytics on Cloudflare.",
+    evidence: "Multi-school data with row-level security, plus edge delivery on Cloudflare.",
     items: ["Supabase", "PostgreSQL", "Row-Level Security", "Cloudflare D1", "SQL & Normalization", "Vercel", "Cloudflare Pages"],
   },
   {
     id: "quality",
     title: "Quality, Performance & SEO",
-    evidence: "BuildCalcs ships with 853 unit tests, 102 end-to-end tests and zero axe violations.",
+    evidence: "BuildCalcs ships with 1,116 unit tests, 147 end-to-end tests, mobile Lighthouse 96–100, and 0 axe violations.",
     items: ["Vitest", "Playwright", "Accessibility (WCAG, axe)", "Lighthouse & Core Web Vitals", "Technical SEO", "Structured Data"],
   },
   {
     id: "professional",
-    title: "AI, Languages & Product",
-    evidence: "From a DistilBERT classifier to an AI assistant grounded in school data.",
-    items: ["AI Assistants (Gemini, Claude)", "DistilBERT", "Python", "C++", "SQL", "Requirements Engineering", "System Design", "Client Communication"],
+    title: "Product, AI & Languages",
+    evidence: "Product lead for SkyBizz Desktop and SkyBizz Cloud, plus AI features grounded in real business data.",
+    items: ["Product Strategy & Discovery", "Workflow & Rules Design", "Requirements Engineering", "AI Assistants (Gemini, Claude)", "DistilBERT", "Python", "C++", "SQL"],
   },
 ];
 
@@ -35,9 +35,9 @@ export const marquee = [
   "Vercel",
   "Playwright",
   "Vitest",
+  "Product Strategy",
   "Technical SEO",
   "AI Assistants",
   "Python",
   "FastAPI",
-  "SQL",
 ];
