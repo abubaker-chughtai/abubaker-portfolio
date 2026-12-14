@@ -85,6 +85,22 @@ export default function Projects() {
                           {study.outcomeOneLiner}
                         </p>
 
+                        {study.metricChips?.length ? (
+                          <ul
+                            aria-label={`${study.name} key metrics`}
+                            className="mt-3.5 flex list-none flex-wrap gap-1.5 p-0"
+                          >
+                            {study.metricChips.map((chip) => (
+                              <li
+                                key={chip}
+                                className="nb-mono max-w-full break-words rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[var(--text-ink)]"
+                              >
+                                {chip}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+
                         <ul
                           aria-label={`${study.name} tech stack`}
                           className="mt-4 flex list-none flex-wrap gap-1.5 p-0"

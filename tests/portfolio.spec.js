@@ -107,6 +107,39 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     expect((await request.get("/robots.txt")).status()).toBe(200);
   });
 
+  test("/resume and /resume/ return 301 to /resume.html and unknown URLs return 404 with custom noindex page", async ({
+    request,
+    page,
+  }) => {
+    for (const oldPath of ["/resume", "/resume/"]) {
+      const res = await request.get(oldPath, { maxRedirects: 0 });
+      expect(res.status(), `${oldPath} status`).toBe(301);
+      expect(res.headers()["location"]).toBe("/resume.html");
+    }
+
+    const ogOldRes = await request.get("/og-image.jpg", { maxRedirects: 0 });
+    expect(ogOldRes.status()).toBe(301);
+    expect(ogOldRes.headers()["location"]).toBe("/og/home.png");
+
+    const notFoundRes = await request.get("/this-does-not-exist");
+    expect(notFoundRes.status()).toBe(404);
+    const notFoundHtml = await notFoundRes.text();
+    expect(notFoundHtml).toContain('<meta name="robots" content="noindex"');
+    expect(notFoundHtml).not.toContain("index, follow");
+    expect(notFoundHtml).toContain("Page not found.");
+
+    const navRes = await page.goto("/this-does-not-exist");
+    expect(navRes.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1, name: "Page not found." })).toBeVisible();
+    await expect(page.locator("h1")).toHaveCount(1);
+
+    const recoveryNav = page.getByRole("navigation", { name: "Recovery navigation" });
+    await expect(recoveryNav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    await expect(recoveryNav.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
+    await expect(recoveryNav.getByRole("link", { name: "Notes" })).toHaveAttribute("href", "/notes/");
+    await expect(recoveryNav.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
+  });
+
   test("every internal link resolves to 200 and co-founder links point to valid aazibshahbaz.me pages", async ({
     page,
     request,
@@ -195,6 +228,22 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
     expect(headings[2]).toContain("SkyBizz — ERP for Trading Businesses");
     expect(headings[3]).toContain("buildcalcs — Open-Source npm Package");
 
+    const buildcalcsCard = page.locator("section#work article").nth(1);
+    const buildcalcsText = await buildcalcsCard.innerText();
+    expect(buildcalcsText).toContain(
+      "Free DIY material calculators for US homeowners, with an open-source npm package.",
+    );
+    for (const chip of [
+      "48 calculators",
+      "41 guides",
+      "1,129 unit tests",
+      "147 E2E tests",
+      "2,330 Google impressions / 28 days",
+      "Lighthouse 96–100",
+    ]) {
+      await expect(buildcalcsCard.getByText(chip, { exact: true })).toBeVisible();
+    }
+
     const otherWorkText = await page.locator("section#work").innerText();
     expect(otherWorkText).toContain("Other work");
     expect(otherWorkText).toContain("Full-Stack Sentiment Analysis");
@@ -231,10 +280,39 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
     }
   });
 
+  test("every page has exactly one H1 and availability dot is green in light and dark themes", async ({
+    page,
+  }) => {
+    for (const route of [...ROUTES.filter((r) => r !== "/resume.html"), "/this-does-not-exist"]) {
+      await page.goto(route);
+      await expect(page.locator("h1"), `${route} H1 count`).toHaveCount(1);
+    }
+
+    // Even when the command menu is open, the document keeps a single H1
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 2, name: "Command Menu" })).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    // Light theme green dot
+    const lightDotColor = await page
+      .getByTestId("availability-dot")
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(lightDotColor).toBe("rgb(21, 128, 61)");
+
+    // Dark theme green dot
+    await page.getByRole("button", { name: /Switch to dark theme/i }).click();
+    const darkDotColor = await page
+      .getByTestId("availability-dot")
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(darkDotColor).toBe("rgb(34, 197, 94)");
+  });
+
   test("no horizontal scroll across 320, 375, 414, 768, 1024, 1280, 1366, and 1920 px on all routes", async ({
     page,
   }) => {
-    for (const route of ROUTES) {
+    for (const route of [...ROUTES, "/this-does-not-exist"]) {
       await page.goto(route);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 820 });
@@ -249,7 +327,7 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
 
 test.describe("Accessibility (axe 0 violations in Light and Dark)", () => {
   for (const theme of ["light", "dark"]) {
-    for (const route of ROUTES) {
+    for (const route of [...ROUTES, "/this-does-not-exist"]) {
       test(`axe 0 violations on ${route} in ${theme} theme`, async ({ page }) => {
         await page.addInitScript((t) => {
           localStorage.setItem("portfolio-theme", t);

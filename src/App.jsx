@@ -15,11 +15,13 @@ import { notesBySlug } from "./data/notes.js";
 import CaseStudyPage from "./pages/CaseStudyPage.jsx";
 import NoteArticlePage from "./pages/NoteArticlePage.jsx";
 import NotesPage from "./pages/NotesPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 import { RouterProvider, useRouter } from "./utils/router.js";
 import { useTheme } from "./utils/theme.js";
 
 const HOME_TITLE = "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs";
 const NOTES_TITLE = "Engineering Notes — Abubaker Chughtai";
+const NOT_FOUND_TITLE = "Page Not Found — Abubaker Chughtai";
 
 function PortfolioShell() {
   const { path } = useRouter();
@@ -45,7 +47,9 @@ function PortfolioShell() {
 
   // Update document title on client-side route transitions
   useEffect(() => {
-    if (path === "/work/schoolos-ai/") {
+    if (path === "/") {
+      document.title = HOME_TITLE;
+    } else if (path === "/work/schoolos-ai/") {
       document.title = caseStudies["schoolos-ai"].seoTitle;
     } else if (path === "/work/buildcalcs/") {
       document.title = caseStudies.buildcalcs.seoTitle;
@@ -55,13 +59,27 @@ function PortfolioShell() {
       document.title = NOTES_TITLE;
     } else if (path.startsWith("/notes/")) {
       const slug = path.replace(/^\/notes\/|\/$/g, "");
-      document.title = notesBySlug[slug]?.seoTitle || NOTES_TITLE;
+      document.title = notesBySlug[slug]?.seoTitle || NOT_FOUND_TITLE;
     } else {
-      document.title = HOME_TITLE;
+      document.title = NOT_FOUND_TITLE;
     }
   }, [path]);
 
   const renderRoute = () => {
+    if (path === "/") {
+      return (
+        <div className="nb-page-enter">
+          <Hero />
+          <Projects />
+          <NotesPreview />
+          <About />
+          <Experience />
+          <Skills />
+          <Education />
+          <Contact />
+        </div>
+      );
+    }
     if (path === "/work/schoolos-ai/") {
       return <CaseStudyPage slug="schoolos-ai" />;
     }
@@ -76,20 +94,11 @@ function PortfolioShell() {
     }
     if (path.startsWith("/notes/")) {
       const slug = path.replace(/^\/notes\/|\/$/g, "");
-      return <NoteArticlePage slug={slug} />;
+      if (notesBySlug[slug]) {
+        return <NoteArticlePage slug={slug} />;
+      }
     }
-    return (
-      <div className="nb-page-enter">
-        <Hero />
-        <Projects />
-        <NotesPreview />
-        <About />
-        <Experience />
-        <Skills />
-        <Education />
-        <Contact />
-      </div>
-    );
+    return <NotFoundPage />;
   };
 
   return (

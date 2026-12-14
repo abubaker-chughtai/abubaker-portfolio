@@ -336,9 +336,9 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
     >
       <div className="flex flex-col">
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-2.5">
-          <h1 id="cmdk-dialog-title" className="nb-mono text-[0.875rem] font-medium text-[var(--text-muted)]">
+          <h2 id="cmdk-dialog-title" className="nb-mono text-[0.875rem] font-medium text-[var(--text-muted)]">
             Command Menu
-          </h1>
+          </h2>
           <button
             type="button"
             onClick={onClose}

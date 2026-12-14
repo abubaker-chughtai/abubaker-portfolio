@@ -158,7 +158,15 @@ export const caseStudies = {
       "Playwright",
     ],
     outcomeOneLiner:
-      "Live site with 48 free calculators and 41 how-to guides, 1,129 unit tests, 147 end-to-end tests, 2,330 Google search impressions in 28 days (Nov 15 to Dec 12, 2026), mobile Lighthouse 96 to 100, and 0 axe violations, plus an open-source npm package.",
+      "Free DIY material calculators for US homeowners, with an open-source npm package.",
+    metricChips: [
+      "48 calculators",
+      "41 guides",
+      "1,129 unit tests",
+      "147 E2E tests",
+      "2,330 Google impressions / 28 days",
+      "Lighthouse 96–100",
+    ],
     links: [
       { label: "Visit buildcalcs.app", href: "https://buildcalcs.app", primary: true },
       { label: "npm package (v0.1.1)", href: "https://www.npmjs.com/package/buildcalcs" },

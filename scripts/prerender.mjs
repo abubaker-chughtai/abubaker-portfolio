@@ -22,10 +22,10 @@ function buildHeadMarkup(meta) {
     ? `\n    <link rel="preload" as="image" href="${escapeHtml(meta.preloadImage.href)}" type="${escapeHtml(meta.preloadImage.type)}" fetchpriority="high" />`
     : "";
 
-  return `<!--HEAD_START-->
-    <title>${escapeHtml(meta.title)}</title>
-    <meta name="description" content="${escapeHtml(meta.description)}" />${preloadTag}
-    <link rel="canonical" href="${escapeHtml(meta.canonical)}" />
+  const robotsTag = `\n    <meta name="robots" content="${escapeHtml(meta.robots || "index, follow, max-image-preview:large")}" />`;
+
+  const socialAndCanonicalTags = meta.canonical
+    ? `\n    <link rel="canonical" href="${escapeHtml(meta.canonical)}" />
     <link rel="alternate" hreflang="en" href="${escapeHtml(meta.canonical)}" />
     <link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.canonical)}" />
     <meta property="og:title" content="${escapeHtml(meta.title)}" />
@@ -42,8 +42,16 @@ function buildHeadMarkup(meta) {
     <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
     <meta name="twitter:description" content="${escapeHtml(meta.description)}" />
     <meta name="twitter:image" content="${escapeHtml(meta.ogImage)}" />
-    <meta name="twitter:image:alt" content="${escapeHtml(meta.ogAlt)}" />
-    <script type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>
+    <meta name="twitter:image:alt" content="${escapeHtml(meta.ogAlt)}" />`
+    : "";
+
+  const jsonLdTag = meta.jsonLd
+    ? `\n    <script type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>`
+    : "";
+
+  return `<!--HEAD_START-->
+    <title>${escapeHtml(meta.title)}</title>${robotsTag}
+    <meta name="description" content="${escapeHtml(meta.description)}" />${preloadTag}${socialAndCanonicalTags}${jsonLdTag}
     <!--HEAD_END-->`;
 }
 
@@ -441,6 +449,19 @@ const ROUTES = [
         publisher: { "@id": "https://abubakerchughtai.me/#person" },
         about: { "@id": "https://www.schoolosai.com/#software" },
       },
+    },
+  },
+  {
+    route: "/404/",
+    outFile: path.join(DIST_DIR, "404.html"),
+    meta: {
+      title: "Page Not Found — Abubaker Chughtai",
+      description:
+        "The page you requested could not be found on Abubaker Chughtai's developer portfolio.",
+      robots: "noindex",
+      canonical: null,
+      preloadImage: null,
+      jsonLd: null,
     },
   },
 ];

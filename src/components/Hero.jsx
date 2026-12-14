@@ -25,7 +25,8 @@ export default function Hero() {
             <div className="flex items-center justify-between gap-3">
               <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[0.875rem] leading-snug text-[var(--text-secondary)]">
                 <span
-                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+                  data-testid="availability-dot"
+                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--status-available)]"
                   aria-hidden="true"
                 />
                 <span>Taking on freelance builds · Open to engineering roles</span>

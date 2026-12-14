@@ -69,6 +69,7 @@ html[data-theme="light"] {
   /* Single Accent (Warm Editorial Vermilion — WCAG AA >= 5.2:1 on paper & surface) */
   --accent: #B53D22;
   --accent-tint: rgba(181, 61, 34, 0.08);
+  --status-available: #15803D;
 
   /* Typography Families */
   --font-display: "Newsreader Variable", "Newsreader Fallback", Georgia, serif;
@@ -115,6 +116,7 @@ html[data-theme="dark"] {
   --border-strong: rgba(242, 240, 234, 0.24);
   --accent: #E46F50;
   --accent-tint: rgba(228, 111, 80, 0.12);
+  --status-available: #22C55E;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -130,6 +132,7 @@ html[data-theme="dark"] {
     --border-strong: rgba(242, 240, 234, 0.24);
     --accent: #E46F50;
     --accent-tint: rgba(228, 111, 80, 0.12);
+    --status-available: #22C55E;
   }
 }
 

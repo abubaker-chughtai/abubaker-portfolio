@@ -1,3 +1,13 @@
 {
-  "trailingSlash": true
+  "redirects": [
+    { "source": "/resume", "destination": "/resume.html", "statusCode": 301 },
+    { "source": "/resume/", "destination": "/resume.html", "statusCode": 301 },
+    { "source": "/og-image.jpg", "destination": "/og/home.png", "statusCode": 301 },
+    { "source": "/work/schoolos-ai", "destination": "/work/schoolos-ai/", "statusCode": 301 },
+    { "source": "/work/buildcalcs", "destination": "/work/buildcalcs/", "statusCode": 301 },
+    { "source": "/work/skybizz", "destination": "/work/skybizz/", "statusCode": 301 },
+    { "source": "/notes", "destination": "/notes/", "statusCode": 301 },
+    { "source": "/notes/how-tests-keep-48-calculators-honest", "destination": "/notes/how-tests-keep-48-calculators-honest/", "statusCode": 301 },
+    { "source": "/notes/keeping-every-schools-data-separate", "destination": "/notes/keeping-every-schools-data-separate/", "statusCode": 301 }
+  ]
 }

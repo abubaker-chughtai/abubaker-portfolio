@@ -15,9 +15,9 @@ export default defineConfig({
     trace: "off",
   },
   webServer: {
-    command: "npx vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    command: "node scripts/serve-dist.mjs",
     url: "http://127.0.0.1:4173/",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 30000,
   },
 });
