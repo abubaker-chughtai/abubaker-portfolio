@@ -7,14 +7,19 @@ import Experience from "./components/Experience.jsx";
 import Footer from "./components/Footer.jsx";
 import Hero from "./components/Hero.jsx";
 import Navbar from "./components/Navbar.jsx";
+import NotesPreview from "./components/NotesPreview.jsx";
 import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills.jsx";
 import { caseStudies } from "./data/caseStudies.js";
+import { notesBySlug } from "./data/notes.js";
 import CaseStudyPage from "./pages/CaseStudyPage.jsx";
+import NoteArticlePage from "./pages/NoteArticlePage.jsx";
+import NotesPage from "./pages/NotesPage.jsx";
 import { RouterProvider, useRouter } from "./utils/router.js";
 import { useTheme } from "./utils/theme.js";
 
 const HOME_TITLE = "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs";
+const NOTES_TITLE = "Engineering Notes — Abubaker Chughtai";
 
 function PortfolioShell() {
   const { path } = useRouter();
@@ -46,6 +51,11 @@ function PortfolioShell() {
       document.title = caseStudies.buildcalcs.seoTitle;
     } else if (path === "/work/skybizz/") {
       document.title = caseStudies.skybizz.seoTitle;
+    } else if (path === "/notes/") {
+      document.title = NOTES_TITLE;
+    } else if (path.startsWith("/notes/")) {
+      const slug = path.replace(/^\/notes\/|\/$/g, "");
+      document.title = notesBySlug[slug]?.seoTitle || NOTES_TITLE;
     } else {
       document.title = HOME_TITLE;
     }
@@ -61,10 +71,18 @@ function PortfolioShell() {
     if (path === "/work/skybizz/") {
       return <CaseStudyPage slug="skybizz" />;
     }
+    if (path === "/notes/") {
+      return <NotesPage />;
+    }
+    if (path.startsWith("/notes/")) {
+      const slug = path.replace(/^\/notes\/|\/$/g, "");
+      return <NoteArticlePage slug={slug} />;
+    }
     return (
       <div className="nb-page-enter">
         <Hero />
         <Projects />
+        <NotesPreview />
         <About />
         <Experience />
         <Skills />

@@ -4,6 +4,7 @@ import { useRouter } from "../utils/router.js";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work" },
+  { label: "Notes", href: "/notes/" },
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },

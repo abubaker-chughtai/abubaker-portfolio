@@ -8,7 +8,7 @@ export default function Skills() {
       <div className="nb-container">
         <Reveal>
           <SectionHeader
-            index="04 — Stack & Capabilities"
+            index="05 — Stack & Capabilities"
             title="Tools I use in shipped systems."
             copy="Grouped by where they run in production—no arbitrary percentages or progress bars."
           />

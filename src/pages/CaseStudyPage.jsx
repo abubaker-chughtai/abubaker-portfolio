@@ -295,6 +295,33 @@ export default function CaseStudyPage({ slug }) {
                           <strong className="font-medium text-[var(--text-ink)]">Stack:</strong>{" "}
                           {product.stack}
                         </p>
+
+                        {product.screenshots?.length ? (
+                          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                            {product.screenshots.map((shot) => (
+                              <figure
+                                key={shot.webp}
+                                className="m-0 overflow-hidden rounded-sm border border-[var(--border-hairline)] bg-[var(--bg-paper)] p-2.5"
+                              >
+                                <picture>
+                                  <source srcSet={shot.avif} type="image/avif" />
+                                  <img
+                                    src={shot.webp}
+                                    alt={shot.alt}
+                                    width={shot.width}
+                                    height={shot.height}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-auto w-full rounded-sm border border-[var(--border-hairline)]"
+                                  />
+                                </picture>
+                                <figcaption className="nb-mono mt-2 text-[var(--text-muted)]">
+                                  {shot.caption}
+                                </figcaption>
+                              </figure>
+                            ))}
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   ))}
@@ -368,6 +395,26 @@ export default function CaseStudyPage({ slug }) {
                     </figcaption>
                   </figure>
                 </div>
+              ) : null}
+
+              {study.screenshots?.diagram ? (
+                <figure className="nb-surface m-0 mt-6 overflow-hidden rounded-md p-3">
+                  <picture>
+                    <source srcSet={study.screenshots.diagram.avif} type="image/avif" />
+                    <img
+                      src={study.screenshots.diagram.webp}
+                      alt={study.screenshots.diagram.alt}
+                      width={study.screenshots.diagram.width}
+                      height={study.screenshots.diagram.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] h-auto w-full rounded-sm border border-[var(--border-hairline)] object-cover object-top"
+                    />
+                  </picture>
+                  <figcaption className="nb-mono mt-2.5 text-[var(--text-muted)]">
+                    {study.screenshots.diagram.caption}
+                  </figcaption>
+                </figure>
               ) : null}
             </section>
 
@@ -490,6 +537,25 @@ export default function CaseStudyPage({ slug }) {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+
+              {study.relatedNote ? (
+                <div className="nb-surface mt-8 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
+                  <div>
+                    <p className="nb-mono text-[var(--accent)]">Related engineering note</p>
+                    <p className="mt-1 font-editorial text-[1.15rem] text-[var(--text-ink)]">
+                      {study.relatedNote.title}
+                    </p>
+                  </div>
+                  <a
+                    href={study.relatedNote.route}
+                    onClick={(e) => handleNav(e, study.relatedNote.route)}
+                    className="nb-btn-secondary shrink-0"
+                  >
+                    <span>Read note</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              ) : null}
 
               {/* Next Case Study Navigation */}
               <div className="nb-surface mt-10 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">

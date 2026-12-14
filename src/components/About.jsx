@@ -14,7 +14,7 @@ export default function About() {
       <div className="nb-container">
         <Reveal>
           <SectionHeader
-            index="02 — About"
+            index="03 — About"
             title="Shaped by real school offices and customer desks."
           />
         </Reveal>

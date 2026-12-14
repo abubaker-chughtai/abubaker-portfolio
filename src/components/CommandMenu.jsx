@@ -71,6 +71,39 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
         },
       },
       {
+        id: "cmd-notes-index",
+        group: "Notes",
+        label: "Open Engineering Notes (/notes/)",
+        keywords: "notes articles writing engineering blog",
+        Icon: FolderOpen,
+        action: () => {
+          onClose();
+          navigate("/notes/");
+        },
+      },
+      {
+        id: "cmd-note-buildcalcs",
+        group: "Notes",
+        label: "Note: How 1,100+ Tests Keep 48 Calculators Honest",
+        keywords: "buildcalcs tests vitest formula audit diagrams note",
+        Icon: FolderOpen,
+        action: () => {
+          onClose();
+          navigate("/notes/how-tests-keep-48-calculators-honest/");
+        },
+      },
+      {
+        id: "cmd-note-schoolos",
+        group: "Notes",
+        label: "Note: Keeping Every School's Data Separate",
+        keywords: "schoolos security rls supabase database multi-tenant note",
+        Icon: FolderOpen,
+        action: () => {
+          onClose();
+          navigate("/notes/keeping-every-schools-data-separate/");
+        },
+      },
+      {
         id: "cmd-about",
         group: "Section",
         label: "Jump to About & Now",

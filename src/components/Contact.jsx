@@ -42,7 +42,7 @@ function validateFields(values) {
 
 export default function Contact({
   defaultTopic = "Hiring / internship",
-  sectionIndex = "06 — Contact",
+  sectionIndex = "07 — Contact",
   accessKeyOverride,
 }) {
   const uid = useId();

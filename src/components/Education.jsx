@@ -8,7 +8,7 @@ export default function Education() {
       <div className="nb-container">
         <Reveal>
           <SectionHeader
-            index="05 — Education & Research"
+            index="06 — Education & Research"
             title="Academic foundation."
           />
         </Reveal>

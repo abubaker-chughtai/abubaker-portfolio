@@ -8,7 +8,7 @@ export default function Experience() {
       <div className="nb-container">
         <Reveal>
           <SectionHeader
-            index="03 — Experience"
+            index="04 — Experience"
             title="Engineering, product leadership, and school operations."
           />
         </Reveal>

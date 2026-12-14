@@ -6,6 +6,13 @@ export function normalizePath(rawPath = "/") {
   if (clean.startsWith("/work/schoolos-ai")) return "/work/schoolos-ai/";
   if (clean.startsWith("/work/buildcalcs")) return "/work/buildcalcs/";
   if (clean.startsWith("/work/skybizz")) return "/work/skybizz/";
+  if (clean === "/notes" || clean === "/notes/") return "/notes/";
+  if (clean.startsWith("/notes/how-tests-keep-48-calculators-honest")) {
+    return "/notes/how-tests-keep-48-calculators-honest/";
+  }
+  if (clean.startsWith("/notes/keeping-every-schools-data-separate")) {
+    return "/notes/keeping-every-schools-data-separate/";
+  }
   return clean.endsWith("/") ? clean : `${clean}/`;
 }
 

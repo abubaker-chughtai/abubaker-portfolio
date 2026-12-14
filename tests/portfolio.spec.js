@@ -6,6 +6,9 @@ const ROUTES = [
   "/work/schoolos-ai/",
   "/work/buildcalcs/",
   "/work/skybizz/",
+  "/notes/",
+  "/notes/how-tests-keep-48-calculators-honest/",
+  "/notes/keeping-every-schools-data-separate/",
   "/resume.html",
 ];
 const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1366, 1920];
@@ -58,19 +61,48 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
 
     const bcHtml = await (await request.get("/work/buildcalcs/")).text();
     expect(bcHtml).toContain("48 free");
-    expect(bcHtml).toContain("1,116");
+    expect(bcHtml).toContain("41 how-to guides");
+    expect(bcHtml).toContain("1,129");
+    expect(bcHtml).toContain("2,330 Google search impressions");
+    expect(bcHtml).toContain("Dec 2026 audit");
     expect(bcHtml).toContain("147");
+    expect(bcHtml).not.toContain("1,116");
+    expect(bcHtml).toContain("buildcalcs-diagram-desktop");
 
     const sbHtml = await (await request.get("/work/skybizz/")).text();
     expect(sbHtml).toContain("SkyBizz · ERP for trading businesses");
     expect(sbHtml).toContain("SkyBizz Desktop");
     expect(sbHtml).toContain("SkyBizz Cloud");
     expect(sbHtml).toContain("Sample data");
+    expect(sbHtml).toContain("skybizz-desktop-dashboard.webp");
+    expect(sbHtml).toContain("skybizz-desktop-new-sale.webp");
+    expect(sbHtml).toContain("skybizz-desktop-reports.webp");
+    expect(sbHtml).toContain("skybizz-desktop-new-grn.webp");
+    expect(sbHtml).toContain("SkyBizz Desktop, sample screen");
     expect(sbHtml).toContain("https://aazibshahbaz.me/work/skybizz-desktop");
     expect(sbHtml).toContain("https://aazibshahbaz.me/work/skybizz-cloud");
 
+    const notesHtml = await (await request.get("/notes/")).text();
+    expect(notesHtml).toContain("How 1,100+ Tests Keep 48 Calculators Honest");
+    expect(notesHtml).toContain("Keeping Every School");
+    expect(notesHtml).toContain("/notes/how-tests-keep-48-calculators-honest/");
+    expect(notesHtml).toContain("/notes/keeping-every-schools-data-separate/");
+
+    for (const articleRoute of [
+      "/notes/how-tests-keep-48-calculators-honest/",
+      "/notes/keeping-every-schools-data-separate/",
+    ]) {
+      const aHtml = await (await request.get(articleRoute)).text();
+      expect(aHtml).toContain('"@type":"Article"');
+      expect(aHtml).toContain('"datePublished":"2026-12-14"');
+      expect(aHtml).toContain("Back to notes");
+    }
+
     const sitemapXml = await (await request.get("/sitemap.xml")).text();
     expect(sitemapXml).toContain("https://abubakerchughtai.me/work/skybizz/");
+    expect(sitemapXml).toContain("https://abubakerchughtai.me/notes/");
+    expect(sitemapXml).toContain("https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/");
+    expect(sitemapXml).toContain("https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/");
     expect((await request.get("/Abubaker-Chughtai-Resume.pdf")).status()).toBe(200);
     expect((await request.get("/robots.txt")).status()).toBe(200);
   });
@@ -152,15 +184,51 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
     });
   }
 
-  test("Selected Work cards appear in exact order: SchoolOS AI, BuildCalcs, SkyBizz, buildcalcs npm", async ({
+  test("Selected Work cards, compact Other work list, Engineering notes block, and product images render cleanly", async ({
     page,
   }) => {
     await page.goto("/");
     const headings = await page.locator("section#work article h3").allInnerTexts();
+    expect(headings).toHaveLength(4);
     expect(headings[0]).toContain("SchoolOS AI");
     expect(headings[1]).toContain("BuildCalcs — Free DIY Material Calculators");
     expect(headings[2]).toContain("SkyBizz — ERP for Trading Businesses");
     expect(headings[3]).toContain("buildcalcs — Open-Source npm Package");
+
+    const otherWorkText = await page.locator("section#work").innerText();
+    expect(otherWorkText).toContain("Other work");
+    expect(otherWorkText).toContain("Full-Stack Sentiment Analysis");
+    expect(otherWorkText).toContain("LibTrack — Library Management Database");
+    expect(otherWorkText).not.toMatch(/\bclicks\b/i);
+
+    const notesSectionText = await page.locator("section#notes").innerText();
+    expect(notesSectionText).toContain("Engineering notes");
+    expect(notesSectionText).toContain("How 1,100+ Tests Keep 48 Calculators Honest");
+    expect(notesSectionText).toContain("Keeping Every School's Data Separate in SchoolOS AI");
+
+    for (const route of ["/", "/work/buildcalcs/", "/work/skybizz/"]) {
+      await page.goto(route);
+      await page.evaluate(async () => {
+        document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+          img.loading = "eager";
+        });
+        await Promise.all(
+          Array.from(document.images).map((img) =>
+            img.complete ? Promise.resolve() : img.decode().catch(() => {}),
+          ),
+        );
+      });
+      const broken = await page.evaluate(() =>
+        Array.from(document.images)
+          .filter((img) => !img.complete || img.naturalWidth === 0)
+          .map((img) => img.src),
+      );
+      expect(broken, `broken images on ${route}`).toEqual([]);
+      if (route === "/work/buildcalcs/") {
+        const mainText = await page.locator("main").innerText();
+        expect(mainText).not.toMatch(/\bclicks\b/i);
+      }
+    }
   });
 
   test("no horizontal scroll across 320, 375, 414, 768, 1024, 1280, 1366, and 1920 px on all routes", async ({

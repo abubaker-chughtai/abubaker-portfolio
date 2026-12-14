@@ -259,7 +259,7 @@ projects = [
     (
         "BuildCalcs - buildcalcs.app",
         "Next.js, TypeScript, Cloudflare Pages and D1, Vitest, Playwright",
-        "48 free home-improvement calculators with ft-in input, metric mode and printable shopping lists; 1,116 unit tests, 147 end-to-end tests, 0 axe violations, mobile Lighthouse 96-100.",
+        "48 free home-improvement calculators and 41 guides with ft-in input, metric mode and printable shopping lists; 1,129 unit tests, 147 end-to-end tests, 0 axe violations, mobile Lighthouse 96-100.",
     ),
     (
         "SkyBizz ERP - Desktop and Cloud",

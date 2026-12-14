@@ -15,7 +15,7 @@ export const caseStudies = {
     periodLine: "Co-Founder & Technical Lead · Aug 2026 — Present",
     year: "Aug 2026 — Present",
     timeline: "Aug 2026 — Present",
-    status: "Live product",
+    status: "Pilot in preparation",
     team: {
       text: "Abubaker Chughtai (Co-Founder & Technical Lead) and ",
       links: [
@@ -35,7 +35,7 @@ export const caseStudies = {
       "AI Assistant",
     ],
     outcomeOneLiner:
-      "Live multi-school platform with role-based workspaces, PostgreSQL row-level security, automated tests, nightly encrypted backups, and an English, Urdu, and Roman Urdu AI assistant.",
+      "A multi-school platform with role-based access, row-level security, automated tests and nightly backups, now preparing its first school pilot.",
     links: [
       { label: "Visit schoolosai.com", href: "https://www.schoolosai.com", primary: true },
     ],
@@ -77,9 +77,9 @@ export const caseStudies = {
     },
     myRole: [
       "Architected and built the multi-school platform across admissions, inquiries, students, teachers, staff and student attendance (including fingerprint biometric device integration), timetable, class diary, calendar, PKR fees and challans, online payments, expenses, exams and results, report cards, communications, Action Center, reports, and school performance.",
-      "Built separate role-scoped workspaces for owners, principals, accountants, and teachers alongside dedicated parent and student portals and a platform Super Admin console.",
-      "Engineered the SchoolOS assistant so owners, principals, accountants, and teachers can ask questions in English, Urdu, and Roman Urdu and get answers grounded in their school's records with sources shown and role access respected.",
-      "Configured Supabase PostgreSQL row-level security (every record belongs to one school; one school never sees another), change history for fee updates, result publishing, and staff accounts, 30-minute idle sign-out, automated tests, nightly encrypted backups, and error monitoring.",
+      "Built separate role-scoped workspaces for owners, principals, accountants, office admins, and teachers alongside dedicated parent and student portals and a platform Super Admin console.",
+      "Engineered the SchoolOS assistant so staff can ask questions in English, Urdu, and Roman Urdu and get answers grounded in their school's records with sources shown and role access respected.",
+      "Configured Supabase PostgreSQL row-level security (every record belongs to one school; one school never sees another), change history for fee updates, result publishing, and staff accounts, 30-minute idle sign-out for staff, automated tests, nightly encrypted backups, and error monitoring.",
     ],
     decisions: [
       {
@@ -101,31 +101,34 @@ export const caseStudies = {
     diagramType: "schoolos",
     challenges: [
       {
-        title: "Database-enforced boundaries across six school roles",
+        title: "Database-enforced boundaries across school and family roles",
         detail:
-          "Owners, principals, accountants, teachers, parents, and students all touch overlapping student and fee entities. Writing and testing granular PostgreSQL RLS policies ensured parents only ever read their own child's records while audit history tracks sensitive fee, result, and account changes.",
+          "Owners, principals, accountants, office admins, teachers, parents, and students all touch overlapping student and fee entities. Writing and testing granular PostgreSQL RLS policies directly against the database ensured parents only read their own child's records while audit history tracks fee, result, and account changes.",
       },
       {
         title: "Verifiable answers across three language forms",
         detail:
-          "Supporting English, Urdu script, and Roman Urdu queries against live operational tables required strict read-only query scoping and visible source attribution so principals and accountants can verify numbers in one click.",
+          "Supporting English, Urdu script, and Roman Urdu queries against live operational tables required strict read-only query scoping and visible source attribution so staff can verify numbers in one click.",
       },
       {
         title: "Bridging school hardware and Pakistani fee workflows",
         detail:
-          "Integrating fingerprint attendance terminals alongside multi-scenario PKR fee challans required resilient data ingestion that reconciles cleanly with classroom registers and family balances.",
+          "Integrating fingerprint attendance terminals alongside PKR fee challans required resilient data ingestion that reconciles cleanly with classroom registers and family balances.",
       },
     ],
     results: [
-      "Live platform and public site shipped at schoolosai.com, running in the browser with phone home-screen support.",
-      "18 integrated school modules spanning admissions, inquiries, attendance, timetable, diary, PKR fees & challans, exams, report cards, Action Center, and performance.",
-      "6 distinct school and family role views plus a Super Admin console, isolated on 1 multi-tenant PostgreSQL database with Row-Level Security.",
-      "3-language AI assistant (English, Urdu, and Roman Urdu) with source citations, paired with nightly encrypted backups, audit trails, and 30-minute idle sign-out.",
+      "Shipped the multi-school platform and public product site at schoolosai.com, running in the browser with phone home-screen support.",
+      "Unified admissions, biometric attendance, timetable, diary, PKR fees and challans, expenses, exams, results, parent and student portals, a Super Admin console, and the trilingual SchoolOS assistant.",
+      "Enforced PostgreSQL row-level security, role-based access control, automated isolation tests, nightly encrypted backups, and production error monitoring—now preparing its first school pilot.",
     ],
+    relatedNote: {
+      title: "Keeping Every School's Data Separate in SchoolOS AI",
+      route: "/notes/keeping-every-schools-data-separate/",
+    },
     whatsNextTitle: "What I would do differently & what is next",
     whatsNext: [
       "What I would do differently: generate automated RLS policy test matrices directly from role-permission specs earlier in the build instead of writing early role-isolation tests module by module.",
-      "What is next: onboarding and supporting our first private school deployments in Lahore, migrating live student and PKR fee ledgers safely, and tightening daily workflows from real staff use.",
+      "What is next: launching and supporting the first private school pilot in Pakistan, migrating live student and PKR fee ledgers safely, and tightening daily workflows from real staff use.",
     ],
   },
 
@@ -136,10 +139,10 @@ export const caseStudies = {
     name: "BuildCalcs",
     headline: "BuildCalcs — Free DIY Material Calculators",
     subtitle:
-      "48 free home-improvement material calculators with feet-and-inches input, metric mode, and printable store-ready shopping lists—backed by 1,116 unit tests and 147 end-to-end tests.",
+      "48 free home-improvement calculators and 41 how-to guides with feet-and-inches input, metric mode, and printable shopping lists—backed by 1,129 unit tests and 147 end-to-end tests.",
     seoTitle: "BuildCalcs Case Study — Abubaker Chughtai",
     seoDescription:
-      "How I built BuildCalcs: 48 free DIY material calculators in Next.js and TypeScript with 1,116 unit tests, 147 Playwright tests, and mobile Lighthouse 96–100.",
+      "How I built BuildCalcs: 48 free calculators and 41 guides in Next.js and TypeScript with 1,129 unit tests, 147 E2E tests, and mobile Lighthouse 96–100.",
     ogImage: "https://abubakerchughtai.me/og/work-buildcalcs.png",
     role: "Creator & Full-Stack Developer",
     periodLine: "Creator & Full-Stack Developer · Nov 2026 — Present",
@@ -155,7 +158,7 @@ export const caseStudies = {
       "Playwright",
     ],
     outcomeOneLiner:
-      "Live site with 48 free calculators, 1,116 unit tests, 147 end-to-end tests, mobile Lighthouse 96 to 100, and 0 axe violations, plus an open-source npm package.",
+      "Live site with 48 free calculators and 41 how-to guides, 1,129 unit tests, 147 end-to-end tests, 2,330 Google search impressions in 28 days (Nov 15 to Dec 12, 2026), mobile Lighthouse 96 to 100, and 0 axe violations, plus an open-source npm package.",
     links: [
       { label: "Visit buildcalcs.app", href: "https://buildcalcs.app", primary: true },
       { label: "npm package (v0.1.1)", href: "https://www.npmjs.com/package/buildcalcs" },
@@ -167,24 +170,32 @@ export const caseStudies = {
         webp: "/images/work/buildcalcs-desktop.webp",
         width: 1280,
         height: 800,
-        alt: "BuildCalcs public homepage in light mode showing search and the 20 by 10 ft concrete slab shopping list preview",
-        caption: "BuildCalcs homepage (buildcalcs.app) — instant search and live concrete slab shopping list preview.",
+        alt: "BuildCalcs public homepage at 1280 by 800 showing the hero search, 20 by 10 ft concrete slab preview, and the first row of category cards for Decking, Concrete and Masonry, and Flooring",
+        caption: "BuildCalcs homepage (buildcalcs.app) — search, live concrete slab preview, and category index.",
       },
       detail: {
         avif: "/images/work/buildcalcs-calculator-desktop.avif",
         webp: "/images/work/buildcalcs-calculator-desktop.webp",
         width: 1280,
         height: 800,
-        alt: "BuildCalcs Concrete Slab Calculator showing dimension inputs in feet and inches alongside a printable shopping list of 123 80-lb bags",
+        alt: "BuildCalcs Concrete Slab Calculator showing dimension inputs in feet and inches, Feet/Meters toggle, and a shopping list of 123 80-lb bags or 2.72 cubic yards",
         caption: "Concrete Slab Calculator — feet/meters toggle, preset sizes, bag-size breakdown, and printable shopping list.",
+      },
+      diagram: {
+        avif: "/images/work/buildcalcs-diagram-desktop.avif",
+        webp: "/images/work/buildcalcs-diagram-desktop.webp",
+        width: 1280,
+        height: 800,
+        alt: "BuildCalcs Tile Calculator worked-example diagram showing a to-scale 12 by 10 ft room floor plan with 12 by 12 inch tiles, 1/8 inch grout joints, and shaded perimeter cut edges requiring 130 tiles or 9 boxes",
+        caption: "Tile Calculator worked-example diagram — generated directly from the formula engine with automated label and glyph checks.",
       },
       mobile: {
         avif: "/images/work/buildcalcs-mobile.avif",
         webp: "/images/work/buildcalcs-mobile.webp",
         width: 540,
         height: 1168,
-        alt: "BuildCalcs mobile view designed for one-handed use in a hardware store aisle",
-        caption: "Mobile view optimized for phones in a lumberyard or hardware store aisle.",
+        alt: "BuildCalcs Concrete Slab Calculator on mobile showing Feet/Meters toggle, length/width/thickness inputs, and sticky 123 bags shopping list bar",
+        caption: "Mobile calculator view designed for phones in a hardware store aisle.",
       },
     },
     problem: [
@@ -192,16 +203,16 @@ export const caseStudies = {
       "Ignoring real-world sizing (such as actual dressed lumber coverage, buried post displacement in concrete holes, rebar lap splices, or standard 60 lb and 80 lb pre-mixed bag yields) leads to under-ordering and making a second trip to the store mid-project, or over-buying heavy materials.",
     ],
     myRole: [
-      "Sole creator and full-stack engineer: researched construction standards and manufacturer technical data sheets, engineered all 48 calculator modules in TypeScript, and designed the mobile-first interface.",
-      "Built dual-unit inputs supporting US feet-and-inches (ft-in) and metric measurements, dimension or total-area modes, preset sizes, and store-ready shopping lists with print, copy, and share actions.",
-      "Wrote 1,116 Vitest unit tests and 147 Playwright end-to-end tests with automated axe accessibility checks, and configured edge delivery on Cloudflare Pages and Cloudflare D1.",
+      "Sole creator and full-stack engineer: researched construction standards and manufacturer technical data sheets, engineered all 48 calculator modules and 41 how-to guides in TypeScript, and designed the mobile-first interface.",
+      "Built dual-unit inputs supporting US feet-and-inches (ft-in) and metric measurements, dimension or total-area modes, preset sizes, worked-example diagrams, and store-ready shopping lists with print, copy, and share actions.",
+      "Wrote 1,129 Vitest unit tests (including guide-to-calculator parity, cross-calculator consistency, and frozen default baselines) and 147 Playwright end-to-end tests with automated axe accessibility checks, and configured edge delivery on Cloudflare Pages and Cloudflare D1.",
       "Extracted and published the zero-dependency open-source JavaScript library buildcalcs (v0.1.1) on npm covering concrete, paint, tile, drywall, flooring, mulch, roofing, and fence estimators.",
     ],
     decisions: [
       {
-        title: "Standalone TypeScript estimator modules checked against maker data",
+        title: "One TypeScript formula engine driving calculators, guides, and diagrams",
         detail:
-          "Rather than embedding math inside React event handlers, every calculator's logic lives in pure TypeScript modules checked against manufacturer data sheets and published building standards (such as PS 20 and AWC DCA 6). That made deterministic unit testing and extracting the zero-dependency npm package straightforward.",
+          "Rather than duplicating numbers across calculators, quick answers, worked examples, diagrams, and guides, every figure comes from one TypeScript formula engine checked against manufacturer data sheets and published building standards (such as PS 20 and AWC DCA 6).",
       },
       {
         title: "Edge-delivered static pages on Cloudflare Pages + D1 with zero sign-up gate",
@@ -217,31 +228,37 @@ export const caseStudies = {
     diagramType: "buildcalcs",
     challenges: [
       {
-        title: "Real trade dimensions vs. textbook geometry",
+        title: "Keeping 48 calculators, 41 guides, and 48 diagrams in sync",
         detail:
-          "Nominal lumber and masonry sizes differ from actual coverage (for example, a nominal 5/4×6 deck board covers 5.5 inches, and fence-post concrete must subtract the buried post's displaced volume). Encoding published US standards and manufacturer coverage tables prevented systematic under- and over-estimates.",
+          "When one material assumption lives in six places on a site, manual copy drifts fast. Guide-to-calculator parity tests, cross-calculator consistency tests, frozen default baselines, and pre-rasterization SVG label checks ensure a mismatch fails the build immediately.",
       },
       {
         title: "Rounding stability across feet-inches and metric mode",
         detail:
-          "Converting between fractional feet-and-inches, metric dimensions, waste percentages, and whole retail bags or cans can introduce rounding drift. Pure estimator functions backed by 1,116 unit tests lock boundary values across every tool.",
+          "Converting between fractional feet-and-inches, metric dimensions, waste percentages, and whole retail bags or boxes can introduce rounding drift. Pure estimator functions backed by 1,129 unit tests lock boundary and edge-case inputs across every tool.",
       },
       {
         title: "Maintaining 96–100 mobile Lighthouse and 0 axe violations at scale",
         detail:
-          "Scaling to 48 calculators without bundle bloat or accessibility regressions required strict static rendering, keyboard-friendly composite inputs, and 147 Playwright + axe end-to-end checks.",
+          "Scaling to 48 calculators and 41 guides without bundle bloat or accessibility regressions required strict static rendering, keyboard-friendly composite inputs, and 147 Playwright + axe end-to-end checks.",
       },
     ],
     results: [
-      "48 free home-improvement calculators live at buildcalcs.app across concrete, decking, fencing, flooring, roofing, drywall, insulation, painting, and landscaping.",
-      "1,116 automated unit tests in Vitest and 147 end-to-end tests in Playwright.",
-      "96 to 100 mobile Lighthouse scores and 0 axe accessibility violations.",
+      "48 free calculators and 41 how-to guides live at buildcalcs.app.",
+      "2,330 Google search impressions in 28 days (Nov 15 to Dec 12, 2026, Google Search Console).",
+      "Every default result independently recomputed and matched for all 48 calculators in the Dec 2026 audit.",
+      "1,129 unit tests in Vitest and 147 end-to-end tests in Playwright.",
+      "Mobile Lighthouse 96 to 100 and 0 axe accessibility violations.",
       "Published open-source companion library buildcalcs (v0.1.1) on npm and GitHub with zero runtime dependencies.",
     ],
+    relatedNote: {
+      title: "How 1,100+ Tests Keep 48 Calculators Honest",
+      route: "/notes/how-tests-keep-48-calculators-honest/",
+    },
     whatsNextTitle: "What I would do differently & what is next",
     whatsNext: [
       "What I would do differently: define the shared retail-packaging and multi-unit input schema before building the first 10 calculators, which would have avoided an early consolidation pass as the catalog grew toward 48 tools.",
-      "What is next: expanding calculator coverage across additional remodeling trades and syncing more verified estimators from the web platform into future releases of the buildcalcs npm package.",
+      "What is next: expanding calculator and guide coverage across additional remodeling trades and syncing more verified estimators from the web platform into future releases of the buildcalcs npm package.",
     ],
   },
 
@@ -294,6 +311,14 @@ export const caseStudies = {
     links: [],
     ctaDemo: { label: "Ask for a demo", href: "/#contact" },
     screenshots: null,
+    cardScreenshot: {
+      avif: "/images/work/skybizz-desktop-dashboard.avif",
+      webp: "/images/work/skybizz-desktop-dashboard.webp",
+      width: 1280,
+      height: 681,
+      preserveAspect: true,
+      alt: "SkyBizz Desktop Dashboard showing Today Sales, Today Expenses, Low Stock, Cash in hand, and quick-action tiles for New Sale, Receive Payment, Customer Ledger, New GRN, Products, Petty Cash, and Reports",
+    },
     problem: [
       "Distributors, wholesalers, and shops buy stock and sell on cash and credit, and need to know at any moment what is in stock, who owes money, and what was sold. Many still keep this across paper registers and spreadsheets.",
       "Desktop software solves local counter speed and keeps data on the business's own machine, but it also ties a business to one computer—while distributors, wholesalers, and retailers work in different ways that make building separate software for each one slow and costly.",
@@ -329,6 +354,40 @@ export const caseStudies = {
           "Reports",
         ],
         stack: "Electron, React, TypeScript, SQLite",
+        screenshots: [
+          {
+            avif: "/images/work/skybizz-desktop-dashboard.avif",
+            webp: "/images/work/skybizz-desktop-dashboard.webp",
+            width: 1280,
+            height: 681,
+            alt: "SkyBizz Desktop Dashboard showing daily sales, expenses, low stock, cash in hand, sidebar modules, and quick actions for billing, customer ledger, GRN, and reports",
+            caption: "Dashboard — SkyBizz Desktop, sample screen.",
+          },
+          {
+            avif: "/images/work/skybizz-desktop-new-sale.avif",
+            webp: "/images/work/skybizz-desktop-new-sale.webp",
+            width: 1280,
+            height: 681,
+            alt: "SkyBizz Desktop New Sale billing screen with barcode scan input, Walk-in or Select Customer toggle, Credit, Cash, and Bank payment modes, and F2 and F10 keyboard shortcuts",
+            caption: "New Sale (billing) — SkyBizz Desktop, sample screen.",
+          },
+          {
+            avif: "/images/work/skybizz-desktop-reports.avif",
+            webp: "/images/work/skybizz-desktop-reports.webp",
+            width: 1280,
+            height: 678,
+            alt: "SkyBizz Desktop Reports screen showing Sales, Remaining Balance, Expenses, Stock, and Profit & Loss tabs, date range filters, PDF and Excel export, and daily invoice totals",
+            caption: "Reports — SkyBizz Desktop, sample screen.",
+          },
+          {
+            avif: "/images/work/skybizz-desktop-new-grn.avif",
+            webp: "/images/work/skybizz-desktop-new-grn.webp",
+            width: 1280,
+            height: 678,
+            alt: "SkyBizz Desktop New GRN screen for recording supplier stock receipts by barcode or Excel/CSV import with quantity, cost per piece, trade price, and F10 save shortcut",
+            caption: "New GRN (stock receiving) — SkyBizz Desktop, sample screen.",
+          },
+        ],
       },
       {
         name: "SkyBizz Cloud",

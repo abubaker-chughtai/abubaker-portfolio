@@ -21,7 +21,7 @@ export const profile = {
   siteUrl: "https://abubakerchughtai.me/",
   photoUrl: `${import.meta.env.BASE_URL}abubaker-profile.webp`,
   resumeUrl: `${import.meta.env.BASE_URL}Abubaker-Chughtai-Resume.pdf`,
-  bio: "I’m a Software Engineering student at the University of Management and Technology (UMT), Lahore, and a full-stack developer who ships real products. I co-founded SchoolOS AI, a school management platform for private schools in Pakistan, where I lead the technical work (architecture, build, testing, and deployment), and I co-founded SkyBizz Technologies with Muhammad Aazib Shahbaz, where I lead product across SkyBizz Desktop and SkyBizz Cloud. I also built BuildCalcs, a free set of 48 home-improvement calculators for US homeowners. My work covers Next.js, TypeScript, Supabase and PostgreSQL, automated testing, product workflows, technical SEO and AI features.",
+  bio: "I’m a Software Engineering student at the University of Management and Technology (UMT), Lahore, and a full-stack developer who ships real products. I co-founded SchoolOS AI, a school management platform for private schools in Pakistan, where I lead the technical work (architecture, build, testing, and deployment), and I co-founded SkyBizz Technologies with Muhammad Aazib Shahbaz, where I lead product across SkyBizz Desktop and SkyBizz Cloud. I also built BuildCalcs, a free set of 48 home-improvement calculators and 41 how-to guides for US homeowners. My work covers Next.js, TypeScript, Supabase and PostgreSQL, automated testing, product workflows, technical SEO and AI features.",
   focus: [
     "Full-stack products with Next.js, TypeScript and Supabase",
     "ERP workflow & product design grounded in real business operations",

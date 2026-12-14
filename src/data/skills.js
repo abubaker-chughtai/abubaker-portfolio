@@ -14,7 +14,7 @@ export const skills = [
   {
     id: "quality",
     title: "Quality, Performance & SEO",
-    evidence: "BuildCalcs ships with 1,116 unit tests, 147 end-to-end tests, mobile Lighthouse 96–100, and 0 axe violations.",
+    evidence: "BuildCalcs ships with 1,129 unit tests, 147 end-to-end tests, mobile Lighthouse 96–100, and 0 axe violations.",
     items: ["Vitest", "Playwright", "Accessibility (WCAG, axe)", "Lighthouse & Core Web Vitals", "Technical SEO", "Structured Data"],
   },
   {

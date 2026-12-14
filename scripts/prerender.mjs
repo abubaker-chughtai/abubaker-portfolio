@@ -218,7 +218,7 @@ const ROUTES = [
     meta: {
       title: "BuildCalcs Case Study — Abubaker Chughtai",
       description:
-        "How I built BuildCalcs: 48 free DIY material calculators in Next.js and TypeScript with 1,116 unit tests, 147 Playwright tests, and mobile Lighthouse 96–100.",
+        "How I built BuildCalcs: 48 free DIY calculators and 41 guides in Next.js and TypeScript with 1,129 unit tests, 147 Playwright tests, and Lighthouse 96–100.",
       canonical: "https://abubakerchughtai.me/work/buildcalcs/",
       ogType: "article",
       ogImage: "https://abubakerchughtai.me/og/work-buildcalcs.png",
@@ -234,7 +234,7 @@ const ROUTES = [
             name: "BuildCalcs — Free DIY Material Calculators (Case Study)",
             headline: "BuildCalcs — Free DIY Material Calculators",
             description:
-              "Engineering case study of BuildCalcs: 48 home-improvement material calculators built with Next.js, TypeScript, Cloudflare Pages and D1, 1,116 unit tests, and 147 Playwright tests.",
+              "Engineering case study of BuildCalcs: 48 home-improvement material calculators and 41 how-to guides built with Next.js, TypeScript, Cloudflare Pages and D1, 1,129 unit tests, and 147 Playwright tests.",
             dateModified: BUILD_TIME,
             inLanguage: "en-PK",
             author: {
@@ -324,6 +324,122 @@ const ROUTES = [
               "Multi-business cloud ERP in development for distributors, wholesalers, and retailers with PostgreSQL row-level security and role-based workflows.",
           },
         ],
+      },
+    },
+  },
+  {
+    route: "/notes/",
+    outFile: path.join(DIST_DIR, "notes/index.html"),
+    meta: {
+      title: "Engineering Notes — Abubaker Chughtai",
+      description:
+        "Engineering notes by Abubaker Chughtai on formula testing across BuildCalcs and multi-school PostgreSQL Row-Level Security isolation in SchoolOS AI.",
+      canonical: "https://abubakerchughtai.me/notes/",
+      ogType: "website",
+      ogImage: "https://abubakerchughtai.me/og/notes.png",
+      ogAlt: "Engineering Notes by Abubaker Chughtai",
+      preloadImage: null,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": "https://abubakerchughtai.me/notes/#collection",
+        url: "https://abubakerchughtai.me/notes/",
+        name: "Engineering Notes — Abubaker Chughtai",
+        description:
+          "Technical notes on formula integrity across BuildCalcs and multi-school PostgreSQL Row-Level Security isolation in SchoolOS AI.",
+        inLanguage: "en",
+        author: {
+          "@type": "Person",
+          "@id": "https://abubakerchughtai.me/#person",
+          name: "Abubaker Chughtai",
+          url: "https://abubakerchughtai.me/",
+        },
+        hasPart: [
+          {
+            "@type": "Article",
+            headline: "How 1,100+ Tests Keep 48 Calculators Honest",
+            url: "https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/",
+            datePublished: "2026-12-14",
+          },
+          {
+            "@type": "Article",
+            headline: "Keeping Every School's Data Separate in SchoolOS AI",
+            url: "https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/",
+            datePublished: "2026-12-14",
+          },
+        ],
+      },
+    },
+  },
+  {
+    route: "/notes/how-tests-keep-48-calculators-honest/",
+    outFile: path.join(DIST_DIR, "notes/how-tests-keep-48-calculators-honest/index.html"),
+    meta: {
+      title: "How 1,100+ Tests Keep 48 Calculators Honest",
+      description:
+        "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so a number can never quietly drift between pages.",
+      canonical: "https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/",
+      ogType: "article",
+      ogImage: "https://abubakerchughtai.me/og/notes-how-tests-keep-48-calculators-honest.png",
+      ogAlt: "How 1,100+ Tests Keep 48 Calculators Honest by Abubaker Chughtai",
+      preloadImage: null,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/#article",
+        mainEntityOfPage: "https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/",
+        url: "https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/",
+        headline: "How 1,100+ Tests Keep 48 Calculators Honest",
+        description:
+          "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so a number can never quietly drift between pages.",
+        image: "https://abubakerchughtai.me/og/notes-how-tests-keep-48-calculators-honest.png",
+        datePublished: "2026-12-14",
+        dateModified: "2026-12-14",
+        inLanguage: "en",
+        author: {
+          "@type": "Person",
+          "@id": "https://abubakerchughtai.me/#person",
+          name: "Abubaker Chughtai",
+          url: "https://abubakerchughtai.me/",
+        },
+        publisher: { "@id": "https://abubakerchughtai.me/#person" },
+        about: { "@id": "https://buildcalcs.app/#software" },
+      },
+    },
+  },
+  {
+    route: "/notes/keeping-every-schools-data-separate/",
+    outFile: path.join(DIST_DIR, "notes/keeping-every-schools-data-separate/index.html"),
+    meta: {
+      title: "Keeping Every School's Data Separate in SchoolOS AI",
+      description:
+        "How SchoolOS AI keeps each school's records isolated inside one shared database, and the safety habits we added before the first pilot.",
+      canonical: "https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/",
+      ogType: "article",
+      ogImage: "https://abubakerchughtai.me/og/notes-keeping-every-schools-data-separate.png",
+      ogAlt: "Keeping Every School's Data Separate in SchoolOS AI by Abubaker Chughtai",
+      preloadImage: null,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/#article",
+        mainEntityOfPage: "https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/",
+        url: "https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/",
+        headline: "Keeping Every School's Data Separate in SchoolOS AI",
+        description:
+          "How SchoolOS AI keeps each school's records isolated inside one shared database, and the safety habits we added before the first pilot.",
+        image: "https://abubakerchughtai.me/og/notes-keeping-every-schools-data-separate.png",
+        datePublished: "2026-12-14",
+        dateModified: "2026-12-14",
+        inLanguage: "en",
+        author: {
+          "@type": "Person",
+          "@id": "https://abubakerchughtai.me/#person",
+          name: "Abubaker Chughtai",
+          url: "https://abubakerchughtai.me/",
+        },
+        publisher: { "@id": "https://abubakerchughtai.me/#person" },
+        about: { "@id": "https://www.schoolosai.com/#software" },
       },
     },
   },

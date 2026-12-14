@@ -5,48 +5,6 @@ import { useRouter } from "../utils/router.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
-function SkybizzVisualPreview() {
-  const steps = [
-    { index: "01", title: "Purchase (GRN)", note: "Barcode goods receipt posted once" },
-    { index: "02", title: "Stock at average cost", note: "Quantities & weighted cost updated" },
-    { index: "03", title: "Sale (bill)", note: "Cartons or pieces · Cash, bank, credit" },
-    { index: "04", title: "Customer ledger (khata)", note: "Balance & credit limit updated" },
-  ];
-
-  return (
-    <div className="flex h-full flex-col justify-between rounded-sm border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-        <span className="nb-mono text-[var(--accent)]">SkyBizz ERP Workflow</span>
-        <span className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2 py-0.5 text-[var(--text-muted)]">
-          Sample data
-        </span>
-      </div>
-
-      <ol className="my-4 list-none space-y-2.5 p-0">
-        {steps.map((step) => (
-          <li
-            key={step.index}
-            className="flex items-baseline justify-between gap-3 rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-3 py-2"
-          >
-            <span className="flex min-w-0 items-baseline gap-2.5">
-              <span className="nb-mono shrink-0 text-[var(--accent)]">{step.index}</span>
-              <span className="font-medium text-[var(--text-ink)]">{step.title}</span>
-            </span>
-            <span className="nb-mono hidden truncate text-[var(--text-muted)] sm:inline">
-              {step.note}
-            </span>
-          </li>
-        ))}
-      </ol>
-
-      <div className="nb-mono flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3 text-[var(--text-muted)]">
-        <span>Desktop: On sale (one-time)</span>
-        <span>Cloud: In development</span>
-      </div>
-    </div>
-  );
-}
-
 export default function Projects() {
   const { navigate } = useRouter();
 
@@ -74,35 +32,38 @@ export default function Projects() {
         <div className="space-y-8 sm:space-y-10">
           {caseStudyList.map((study) => {
             const displayTitle = study.cardTitle || study.headline;
+            const previewShot = study.cardScreenshot || study.screenshots?.hero;
             return (
               <Reveal key={study.slug}>
                 <article className="nb-surface overflow-hidden rounded-md">
                   <div className="grid lg:grid-cols-[1.12fr_0.88fr]">
-                    {study.screenshots?.hero ? (
+                    {previewShot ? (
                       <a
                         href={study.route}
                         onClick={(e) => handleInternalNav(e, study.route)}
                         aria-label={`Read the ${study.name} case study`}
-                        className="block border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 no-underline sm:p-5 lg:border-r lg:border-b-0"
+                        className={`border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 no-underline sm:p-5 lg:border-r lg:border-b-0 ${
+                          previewShot.preserveAspect ? "flex items-center" : "block"
+                        }`}
                       >
-                        <picture>
-                          <source srcSet={study.screenshots.hero.avif} type="image/avif" />
+                        <picture className="block w-full">
+                          <source srcSet={previewShot.avif} type="image/avif" />
                           <img
-                            src={study.screenshots.hero.webp}
-                            alt={study.screenshots.hero.alt}
-                            width={study.screenshots.hero.width}
-                            height={study.screenshots.hero.height}
+                            src={previewShot.webp}
+                            alt={previewShot.alt}
+                            width={previewShot.width}
+                            height={previewShot.height}
                             loading="lazy"
                             decoding="async"
-                            className="aspect-[16/10] h-auto w-full rounded-sm border border-[var(--border-hairline)] object-cover object-top"
+                            className={`h-auto w-full rounded-sm border border-[var(--border-hairline)] ${
+                              previewShot.preserveAspect
+                                ? ""
+                                : "aspect-[16/10] object-cover object-top"
+                            }`}
                           />
                         </picture>
                       </a>
-                    ) : (
-                      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 sm:p-5 lg:border-r lg:border-b-0">
-                        <SkybizzVisualPreview />
-                      </div>
-                    )}
+                    ) : null}
 
                     <div className="flex flex-col justify-between p-5 sm:p-7">
                       <div>
@@ -236,44 +197,47 @@ export default function Projects() {
           </Reveal>
         ) : null}
 
-        {/* 5. Two Course Projects (Compact Archive Cards) */}
-        <Reveal className="mt-8">
-          <div className="grid gap-5 md:grid-cols-2">
-            {courseProjects.map((project) => (
-              <article key={project.id} className="nb-surface flex flex-col justify-between rounded-md p-5">
-                <div>
-                  <div className="nb-mono flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)]">
-                    <span>Developer · {project.category}</span>
-                    <span>2025 · {project.note}</span>
-                  </div>
-                  <h3 className="mt-2 text-[1.15rem] font-medium text-[var(--text-ink)]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-[var(--text-secondary)]">
-                    {project.outcome} {project.contribution}
-                  </p>
-                </div>
+        {/* 5. Compact "Other work" list (Course Projects) */}
+        <Reveal className="mt-10 sm:mt-12">
+          <div className="border-t border-[var(--border-hairline)] pt-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-[1.125rem] font-medium text-[var(--text-ink)]">
+                Other work
+              </h3>
+              <span className="nb-mono text-[var(--text-muted)]">UMT coursework</span>
+            </div>
 
-                <div className="mt-4 border-t border-[var(--border-hairline)] pt-3.5">
-                  <ul
-                    aria-label={`${project.title} stack`}
-                    className="flex list-none flex-wrap items-center justify-between gap-2 p-0"
-                  >
-                    <li className="flex flex-wrap gap-1.5">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2 py-0.5 text-[var(--text-secondary)]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </li>
-                    <li className="nb-mono text-[var(--text-muted)]">UMT coursework</li>
-                  </ul>
-                </div>
-              </article>
-            ))}
+            <ul className="mt-4 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0 list-none">
+              {courseProjects.map((project) => (
+                <li
+                  key={project.id}
+                  className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                      <span className="font-medium text-[var(--text-ink)]">
+                        {project.title}
+                      </span>
+                      <span className="nb-mono text-[0.75rem] text-[var(--text-muted)]">
+                        {project.category}
+                      </span>
+                    </div>
+                    <p className="mt-1 max-w-[68ch] text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
+                      {project.oneLiner}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:justify-end">
+                    <span className="nb-mono text-[0.75rem] text-[var(--text-muted)]">
+                      {project.tech.join(" · ")}
+                    </span>
+                    <span className="nb-mono text-[0.75rem] text-[var(--text-secondary)]">
+                      {project.year}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </div>
