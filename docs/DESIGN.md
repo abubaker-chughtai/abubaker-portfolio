@@ -135,3 +135,17 @@ Building on the Engineer's Notebook foundation, Phase 2 refines hierarchy, produ
 4. **Reduced Visual Noise & Opt-In Motion (Modern Web Guidance):**
    - Replaced 30+ bordered pill chips in `Skills` with scannable dot-separated typographic lists grouped by evidence and domain.
    - Replaced the global `animation-duration: 0.01ms` reduced-motion reset with opt-in spatial transforms and reveals scoped inside `@media (prefers-reduced-motion: no-preference)`, keeping subtle non-spatial state feedback (`color`, `border-color`) intact while respecting `prefers-reduced-motion: reduce`.
+
+---
+
+## 8. Phase 3 Evolution — Proof-First Case Studies, Stage Prominence & Enlargeable Imagery (2026-12-17)
+
+1. **Homepage Stage Prominence:**
+   - Updated the Selected Work section heading to `"Selected Work"` (`01 — Flagship Products`) with tightened framing padding (`p-2.5 sm:p-3.5`) and a wider `1.28fr : 0.72fr` split so authentic product captures command the visual column.
+2. **9-Part Proof-First Case Study Sequence:**
+   - Standardized all flagship studies around `#overview` -> `#proof` -> `#demo` -> `#problem` -> `#contributions` -> `#decisions` -> `#architecture` -> `#challenges` -> `#lessons` (+ `#contact`), surfacing Executive Summary, verified engineering/product status, and enlargeable product imagery ahead of deep architectural reasoning.
+   - Every decision card pairs the chosen approach with the alternative considered; every technical challenge pairs the constraint cleanly with its solution; and every closing reflection separates lessons learned, current limitations, and next steps.
+3. **Native Accessible Image Enlargement (`ImageLightbox`):**
+   - Built a zero-dependency `<dialog closedby="any">` viewer (`src/components/ImageLightbox.jsx`, `.nb-lightbox`, `.nb-expand-btn`) triggered from every framed case-study capture so small ERP table labels (`SkyBizz Desktop v1.0.3`), working calculator outputs (`BuildCalcs`), and assistant previews (`SchoolOS AI`) can be inspected at full viewport scale via mouse or keyboard without UI bloat or crop distortion.
+4. **Architecture & Source Honesty:**
+   - Updated the SkyBizz desktop/mobile architecture SVGs (`src/components/ArchitectureDiagram.jsx`) to depict shared domain specifications across two separate codebases (`Electron + SQLite` vs `Next.js + PostgreSQL RLS`), avoiding any implication of shared runtime infrastructure or released Cloud product metrics.

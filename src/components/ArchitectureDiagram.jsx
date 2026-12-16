@@ -115,89 +115,89 @@ export default function ArchitectureDiagram({ type }) {
         <svg
           role="img"
           aria-labelledby="sb-arch-title sb-arch-desc"
-          viewBox="0 0 860 276"
+          viewBox="0 0 860 284"
           className="hidden h-auto w-full sm:block"
         >
-          <title id="sb-arch-title">SkyBizz Product Line &amp; Shared Domain Architecture</title>
+          <title id="sb-arch-title">SkyBizz Product Line Architecture (Separate Codebases)</title>
           <desc id="sb-arch-desc">
-            Shared trader workflows and owner-first business rules power both SkyBizz Desktop (commercial Windows ERP using Electron, React, TypeScript, and local SQLite with pre-migration backups) and SkyBizz Cloud (multi-tenant Next.js, strict TypeScript, and PostgreSQL RLS ERP in active development).
+            Shared trader workflow specifications inform two separate codebases with distinct infrastructure: SkyBizz Desktop (commercial Electron, React, TypeScript, and local SQLite on one PC with pre-migration backups) and SkyBizz Cloud (in-development multi-tenant Next.js, strict TypeScript, PostgreSQL RLS, and Argon2 web platform with no shared production infrastructure).
           </desc>
           <DotGridPattern id="sb-dot-grid" />
-          <rect x="0" y="0" width="860" height="276" rx="6" fill="url(#sb-dot-grid)" />
+          <rect x="0" y="0" width="860" height="284" rx="6" fill="url(#sb-dot-grid)" />
 
           {/* Box 1: SkyBizz Desktop */}
-          <rect x="16" y="30" width="242" height="214" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-          <text x="32" y="60" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">01 · DESKTOP (COMMERCIAL)</text>
-          <text x="32" y="88" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Desktop</text>
-          <text x="32" y="114" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Electron + React + TypeScript</text>
-          <text x="32" y="136" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Local SQLite + daily backups</text>
-          <text x="32" y="158" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Pre-migration backup updates</text>
-          <rect x="32" y="184" width="210" height="40" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-          <text x="42" y="209" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12.5">In use · one-time license</text>
+          <rect x="16" y="28" width="242" height="226" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+          <text x="32" y="56" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">01 · DESKTOP (COMMERCIAL)</text>
+          <text x="32" y="84" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Desktop</text>
+          <text x="32" y="109" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Separate Electron/React repo</text>
+          <text x="32" y="131" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Local SQLite on trader PC</text>
+          <text x="32" y="153" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Pre-migration DB backups</text>
+          <rect x="32" y="190" width="210" height="44" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+          <text x="42" y="216" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12">In use · one-time license</text>
 
           {/* Arrow 2 -> 1 */}
-          <line x1="316" y1="137" x2="268" y2="137" stroke="var(--text-muted)" strokeWidth="1.5" />
-          <polygon points="268,132 258,137 268,142" fill="var(--text-muted)" />
+          <line x1="316" y1="141" x2="268" y2="141" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <polygon points="268,136 258,141 268,146" fill="var(--text-muted)" />
 
-          {/* Box 2: Shared Product Rules */}
-          <rect x="316" y="30" width="228" height="214" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-          <text x="332" y="60" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">02 · PRODUCT CORE</text>
-          <text x="332" y="88" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">Shared Trader Rules</text>
-          <text x="332" y="114" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Bills, khata, GRN, petty cash</text>
-          <text x="332" y="136" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Owner-first pricing &amp; credit</text>
-          <text x="332" y="158" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Role-scoped simple screens</text>
-          <rect x="332" y="184" width="196" height="40" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-          <text x="342" y="209" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12.5">Wholesale · Retail · Solo</text>
+          {/* Box 2: Shared Domain Spec */}
+          <rect x="316" y="28" width="228" height="226" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+          <text x="332" y="56" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">02 · DOMAIN SPEC</text>
+          <text x="332" y="84" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">Shared Product Rules</text>
+          <text x="332" y="109" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Bills, khata, GRN, petty cash</text>
+          <text x="332" y="131" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Owner-first pricing &amp; credit</text>
+          <text x="332" y="153" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Distinct runtimes &amp; storage</text>
+          <rect x="332" y="190" width="196" height="44" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+          <text x="342" y="216" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12">Spec only · separate repos</text>
 
           {/* Arrow 2 -> 3 */}
-          <line x1="544" y1="137" x2="592" y2="137" stroke="var(--text-muted)" strokeWidth="1.5" />
-          <polygon points="592,132 602,137 592,142" fill="var(--text-muted)" />
+          <line x1="544" y1="141" x2="592" y2="141" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <polygon points="592,136 602,141 592,146" fill="var(--text-muted)" />
 
           {/* Box 3: SkyBizz Cloud */}
-          <rect x="602" y="30" width="242" height="214" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-          <text x="618" y="60" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">03 · CLOUD (IN DEV)</text>
-          <text x="618" y="88" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Cloud</text>
-          <text x="618" y="114" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Next.js + strict TypeScript</text>
-          <text x="618" y="136" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• PostgreSQL RLS + Argon2</text>
-          <text x="618" y="158" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">• Multi-tenant · business packs</text>
-          <rect x="618" y="184" width="210" height="40" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
-          <text x="628" y="209" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12.5">Vitest · Playwright + axe</text>
+          <rect x="602" y="28" width="242" height="226" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+          <text x="618" y="56" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">03 · CLOUD (IN DEV)</text>
+          <text x="618" y="84" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Cloud</text>
+          <text x="618" y="109" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Separate Next.js/TS repo</text>
+          <text x="618" y="131" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• PostgreSQL RLS + Argon2</text>
+          <text x="618" y="153" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13">• Multi-tenant web ERP</text>
+          <rect x="618" y="190" width="210" height="44" rx="4" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+          <text x="628" y="216" fill="var(--text-ink)" fontFamily="var(--font-mono)" fontSize="12">Active dev · not released</text>
         </svg>
 
         {/* Mobile Stacked SVG */}
         <svg
           role="img"
-          aria-label="SkyBizz architecture showing shared trader rules feeding commercial SkyBizz Desktop and in-development SkyBizz Cloud"
-          viewBox="0 0 340 436"
+          aria-label="SkyBizz product architecture showing shared workflow specifications across separate SkyBizz Desktop (commercial SQLite) and SkyBizz Cloud (in-development PostgreSQL RLS) codebases"
+          viewBox="0 0 340 444"
           className="block h-auto w-full sm:hidden"
         >
-          <rect x="10" y="10" width="320" height="118" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-          <text x="24" y="36" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">01 · PRODUCT CORE</text>
-          <text x="24" y="62" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">Shared Trader Rules</text>
-          <text x="24" y="86" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">Bills, khata, GRN, petty cash</text>
-          <text x="24" y="110" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">Owner-first pricing &amp; credit rules</text>
+          <rect x="10" y="10" width="320" height="122" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+          <text x="24" y="36" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">01 · DOMAIN SPEC</text>
+          <text x="24" y="62" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">Shared Product Rules</text>
+          <text x="24" y="86" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">Bills, khata, GRN, owner-first rules</text>
+          <text x="24" y="110" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">Workflow spec only · separate repos</text>
 
-          <line x1="170" y1="128" x2="170" y2="152" stroke="var(--text-muted)" strokeWidth="1.5" />
-          <polygon points="165,150 170,158 175,150" fill="var(--text-muted)" />
+          <line x1="170" y1="132" x2="170" y2="156" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <polygon points="165,154 170,162 175,154" fill="var(--text-muted)" />
 
-          <rect x="10" y="160" width="320" height="118" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-          <text x="24" y="186" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">02 · DESKTOP (COMMERCIAL)</text>
-          <text x="24" y="212" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Desktop</text>
-          <text x="24" y="236" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">Electron, React, TypeScript, SQLite</text>
-          <text x="24" y="260" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">In use · pre-migration backups</text>
+          <rect x="10" y="164" width="320" height="122" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+          <text x="24" y="190" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">02 · DESKTOP (COMMERCIAL)</text>
+          <text x="24" y="216" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Desktop</text>
+          <text x="24" y="240" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">Separate Electron + local SQLite app</text>
+          <text x="24" y="264" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">In use · pre-migration backups</text>
 
-          <line x1="170" y1="278" x2="170" y2="302" stroke="var(--text-muted)" strokeWidth="1.5" />
-          <polygon points="165,300 170,308 175,300" fill="var(--text-muted)" />
+          <line x1="170" y1="286" x2="170" y2="310" stroke="var(--text-muted)" strokeWidth="1.5" />
+          <polygon points="165,308 170,316 175,308" fill="var(--text-muted)" />
 
-          <rect x="10" y="310" width="320" height="116" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-          <text x="24" y="336" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">03 · CLOUD (IN DEVELOPMENT)</text>
-          <text x="24" y="362" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Cloud</text>
-          <text x="24" y="386" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">Next.js, strict TS, PostgreSQL RLS</text>
-          <text x="24" y="410" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">Argon2 · Multi-tenant business packs</text>
+          <rect x="10" y="318" width="320" height="118" rx="6" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+          <text x="24" y="344" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="13">03 · CLOUD (IN DEVELOPMENT)</text>
+          <text x="24" y="370" fill="var(--text-ink)" fontFamily="var(--font-sans)" fontWeight="600" fontSize="16">SkyBizz Cloud</text>
+          <text x="24" y="394" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="13.5">Separate Next.js + PostgreSQL RLS app</text>
+          <text x="24" y="418" fill="var(--text-muted)" fontFamily="var(--font-mono)" fontSize="12.5">Active dev · not commercially released</text>
         </svg>
 
         <figcaption className="nb-mono mt-3 border-t border-[var(--border-hairline)] pt-3 text-[var(--text-muted)]">
-          Figure 1 — SkyBizz product architecture: shared trader workflows and owner-first rules across SkyBizz Desktop (commercial) and SkyBizz Cloud (in development).
+          Figure 1 — SkyBizz product line: shared domain workflows across two separate codebases and runtimes—SkyBizz Desktop (commercial SQLite app) and SkyBizz Cloud (in-development multi-tenant web ERP, no shared production infrastructure).
         </figcaption>
       </figure>
     );

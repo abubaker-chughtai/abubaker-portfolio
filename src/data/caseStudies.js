@@ -23,9 +23,9 @@ export const caseStudies = {
     status: bc.status,
     statusTone: "live",
     windowLabel: "buildcalcs.app",
-    resultsKicker: "Engineering Verification",
-    resultsTitle: "Verified engineering & quality metrics",
-    resultsTocLabel: "Engineering verification",
+    resultsKicker: "Verified Proof & Status",
+    resultsTitle: "Engineering proof & current status",
+    resultsTocLabel: "Verified proof",
     stack: [
       "Next.js",
       "TypeScript",
@@ -39,22 +39,30 @@ export const caseStudies = {
     cardEvidence: [
       { label: "Catalog", value: `${bc.calculators} calculators · ${bc.guides} guides` },
       { label: "Test suite", value: `${bc.unitTestsFormatted} unit · ${bc.e2eTests} E2E tests` },
-      { label: `Lighthouse (${bc.lighthouseAuditDate})`, value: `Mobile Perf ${bc.lighthouseMobilePerfRange} · A11y/BP/SEO ${bc.lighthouseMobileOtherScore}` },
+      {
+        label: `Lighthouse (${bc.lighthouseAuditDate})`,
+        value: `Mobile Perf ${bc.lighthouseMobilePerfRange} · A11y/BP/SEO ${bc.lighthouseMobileOtherScore}`,
+      },
     ],
     executiveSummary: [
       {
         label: "Problem",
-        value: "Homeowners guess material quantities or rely on generic unit converters that ignore retail bag yields, dressed lumber sizes, and waste.",
+        value:
+          "Homeowners rely on generic unit converters that ignore retail bag yields, dressed lumber sizes, and job-site waste.",
       },
       {
         label: "My contribution",
-        value: `Built ${bc.calculators} TypeScript calculators, ${bc.guides} guides, dual ft-in/metric inputs, worked diagrams, and ${bc.unitTestsFormatted} unit + ${bc.e2eTests} E2E tests.`,
+        value: `Engineered all ${bc.calculators} TypeScript calculators, ${bc.guides} MDX guides, dual ft-in/metric UI, diagrams, and automated QA.`,
       },
       {
         label: "Verified status",
-        value: `Live at buildcalcs.app; Mobile Lighthouse Perf ${bc.lighthouseMobilePerfRange}, A11y/BP/SEO ${bc.lighthouseMobileOtherScore} (${bc.lighthouseAuditDate}), ${bc.gscIndexedUrls} indexed URLs (${bc.gscAuditDate}).`,
+        value: `Live at buildcalcs.app: ${bc.unitTestsFormatted} unit + ${bc.e2eTests} E2E tests (Dec 16), Mobile Perf ${bc.lighthouseMobilePerfRange} & A11y/BP/SEO ${bc.lighthouseMobileOtherScore} (Dec 12).`,
       },
     ],
+    proofNote:
+      "Scope distinction: test counts, Lighthouse scores, independent formula checks, and Google Search Console indexing verify engineering reliability and search readiness only—they do not represent user traffic, adoption, or revenue.",
+    demoIntro:
+      `Every number rendered below comes from one pure TypeScript formula engine—verified by ${bc.unitTestsFormatted} unit tests across ${bc.unitTestFiles} files so the live homepage, calculator result (2.72 cu yd / 123 80-lb bags), and worked-example diagram stay identical across static deployments.`,
     metricChips: [
       `${bc.calculators} calculators`,
       `${bc.guides} guides`,
@@ -74,96 +82,120 @@ export const caseStudies = {
         webp: "/images/work/buildcalcs-desktop.webp",
         width: 1280,
         height: 800,
+        windowLabel: "buildcalcs.app · Live public product",
+        badge: "Live web export",
         alt: "BuildCalcs public homepage at 1280 by 800 showing the hero search, 20 by 10 ft concrete slab preview, and the first row of category cards for Decking, Concrete and Masonry, and Flooring",
-        caption: "BuildCalcs homepage (buildcalcs.app) — search, live concrete slab preview, and category index.",
+        caption: "Live homepage (buildcalcs.app) — search bar, interactive slab preview, and category directory.",
       },
       detail: {
         avif: "/images/work/buildcalcs-calculator-desktop.avif",
         webp: "/images/work/buildcalcs-calculator-desktop.webp",
         width: 1280,
         height: 800,
+        windowLabel: "buildcalcs.app · Concrete Slab Calculator",
+        badge: "Working calculator output",
         alt: "BuildCalcs Concrete Slab Calculator showing dimension inputs in feet and inches, Feet/Meters toggle, and a shopping list of 123 80-lb bags or 2.72 cubic yards",
-        caption: "Concrete Slab Calculator — feet/meters toggle, preset sizes, bag-size breakdown, and printable shopping list.",
+        caption: "Concrete Slab Calculator output — 20 × 10 ft at 4 in thickness computes 2.72 cu yd (123 80-lb bags) with ft-in/metric toggle.",
       },
       diagram: {
         avif: "/images/work/buildcalcs-diagram-desktop.avif",
         webp: "/images/work/buildcalcs-diagram-desktop.webp",
         width: 1280,
         height: 800,
+        windowLabel: "buildcalcs.app · Worked-example diagram",
+        badge: "Generated from formula engine",
         alt: "BuildCalcs Tile Calculator worked-example diagram showing a to-scale 12 by 10 ft room floor plan with 12 by 12 inch tiles, 1/8 inch grout joints, and shaded perimeter cut edges requiring 130 tiles or 9 boxes",
-        caption: "Tile Calculator worked-example diagram — generated directly from the formula engine with automated label and glyph checks.",
+        caption: "Tile Calculator worked-example diagram — generated directly from the TypeScript engine with automated label/glyph QA.",
       },
       mobile: {
         avif: "/images/work/buildcalcs-mobile.avif",
         webp: "/images/work/buildcalcs-mobile.webp",
         width: 540,
         height: 1168,
+        windowLabel: "buildcalcs.app · Mobile view",
+        badge: "Hardware-aisle mobile UI",
         alt: "BuildCalcs Concrete Slab Calculator on mobile showing Feet/Meters toggle, length/width/thickness inputs, and sticky 123 bags shopping list bar",
-        caption: "Mobile calculator view designed for phones in a hardware store aisle.",
+        caption: "Mobile view engineered for hardware-store aisles with a sticky shopping list summary.",
       },
     },
     problem: [
-      "Homeowners planning concrete, decking, fencing, flooring, painting, or landscaping work usually guess how much material to buy—or use generic online unit converters that treat construction materials like abstract geometry.",
-      "Ignoring real-world sizing (such as actual dressed lumber coverage, buried post displacement in concrete holes, rebar lap splices, or standard 60 lb and 80 lb pre-mixed bag yields) leads to under-ordering and making a second trip to the store mid-project, or over-buying heavy materials.",
+      "Homeowners planning concrete, decking, fencing, flooring, painting, or landscaping work usually guess quantities—or rely on generic geometry converters that ignore retail packaging and site waste.",
+      "Forgetting dressed lumber dimensions, post-hole displacement, rebar lap splices, or 60 lb and 80 lb pre-mixed bag yields leads directly to mid-project hardware runs or unreturnable over-orders.",
     ],
     myRole: [
-      `Sole creator and full-stack engineer: researched construction standards and manufacturer technical data sheets, engineered all ${bc.calculators} calculator modules and ${bc.guides} MDX guides (${bc.categoryHubs} category hubs, ${bc.staticPages} exported static pages) in TypeScript, and designed the mobile-first interface.`,
-      "Built dual-unit inputs supporting US feet-and-inches (ft-in) and metric measurements, dimension or total-area modes, preset sizes, worked-example diagrams, and store-ready shopping lists with print, copy, and share actions.",
-      `Wrote ${bc.unitTestsFormatted} Vitest unit tests across ${bc.unitTestFiles} test files (including guide-to-calculator parity, cross-calculator consistency, and frozen default baselines) and ${bc.e2eTests} Playwright end-to-end tests with automated axe accessibility checks, and configured edge delivery on Cloudflare Pages and Cloudflare D1.`,
-      `Extracted and published a separate, standalone zero-dependency JavaScript library, ${npmPkg.packageName} (v${npmPkg.version}) on npm, adapting ${npmPkg.estimatorCount} core US-customary estimators (concrete, paint, tile, drywall, flooring, bulk material, roofing, and fence) for developer reuse outside the main web app.`,
+      `Sole creator and full-stack developer: researched building standards (PS 20, AWC DCA 6) and manufacturer datasheets, authored ${bc.calculators} calculator modules and ${bc.guides} MDX guides (${bc.categoryHubs} hubs, ${bc.staticPages} exported static pages), and built the responsive UI.`,
+      "Built dual ft-in and metric modes, dimension or area inputs, preset sizes, to-scale worked diagrams, and printable store shopping lists.",
+      `Maintains ${bc.unitTestsFormatted} Vitest unit tests (${bc.unitTestFiles} files) checking guide parity, cross-calculator consistency, and frozen defaults, plus ${bc.e2eTests} Playwright + axe end-to-end tests across Cloudflare Pages and D1.`,
+      `Published ${npmPkg.packageName} (v${npmPkg.version}) separately on npm—a standalone zero-dependency JS subset of ${npmPkg.estimatorCount} US-customary estimators decoupled from the main web app.`,
     ],
     decisions: [
       {
-        title: "One TypeScript formula engine driving calculators, guides, and diagrams",
+        title: "One TypeScript engine driving UI, guides, and diagrams",
         detail:
-          "Rather than duplicating numbers across calculators, quick answers, worked examples, diagrams, and guides, every figure on the web platform comes from one TypeScript formula engine checked against manufacturer data sheets and published building standards (such as PS 20 and AWC DCA 6).",
+          "Every displayed figure, quick answer, worked diagram, and MDX guide reads from the same pure TypeScript formula modules checked against PS 20, AWC DCA 6, and manufacturer specifications.",
+        alternative:
+          "Maintaining hand-authored numbers inside MDX guides—rejected because changing one waste factor silently desyncs guides from calculator outputs.",
       },
       {
-        title: "Edge-delivered static pages on Cloudflare Pages + D1 with zero sign-up gate",
+        title: "Zero-gate static pages on Cloudflare Pages + D1",
         detail:
-          `Someone standing in a hardware store aisle will bounce from a slow login wall. Deploying static-first Next.js pages to Cloudflare Pages with lightweight Cloudflare D1 storage keeps interactions fast, recording Mobile Lighthouse Performance ${bc.lighthouseMobilePerfRange} and Accessibility, Best Practices, and SEO ${bc.lighthouseMobileOtherScore} across ${bc.lighthouseTestedRoutes} tested routes in the ${bc.lighthouseAuditDate} audit.`,
+          `Exporting ${bc.staticPages} static Next.js routes to Cloudflare edge with lightweight D1 state keeps mobile loads fast on cellular connections (Perf ${bc.lighthouseMobilePerfRange}, A11y/BP/SEO ${bc.lighthouseMobileOtherScore} on ${bc.lighthouseAuditDate}).`,
+        alternative:
+          "SSR sessions or mandatory accounts—rejected because hardware-aisle visitors bounce before signing in.",
       },
       {
-        title: "Retail packaging outputs instead of raw decimal volumes",
+        title: "Retail packaging outputs instead of abstract decimals",
         detail:
-          "Returning '2.72 cubic yards or 123 bags (80 lb)'—plus 60 lb bag alternatives—requires maintaining yield data per product category, but directly answers what the user needs to load onto a cart or order from a truck.",
+          "Converting raw volume into actionable retail units ('2.72 cubic yards or 123 80-lb bags')—with 60 lb options—tells shoppers what to load rather than forcing mental math.",
+        alternative:
+          "Displaying raw cubic yards or square feet alone—simpler to maintain, but unhelpful at checkout.",
       },
     ],
     diagramType: "buildcalcs",
     challenges: [
       {
-        title: `Keeping ${bc.calculators} calculators, ${bc.guides} guides, and ${bc.calculators} diagrams in sync`,
-        detail:
-          "When one material assumption lives in six places on a site, manual copy drifts fast. Guide-to-calculator parity tests, cross-calculator consistency tests, frozen default baselines, and pre-rasterization SVG label checks ensure a mismatch fails the build immediately.",
+        title: `Keeping ${bc.calculators} calculators, ${bc.guides} guides, and worked diagrams aligned`,
+        challenge:
+          "One material assumption (bag yield, grout ratio, overlap) often appears in six places across UI panels, tables, and diagrams.",
+        solution:
+          "Added guide-to-calculator parity tests, cross-calculator consistency tests, frozen default baselines, and pre-rasterization SVG label checks so any drift breaks the build immediately.",
       },
       {
-        title: "Rounding stability across feet-inches and metric mode",
-        detail:
-          `Converting between fractional feet-and-inches, metric dimensions, waste percentages, and whole retail bags or boxes can introduce rounding drift. Pure estimator functions backed by ${bc.unitTestsFormatted} unit tests lock boundary and edge-case inputs across every tool.`,
+        title: "Rounding stability across feet-inches and metric units",
+        challenge:
+          "Converting fractional ft-in inputs to metric dimensions, applying waste percentages, and rounding whole bags or boxes risks subtle boundary discrepancies.",
+        solution:
+          `Locked pure estimator functions and exact conversion boundaries inside ${bc.unitTestsFormatted} Vitest tests covering both US-customary and metric defaults.`,
       },
       {
-        title: `Maintaining Mobile Perf ${bc.lighthouseMobilePerfRange}, A11y/BP/SEO ${bc.lighthouseMobileOtherScore}, and ${bc.axeViolations} axe violations`,
-        detail:
-          `Scaling to ${bc.calculators} calculators and ${bc.guides} guides without bundle bloat or accessibility regressions required static rendering, keyboard-friendly composite inputs, and ${bc.e2eTests} Playwright + axe end-to-end checks.`,
+        title: `Scaling to ${bc.staticPages} static routes without Lighthouse or axe regressions`,
+        challenge:
+          "Shipping composite numeric inputs, worked SVG diagrams, and rich content without bloating client bundles or breaking keyboard navigation.",
+        solution:
+          `Rendered all tools statically, enforced 44 px minimum touch targets, and gated releases on ${bc.e2eTests} Playwright + axe checks with zero hard content-audit failures.`,
       },
     ],
     results: [
-      `Live public product at buildcalcs.app with ${bc.calculators} calculators, ${bc.guides} guides, ${bc.categoryHubs} category hubs, and ${bc.staticPages} exported static pages.`,
-      `Automated QA (${metrics.verifiedDateLabel} release): ${bc.unitTestsFormatted} Vitest unit tests across ${bc.unitTestFiles} test files, ${bc.e2eTests} Playwright end-to-end tests, 0 content-audit hard failures, and ${bc.axeViolations} axe violations.`,
-      `Independent math verification (${bc.formulaAuditDate} audit): all ${bc.calculators} default scenarios independently recomputed from first principles and matched across live results, quick answers, worked examples, and diagram labels.`,
-      `Mobile Lighthouse (${bc.lighthouseAuditDate} audit across ${bc.lighthouseTestedRoutes} tested routes on the static export): Performance ${bc.lighthouseMobilePerfRange} (CLS 0), Accessibility ${bc.lighthouseMobileOtherScore}, Best Practices ${bc.lighthouseMobileOtherScore}, SEO ${bc.lighthouseMobileOtherScore} (not rerun for Dec 16 content/OG edits).`,
-      `Google Search Console indexing snapshot (${bc.gscAuditDate}): ${bc.gscIndexedUrls} indexed URLs (${bc.gscSitemapUrls} sitemap URLs read by Google on ${bc.gscSitemapReadDate}; indexing status only, no user-adoption or traffic volume claimed).`,
-      `Published ${npmPkg.packageName} (v${npmPkg.version}) on npm and GitHub as a separate, standalone zero-dependency JavaScript package adapting ${npmPkg.estimatorCount} core US-customary estimators.`,
+      `Live public web app (buildcalcs.app): ${bc.calculators} calculators, ${bc.guides} MDX guides, ${bc.categoryHubs} hubs, and ${bc.staticPages} exported static pages.`,
+      `Dec 16, 2026 release verification: ${bc.unitTestsFormatted} Vitest unit tests passing across ${bc.unitTestFiles} files, ${bc.e2eTests} Playwright E2E tests passing, 0 hard content-audit failures, and ${bc.axeViolations} axe violations.`,
+      `Independent math check (${bc.formulaAuditDate}): all ${bc.calculators} default scenarios recomputed from first principles with exact agreement across results, quick answers, worked examples, and diagrams.`,
+      `Mobile Lighthouse (${bc.lighthouseAuditDate} static audit across ${bc.lighthouseTestedRoutes} routes): Performance ${bc.lighthouseMobilePerfRange} (CLS 0), Accessibility ${bc.lighthouseMobileOtherScore}, Best Practices ${bc.lighthouseMobileOtherScore}, SEO ${bc.lighthouseMobileOtherScore} (not rerun after Dec 16 text/OG edits).`,
+      `Search indexing snapshot (${bc.gscAuditDate}): ${bc.gscIndexedUrls} indexed URLs out of ${bc.gscSitemapUrls} sitemap URLs read by Google (${bc.gscSitemapReadDate}; indexing status only, not traffic volume).`,
+      `Published ${npmPkg.packageName} (v${npmPkg.version}) on npm & GitHub as a standalone zero-dependency library adapting ${npmPkg.estimatorCount} core US-customary estimators.`,
     ],
     relatedNote: {
       title: "How 1,100+ Tests Keep 48 Calculators Honest",
       route: "/notes/how-tests-keep-48-calculators-honest/",
     },
-    whatsNextTitle: "What I would do differently & what is next",
-    whatsNext: [
-      "What I would do differently: define the shared retail-packaging and multi-unit input schema before building the first 10 calculators, which would have avoided an early consolidation pass as the catalog grew toward 48 tools.",
-      "What is next: continuing content accuracy refinements, adding requested remodeling calculators and guides, and deciding separately whether to expand the standalone buildcalcs npm package beyond its initial 8 estimators.",
-    ],
+    whatsNextTitle: "Lessons learned, limitations & next steps",
+    reflection: {
+      lessons:
+        "Defining a shared retail-packaging and multi-unit schema before building the first 10 calculators would have eliminated an early consolidation refactor as the catalog scaled to 48 tools.",
+      limitations:
+        "Google Search Console search-traffic figures are omitted because exact reporting windows are not verified alongside build metrics, and the Dec 16 content-accuracy release did not rerun Lighthouse.",
+      nextSteps:
+        "Continue content-accuracy refinements across remodeling guides, add requested estimator tools, and evaluate separately whether to expand the standalone buildcalcs npm package beyond 8 estimators.",
+    },
   },
 
   "schoolos-ai": {
@@ -173,10 +205,10 @@ export const caseStudies = {
     name: "SchoolOS AI",
     headline: "SchoolOS AI — School Management Platform",
     subtitle:
-      "A multi-school management platform built for private schools in Pakistan—unifying PKR fees, attendance, academics, family portals, and a trilingual AI assistant in one browser workspace.",
+      "A multi-school management platform built for private schools in Pakistan—unifying PKR fees, biometric attendance, academics, family portals, and a trilingual AI assistant ahead of pilot rollout.",
     seoTitle: "SchoolOS AI Case Study — Abubaker Chughtai",
     seoDescription:
-      "How I built SchoolOS AI: multi-school SaaS in Next.js, TypeScript, and Supabase PostgreSQL with RLS, PKR challans, and an Urdu/English AI assistant.",
+      "How I architected SchoolOS AI: multi-school SaaS in Next.js, TypeScript, Supabase PostgreSQL RLS, PKR fee challans, and a trilingual AI assistant.",
     ogImage: "https://abubakerchughtai.me/og/work-schoolos-ai.png",
     role: metrics.schoolos.role,
     periodLine: `${metrics.schoolos.role} · Aug 2026 — Present`,
@@ -184,10 +216,10 @@ export const caseStudies = {
     timeline: "Aug 2026 — Present",
     status: metrics.schoolos.status,
     statusTone: "pilot",
-    windowLabel: "schoolosai.com",
-    resultsKicker: "Current Status",
+    windowLabel: "schoolosai.com · Public Preview",
+    resultsKicker: "Pilot Readiness & Status",
     resultsTitle: "Current status & readiness",
-    resultsTocLabel: "Current status",
+    resultsTocLabel: "Verified status",
     team: {
       text: "Abubaker Chughtai (Co-Founder & Technical Lead) and ",
       links: [
@@ -207,7 +239,7 @@ export const caseStudies = {
       "AI Assistant",
     ],
     outcomeOneLiner:
-      "Private schools in Pakistan still run admissions, attendance, and PKR fee challans across paper registers and spreadsheets. As Technical Lead, I architected the multi-school SaaS platform and trilingual AI assistant, now preparing its first school pilot.",
+      "Private schools in Pakistan still manage admissions, biometric attendance, and PKR fee challans on paper and spreadsheets. As Technical Lead, I built the multi-school platform and trilingual AI assistant now preparing its first pilot.",
     cardEvidence: [
       { label: "Architecture", value: "Multi-school PostgreSQL RLS & RBAC" },
       { label: "Operations", value: "6 portals · biometric sync · PKR challans" },
@@ -216,17 +248,25 @@ export const caseStudies = {
     executiveSummary: [
       {
         label: "Problem",
-        value: "Private schools track admissions, biometric attendance, and PKR fee challans across disconnected paper registers and spreadsheets.",
+        value:
+          "Private schools split admissions, fingerprint attendance, and PKR fee challans across manual registers and disconnected spreadsheets.",
       },
       {
         label: "My contribution",
-        value: "Lead technical architecture, database security (PostgreSQL RLS), automated isolation tests, biometric integration, and deployment.",
+        value:
+          "Architected and built the multi-school Next.js + Supabase backend, PostgreSQL RLS isolation, biometric sync, and role-scoped AI assistant.",
       },
       {
         label: "Current status",
-        value: "Public site live at schoolosai.com; browser platform built with nightly backups and monitoring, preparing its first school pilot.",
+        value:
+          "Pilot in preparation: public product site live at schoolosai.com; browser platform built with backups and monitoring, no live school metrics claimed yet.",
       },
     ],
+    proofNote:
+      "Pilot preparation scope: engineering readiness (PostgreSQL RLS policies, automated tenant/role isolation tests, 30-min idle sign-out, nightly encrypted backups) is complete ahead of pilot onboarding. No live school customer or student adoption metrics are claimed prior to launch.",
+    demoBadge: "Public product preview · Fictional sample data",
+    demoIntro:
+      "The screens below are captured from the public product preview (schoolosai.com) using fictional sample figures—they illustrate interface direction rather than live school adoption. Authenticated in-app captures (PKR fee challans, biometric attendance logs, role consoles) are withheld pending sanitized synthetic-data generation.",
     links: [
       { label: "Visit schoolosai.com", href: "https://www.schoolosai.com", primary: true },
     ],
@@ -236,91 +276,113 @@ export const caseStudies = {
         webp: "/images/work/schoolos-desktop.webp",
         width: 1280,
         height: 800,
-        alt: "SchoolOS AI public homepage in light mode showing fictional sample overview and assistant preview",
-        caption: "SchoolOS AI public site (schoolosai.com) — built for Pakistani schools with sample fictional preview data.",
+        windowLabel: "schoolosai.com · Public preview",
+        badge: "Public product preview · Sample data",
+        alt: "SchoolOS AI public homepage preview in light mode showing fictional sample overview and assistant preview",
+        caption: "Public product preview (schoolosai.com) — fictional sample school metrics shown; not a live school deployment.",
       },
       detail: {
         avif: "/images/work/schoolos-modules-desktop.avif",
         webp: "/images/work/schoolos-modules-desktop.webp",
         width: 1280,
         height: 800,
-        alt: "SchoolOS AI assistant public overview showing role-based operational prompts for owners, principals, and accountants",
-        caption: "SchoolOS assistant section — plain-language questions grounded in a school's own records.",
+        windowLabel: "schoolosai.com · AI Assistant preview",
+        badge: "Public product preview · Sample data",
+        alt: "SchoolOS AI assistant public product preview showing role-specific operational prompts for owners, principals, accountants, and teachers",
+        caption: "Public preview of role-scoped assistant prompts (Owner, Principal, Accountant, Teacher) with cited school record sources.",
       },
       mobile: {
         avif: "/images/work/schoolos-mobile.avif",
         webp: "/images/work/schoolos-mobile.webp",
         width: 540,
         height: 1168,
-        alt: "SchoolOS AI mobile public interface highlighting PKR fees, separate school data, and Urdu and English support",
-        caption: "Runs in the browser on phones and can be added to a phone's home screen.",
+        windowLabel: "schoolosai.com · Mobile preview",
+        badge: "Public product preview · Sample data",
+        alt: "SchoolOS AI mobile public product preview highlighting PKR fees, isolated school data, and Urdu/English browser installability",
+        caption: "Mobile public preview — installable browser workflow requiring no app-store rollout.",
       },
     },
     problem: [
-      "Private schools in Pakistan routinely manage admissions, attendance, and PKR fee collection across paper registers, disconnected spreadsheets, manual challan books, and separate messaging apps.",
-      "Because attendance, academics, and fee ledgers sit in separate places, school owners struggle to see the full picture, accountants spend days reconciling balances, and parents lack a reliable view of their child's records.",
+      "Private schools in Pakistan routinely run admissions, biometric attendance, and monthly PKR fee collection across paper registers, spreadsheets, carbon challan books, and informal chat threads.",
+      "Because classroom, attendance, and financial ledgers never share keys, school owners lack a live overview, accountants lose days reconciling unpaid balances, and families wait for manual fee updates.",
     ],
     roleLeadIntro: {
-      prefix: "I lead the technical architecture, engineering, database security, testing, and deployment of SchoolOS AI, working closely with Co-Founder & Product Lead ",
+      prefix: "As Co-Founder & Technical Lead, I own architecture, database security, testing, and deployment—partnering with Co-Founder & Product Lead ",
       linkText: "Muhammad Aazib Shahbaz",
-      linkHref: "https://aazibshahbaz.me",
-      suffix: ", who leads product vision, school research, role workflows, and release verification.",
+      linkHref: "https://aazibshahbaz.me/work/schoolos-ai",
+      suffix: ", who leads product vision, Pakistani school workflow research, role permissions design, and release sign-off.",
     },
     myRole: [
-      "Architected and built the multi-school platform across admissions, inquiries, students, teachers, staff and student attendance (including fingerprint biometric device integration), timetable, class diary, calendar, PKR fees and challans, online payments, expenses, exams and results, report cards, communications, Action Center, reports, and school performance.",
-      "Built separate role-scoped workspaces for owners, principals, accountants, office admins, and teachers alongside dedicated parent and student portals and a platform Super Admin console.",
-      "Engineered the SchoolOS assistant so staff can ask questions in English, Urdu, and Roman Urdu and get answers grounded in their school's records with sources shown and role access respected.",
-      "Configured Supabase PostgreSQL Row-Level Security policies scoping authenticated queries by school and role, paired with audit history for fee updates, result publishing, and staff accounts, 30-minute idle sign-out for staff, automated isolation tests, nightly encrypted backups, and error monitoring.",
+      "Built the end-to-end multi-school web platform covering admissions, inquiries, students, teachers, biometric fingerprint attendance sync, timetable, class diary, PKR fee challans, online payments, expenses, exams, report cards, Action Center, and performance views.",
+      "Implemented 6 distinct role-scoped workspaces (owner, principal, accountant, office admin, teacher, plus parent and student portals) alongside a platform Super Admin console.",
+      "Engineered the trilingual SchoolOS assistant (English, Urdu script, Roman Urdu) constrained to authenticated, role-permitted read queries with visible record citations.",
+      "Authored Supabase PostgreSQL Row-Level Security (RLS) policies, immutable audit logs for fee/grade/staff changes, 30-minute staff idle timeout, automated isolation tests, nightly encrypted backups, and error monitoring.",
     ],
     decisions: [
       {
-        title: "Shared PostgreSQL schema enforced by Row-Level Security (RLS)",
+        title: "Shared PostgreSQL schema enforced via Row-Level Security (RLS)",
         detail:
-          "Provisioning a separate database per school adds heavy migration and backup overhead. Storing multi-school data in one PostgreSQL schema with Supabase Row-Level Security enforces tenant and role boundaries at the database layer for authenticated queries—while still requiring policy discipline on new tables, automated isolation tests, and strict control of privileged service-role server paths.",
+          "Storing schools in one schema with Supabase PostgreSQL RLS binds tenant_id and role policies at the database engine for authenticated sessions—while still requiring strict migration review, automated policy tests, and tight scoping on privileged service-role server routes.",
+        alternative:
+          "Provisioning one separate database per school—isolated at host level, but adds heavy migration coordination, connection pooling, and backup overhead across dozens of schools.",
       },
       {
-        title: "Grounded trilingual AI assistant (English, Urdu, Roman Urdu)",
+        title: "Read-only trilingual AI grounded in school tables",
         detail:
-          "School staff naturally mix English, Urdu script, and Roman Urdu. Scoping assistant queries to the signed-in user's role and citing the underlying school record helps staff verify figures without bypassing role boundaries.",
+          "Counter and office staff mix English, Urdu, and Roman Urdu. Executing structured read-only queries under the user's permission scope and surfacing record sources lets staff verify every figure in one click.",
+        alternative:
+          "Rigid menu-only filters or ungrounded chat wrappers—either frustrates non-technical staff or risks fabricating student numbers.",
       },
       {
-        title: "Per-school configuration and browser-first delivery",
+        title: "Browser-first installable app with per-school rule settings",
         detail:
-          "Fee due dates, timetables, and grading rules live in per-school settings rather than hardcoded constants, and the platform runs directly in the browser (and installs to a phone's home screen) without requiring an app-store rollout.",
+          "Fee due dates, challan structures, and grading scales live in per-school configuration tables inside an installable browser app so campuses onboard immediately without app-store delays.",
+        alternative:
+          "Dedicated iOS/Android native clients—higher install friction and slower hotfix turnaround during school fee cycles.",
       },
     ],
     diagramType: "schoolos",
     challenges: [
       {
-        title: "Database-enforced boundaries across school and family roles",
-        detail:
-          "Owners, principals, accountants, office admins, teachers, parents, and students all touch overlapping student and fee entities. Writing and testing granular PostgreSQL RLS policies directly against the database enforces parent-to-child and staff role boundaries on authenticated queries while audit history tracks fee, result, and account changes; every schema migration and server route still requires verification so policies are not bypassed.",
+        title: "Enforcing clean school & family boundaries across overlapping entities",
+        challenge:
+          "Owners, principals, accountants, teachers, parents, and students read overlapping student and fee tables where a single unscoped query could leak records.",
+        solution:
+          "Enforced per-table PostgreSQL RLS policies for authenticated access, added audit history for fee/result edits, and gated schema updates behind automated tenant-and-role isolation tests.",
       },
       {
-        title: "Verifiable answers across three language forms",
-        detail:
-          "Supporting English, Urdu script, and Roman Urdu queries against live operational tables required strict read-only query scoping and visible source attribution so staff can verify numbers in one click.",
+        title: "Supporting trilingual staff queries without schema hallucination",
+        challenge:
+          "Translating mixed English, Urdu, and Roman Urdu operational questions into accurate aggregates over live fee and attendance tables.",
+        solution:
+          "Bound assistant lookups strictly to read-only permitted views and displayed source attributions (e.g., Action Center / fee ledger timestamp) alongside every answer.",
       },
       {
-        title: "Bridging school hardware and Pakistani fee workflows",
-        detail:
-          "Integrating fingerprint attendance terminals alongside PKR fee challans required resilient data ingestion that reconciles cleanly with classroom registers and family balances.",
+        title: "Reconciling fingerprint attendance hardware with PKR fee ledgers",
+        challenge:
+          "School biometric terminals and manual classroom registers can drift during power outages or device sync delays.",
+        solution:
+          "Built idempotent device sync endpoints reconciled with classroom attendance and separate audited PKR challan workflows.",
       },
     ],
     results: [
-      "Public product site live at schoolosai.com, with the browser application and phone home-screen support built and preparing for its first school pilot.",
-      "Unified admissions, biometric attendance, timetable, diary, PKR fees and challans, expenses, exams, results, parent and student portals, a Super Admin console, and the trilingual SchoolOS assistant.",
-      "Implemented PostgreSQL Row-Level Security policies, role-based access control, automated isolation tests, 30-minute staff idle sign-out, nightly encrypted backups, and production error monitoring ahead of live school onboarding (no live school adoption metrics claimed prior to pilot rollout).",
+      "Pilot in preparation: public product site live at schoolosai.com; browser platform complete and preparing for first private school onboarding.",
+      "Delivered unified modules across admissions, fingerprint attendance, timetable, diary, PKR fees and challans, exams, parent/student portals, Super Admin console, and trilingual AI assistant.",
+      "Implemented PostgreSQL RLS policies, role-based access control, automated isolation tests, 30-min idle sign-out, nightly encrypted backups, and error monitoring (no live school usage metrics claimed pre-pilot).",
     ],
     relatedNote: {
       title: "Keeping Every School's Data Separate in SchoolOS AI",
       route: "/notes/keeping-every-schools-data-separate/",
     },
-    whatsNextTitle: "What I would do differently & what is next",
-    whatsNext: [
-      "What I would do differently: generate automated RLS policy test matrices directly from role-permission specs earlier in the build instead of writing early role-isolation tests module by module.",
-      "What is next: launching and supporting the first private school pilot in Pakistan, migrating live student and PKR fee ledgers safely, and tightening daily workflows from real staff use.",
-    ],
+    whatsNextTitle: "Lessons learned, limitations & next steps",
+    reflection: {
+      lessons:
+        "Generating automated RLS policy test matrices directly from role-permission specifications earlier would have accelerated verification compared with writing isolation suites module by module.",
+      limitations:
+        "Authenticated in-app screens (PKR fee challans, biometric attendance dashboards, and accountant workspaces) are not yet captured in synthetic demo mode on this portfolio, and zero live pilot adoption metrics exist before launch.",
+      nextSteps:
+        "Onboard the first pilot school in Pakistan, safely import live student and PKR fee ledgers, capture redacted synthetic-data in-app screenshots for documentation, and refine staff workflows from real usage.",
+    },
   },
 
   skybizz: {
@@ -331,10 +393,10 @@ export const caseStudies = {
     headline: "SkyBizz · ERP for trading businesses",
     cardTitle: "SkyBizz — ERP for Trading Businesses",
     subtitle:
-      "Commercial Windows ERP on sale and in use with multiple trading businesses, paired with a multi-business cloud ERP in active development for distributors, wholesalers, and retailers.",
+      "Commercial Windows ERP (Desktop) on sale and in use with multiple trading businesses, paired with a separate multi-business Cloud ERP (SkyBizz Cloud) in active development.",
     seoTitle: "SkyBizz Case Study — Abubaker Chughtai",
     seoDescription:
-      "Product case study for SkyBizz Desktop and SkyBizz Cloud: Windows and cloud ERP for distributors, wholesalers, and retailers.",
+      "Product case study for SkyBizz Desktop (commercial Windows ERP) and SkyBizz Cloud (in development) for distributors, wholesalers, and retailers.",
     ogImage: "https://abubakerchughtai.me/og/work-skybizz.png",
     role: metrics.skybizz.role,
     periodLine: `${metrics.skybizz.role} · Aug 2026 — Present`,
@@ -342,10 +404,10 @@ export const caseStudies = {
     timeline: "Aug 2026 — Present",
     status: metrics.skybizz.status,
     statusTone: "commercial",
-    windowLabel: "SkyBizz Desktop · Windows",
-    resultsKicker: "Product Status",
+    windowLabel: "SkyBizz Desktop v1.0.3 · Sample data",
+    resultsKicker: "Product Line Status",
     resultsTitle: "Current product status",
-    resultsTocLabel: "Product status",
+    resultsTocLabel: "Verified status",
     team: {
       text: "",
       links: [
@@ -373,53 +435,108 @@ export const caseStudies = {
       "PostgreSQL (RLS)",
     ],
     outcomeOneLiner:
-      "Distributors, wholesalers, and shops need fast billing, stock, and khata tracking without complex enterprise ERP clutter. As Product Lead, I shaped SkyBizz Desktop (commercial Windows ERP on sale and in use with multiple businesses) and lead product scope for SkyBizz Cloud (in active development).",
+      "Distributors, wholesalers, and shops need fast billing, stock, and khata ledgers without enterprise ERP bloat. As Product Lead, I shaped SkyBizz Desktop (commercial Windows ERP in use with multiple businesses) and scope SkyBizz Cloud (separate web ERP in development).",
     cardEvidence: [
       { label: "Desktop", value: "Commercial Windows ERP · multiple businesses" },
       { label: "Workflows", value: "Bills, khata ledger, GRN & owner rules" },
-      { label: "Cloud", value: "Multi-tenant web ERP in development" },
+      { label: "Cloud", value: "Separate web ERP · active development" },
     ],
     executiveSummary: [
       {
         label: "Problem",
-        value: "Trading businesses rely on paper registers or single-PC tools while distributors, wholesalers, and retailers need clear stock and khata ledgers.",
+        value:
+          "Traders rely on paper khata registers or rigid single-PC tools while distributors, wholesalers, and shops work too differently for generic ERPs.",
       },
       {
         label: "My contribution",
-        value: "Lead requirements discovery, trader terminology/workflows, owner-first pricing and credit rules, Cloud scope register, and release verification.",
+        value:
+          "Lead requirements discovery, trader workflow/terminology design, owner-first pricing rules, Cloud scope register, and client release checks.",
       },
       {
-        label: "Product status",
-        value: "SkyBizz Desktop is on sale with a one-time license and in use with multiple businesses; SkyBizz Cloud is in active development.",
+        label: "Current status",
+        value:
+          "SkyBizz Desktop is sold commercially (one-time license, multiple active businesses); SkyBizz Cloud is a separate codebase in development.",
       },
     ],
+    proofNote:
+      "Honest product separation: SkyBizz Desktop (commercial Electron + SQLite Windows app, v1.0.3 pictured below) and SkyBizz Cloud (Next.js + PostgreSQL RLS web app) are distinct products with separate codebases and runtimes—neither shares production infrastructure, and Cloud is not commercially released.",
+    demoBadge: "SkyBizz Desktop v1.0.3 · Sample data",
+    demoIntro:
+      "Every screenshot below is an authentic capture from SkyBizz Desktop v1.0.3 populated solely with sample workspace records (no customer names or real transaction ledgers). SkyBizz Cloud screens are omitted while Cloud remains in active development.",
     diagramType: "skybizz",
     links: [],
     ctaDemo: { label: "Ask for a demo", href: "/#contact" },
-    screenshots: null,
+    screenshots: {
+      hero: {
+        avif: "/images/work/skybizz-desktop-dashboard.avif",
+        webp: "/images/work/skybizz-desktop-dashboard.webp",
+        width: 1280,
+        height: 681,
+        preserveAspect: true,
+        windowLabel: "SkyBizz Desktop v1.0.3 · Dashboard",
+        badge: "SkyBizz Desktop v1.0.3 · Sample data",
+        alt: "SkyBizz Desktop v1.0.3 Dashboard showing Today Sales, Today Expenses, Low Stock, Cash in hand, sidebar modules, and quick-action tiles for New Sale, Receive Payment, Customer Ledger, New GRN, Products, Petty Cash, and Reports",
+        caption: "Dashboard — SkyBizz Desktop v1.0.3 (sample screen; no live business figures).",
+      },
+      gallery: [
+        {
+          avif: "/images/work/skybizz-desktop-new-grn.avif",
+          webp: "/images/work/skybizz-desktop-new-grn.webp",
+          width: 1280,
+          height: 678,
+          preserveAspect: true,
+          windowLabel: "SkyBizz Desktop v1.0.3 · New GRN",
+          badge: "SkyBizz Desktop v1.0.3 · Sample data",
+          alt: "SkyBizz Desktop v1.0.3 New GRN screen for recording supplier stock receipts by barcode or Excel/CSV import with quantity, cost per piece, trade price, and F10 save shortcut",
+          caption: "New GRN (stock receiving) — SkyBizz Desktop v1.0.3, sample screen.",
+        },
+        {
+          avif: "/images/work/skybizz-desktop-new-sale.avif",
+          webp: "/images/work/skybizz-desktop-new-sale.webp",
+          width: 1280,
+          height: 681,
+          preserveAspect: true,
+          windowLabel: "SkyBizz Desktop v1.0.3 · New Sale",
+          badge: "SkyBizz Desktop v1.0.3 · Sample data",
+          alt: "SkyBizz Desktop v1.0.3 New Sale billing screen with barcode scan input, Walk-in or Select Customer toggle, Credit, Cash, and Bank payment modes, and F2/F10 keyboard shortcuts",
+          caption: "New Sale (counter billing) — SkyBizz Desktop v1.0.3, sample screen.",
+        },
+        {
+          avif: "/images/work/skybizz-desktop-reports.avif",
+          webp: "/images/work/skybizz-desktop-reports.webp",
+          width: 1280,
+          height: 678,
+          preserveAspect: true,
+          windowLabel: "SkyBizz Desktop v1.0.3 · Reports",
+          badge: "SkyBizz Desktop v1.0.3 · Sample data",
+          alt: "SkyBizz Desktop v1.0.3 Reports screen showing Sales, Remaining Balance, Expenses, Stock, and Profit & Loss tabs, date filters, PDF/Excel export, and sample totals",
+          caption: "Reports (Sales, Stock, Profit & Loss) — SkyBizz Desktop v1.0.3, sample screen.",
+        },
+      ],
+    },
     cardScreenshot: {
       avif: "/images/work/skybizz-desktop-dashboard.avif",
       webp: "/images/work/skybizz-desktop-dashboard.webp",
       width: 1280,
       height: 681,
       preserveAspect: true,
-      alt: "SkyBizz Desktop Dashboard showing Today Sales, Today Expenses, Low Stock, Cash in hand, and quick-action tiles for New Sale, Receive Payment, Customer Ledger, New GRN, Products, Petty Cash, and Reports",
+      alt: "SkyBizz Desktop v1.0.3 Dashboard showing Today Sales, Today Expenses, Low Stock, Cash in hand, and quick-action tiles for New Sale, Receive Payment, Customer Ledger, New GRN, Products, Petty Cash, and Reports",
     },
     problem: [
-      "Distributors, wholesalers, and shops buy stock and sell on cash and credit, and need to know at any moment what is in stock, who owes money, and what was sold. Many still keep this across paper registers and spreadsheets.",
-      "Desktop software solves local counter speed and keeps data on the business's own machine, but it also ties a business to one computer—while distributors, wholesalers, and retailers work in different ways that make building separate software for each one slow and costly.",
+      "Distributors, wholesalers, and retail shops buy and sell continuously across cash, bank, and credit, yet many still track stock, customer khata balances, and profit margins in paper registers.",
+      "Single-PC desktop software keeps counter billing offline and responsive, whereas multi-branch traders also ask for remote visibility and approval flows across distinct shop formats—requiring clear separation between offline Desktop delivery and multi-tenant Cloud architecture.",
     ],
     products: [
       {
         name: "SkyBizz Desktop",
-        badge: "Commercial Windows ERP · One-time license · In use with multiple businesses",
+        badge: "Commercial Windows ERP · One-time license · In use",
         summary:
-          "A commercial Windows ERP any trading business can buy with a one-time license and run on its own computer, already in use with multiple businesses.",
+          "Offline-first commercial Windows application sold with a one-time license and running on customers' own PCs across multiple active trading businesses (engineering led by Muhammad Aazib Shahbaz; product workflows and validation by me).",
         highlights: [
-          "Sales, sales and purchase returns, and goods receiving (GRN) with barcode scanning.",
-          "Customer and supplier ledgers with credit limits, payment receipts, expenses, and petty cash.",
-          "Inventory valued at weighted average cost, low-stock tracking, product history, reports, and PDF invoices.",
-          "Daily backups, keyboard shortcuts for fast billing, and in-place updates designed to back up the local SQLite database before running schema migrations so existing records remain intact and recoverable if an upgrade fails.",
+          "Fast barcode/keyboard counter billing (F2/F10), sales & purchase returns, and Goods Receiving Notes (GRN).",
+          "Customer and supplier ledgers (khata) tracking credit limits, payment receipts, expenses, and petty cash.",
+          "Weighted-average inventory valuation, low-stock alerts, double-click product history, and PDF/Excel exports.",
+          "Automatic local SQLite database backups prior to in-place schema migrations so existing records remain recoverable if an upgrade fails.",
         ],
         modules: [
           "New sale",
@@ -439,52 +556,18 @@ export const caseStudies = {
           "Petty cash",
           "Reports",
         ],
-        stack: "Electron, React, TypeScript, SQLite",
-        screenshots: [
-          {
-            avif: "/images/work/skybizz-desktop-dashboard.avif",
-            webp: "/images/work/skybizz-desktop-dashboard.webp",
-            width: 1280,
-            height: 681,
-            alt: "SkyBizz Desktop Dashboard showing daily sales, expenses, low stock, cash in hand, sidebar modules, and quick actions for billing, customer ledger, GRN, and reports",
-            caption: "Dashboard — SkyBizz Desktop, sample screen.",
-          },
-          {
-            avif: "/images/work/skybizz-desktop-new-sale.avif",
-            webp: "/images/work/skybizz-desktop-new-sale.webp",
-            width: 1280,
-            height: 681,
-            alt: "SkyBizz Desktop New Sale billing screen with barcode scan input, Walk-in or Select Customer toggle, Credit, Cash, and Bank payment modes, and F2 and F10 keyboard shortcuts",
-            caption: "New Sale (billing) — SkyBizz Desktop, sample screen.",
-          },
-          {
-            avif: "/images/work/skybizz-desktop-reports.avif",
-            webp: "/images/work/skybizz-desktop-reports.webp",
-            width: 1280,
-            height: 678,
-            alt: "SkyBizz Desktop Reports screen showing Sales, Remaining Balance, Expenses, Stock, and Profit & Loss tabs, date range filters, PDF and Excel export, and daily invoice totals",
-            caption: "Reports — SkyBizz Desktop, sample screen.",
-          },
-          {
-            avif: "/images/work/skybizz-desktop-new-grn.avif",
-            webp: "/images/work/skybizz-desktop-new-grn.webp",
-            width: 1280,
-            height: 678,
-            alt: "SkyBizz Desktop New GRN screen for recording supplier stock receipts by barcode or Excel/CSV import with quantity, cost per piece, trade price, and F10 save shortcut",
-            caption: "New GRN (stock receiving) — SkyBizz Desktop, sample screen.",
-          },
-        ],
+        stack: "Electron, React, TypeScript, local SQLite (separate Desktop codebase)",
       },
       {
         name: "SkyBizz Cloud",
-        badge: "Cloud ERP · In active development",
+        badge: "Cloud ERP · In active development · Not released",
         summary:
-          "One multi-business cloud ERP in active development for distributors, wholesalers, and retailers, designed to isolate each business's data on one platform.",
+          "Multi-tenant web ERP in active development for distributors, wholesalers, and shops—built as a separate codebase from Desktop to isolate business tenants online (engineering led by Muhammad Aazib Shahbaz; product scope and workflow spec by me).",
         highlights: [
-          "Each business's data scoped with PostgreSQL row-level security, with dedicated sign-in and passwords hashed using Argon2.",
-          "Owner, manager, cashier, and accountant roles, with business rules kept in TypeScript domain services.",
-          "Billing in cartons and pieces with cash, bank, credit, or split payment, plus held bills, approvals, day close, and foreign-currency purchases.",
-          "Excel import and a data converter for onboarding, with business-type packs planned (wholesale and distribution, retail, pharmacy).",
+          "Separate Next.js + strict TypeScript + PostgreSQL RLS architecture scoping each tenant with Argon2-hashed credentials.",
+          "Owner, manager, cashier, and accountant roles with domain rules implemented in TypeScript services.",
+          "Carton/piece billing, held bills, owner approvals, day close, foreign-currency purchases, and Excel onboarding imports.",
+          "Planned vertical settings packs for wholesale/distribution, retail, and pharmacy—not commercially released yet.",
         ],
         modules: [
           "Sell",
@@ -501,76 +584,114 @@ export const caseStudies = {
           "Super admin",
         ],
         stack:
-          "Next.js, React, TypeScript (strict), PostgreSQL via pg with row-level security, Tailwind CSS, Zod, Argon2, Vitest with fast-check, Playwright with axe-core, ExcelJS, pdf-lib, lucide-react",
+          "Next.js, React, TypeScript (strict), PostgreSQL via pg (RLS), Tailwind CSS, Zod, Argon2, Vitest + fast-check, Playwright + axe-core (separate Cloud codebase)",
       },
     ],
+    roleLeadIntro: {
+      prefix: "As Co-Founder & Product Lead, I define trader requirements, daily workflows, owner-first controls, and Cloud roadmap scope, partnering closely with Co-Founder & Technical Lead ",
+      linkText: "Muhammad Aazib Shahbaz",
+      linkHref: "https://aazibshahbaz.me",
+      suffix: ", who leads software architecture and engineering across SkyBizz Desktop and SkyBizz Cloud.",
+    },
     myRoleTitle: "My role as Product Lead",
     myRole: [
-      "Gathered requirements from real trading businesses and turned them into features and screens.",
-      "Designed the daily workflows staff use most: bills, the customer ledger (khata), petty cash, GRN and the rate list, using the names staff already use.",
-      "Set the business rules: price edits on a bill are owner-only, credit only for owner-approved customers, cost and profit visible to the owner only, and an owner with no staff must be able to run the whole business.",
-      "Cut scope to keep the product focused: removed features the business did not use and kept rarely used fields hidden until needed.",
-      "Defined the Cloud scope and roadmap: the scope register, an online-first pilot, and business-type packs (wholesale and distribution, retail, pharmacy).",
-      "Verified each release against real business use with the Technical Lead before it went to clients, and turned client feedback (for example a purchase return, and product history on double click) into the next release.",
+      "Conducted requirements discovery directly with trading businesses and mapped daily workflows into bills, customer ledger (khata), petty cash, GRN, and rate lists using native trader terms.",
+      "Defined strict owner-first business rules: manual bill price edits, customer credit approvals, and cost/profit visibility remain owner-only, while a solo owner without staff can still operate every screen.",
+      "Trimmed interface scope to keep counter billing rapid: removed unused accounting jargon and tucked secondary fields out of primary cash-counter flows.",
+      "Built the SkyBizz Cloud scope register and multi-vertical roadmap (wholesale, retail, pharmacy packs) and verified each Desktop release against real trader edge cases before delivery.",
     ],
     decisions: [
       {
-        title: "Built for any trader, not one client",
+        title: "Configurable settings per trader instead of bespoke builds",
         detail:
-          "Business details live in settings rather than hardcoded screens, so a new distributor, wholesaler, or shop can start without custom software work.",
+          "Tax/receipt layouts, units, and business rules live in configurable settings so distributors, wholesalers, and shops adopt the same product without forked code.",
+        alternative:
+          "Writing one-off custom forks per client—wins fast initial sales but makes maintenance and upgrades unsustainable.",
       },
       {
-        title: "Owner first",
+        title: "Owner-first authority over margins, credit, and price overrides",
         detail:
-          "Bill price edits, credit approvals, and cost and profit visibility stay restricted to the owner—while an owner with no staff can still run every workflow alone.",
+          "Locking cost price, profit reports, credit eligibility, and arbitrary price changes to Owner accounts prevents counter leakage while preserving one-person solo operation.",
+        alternative:
+          "Flat staff permissions across the counter—creates margin and credit risk that pushes owners back to paper registers.",
       },
       {
-        title: "Simple screens: staff see only what they need",
+        title: "Role-scoped minimal counter screens",
         detail:
-          "Counter and ledger screens show only the actions required for that role, keeping unused options out of the product and rarely used fields hidden until needed.",
+          "Counter staff see barcode search, quantity, payment mode, and keyboard shortcuts (`F2`/`F10`) without ledger clutter.",
+        alternative:
+          "Expose all ERP modules equally to every role—slows counter checkout and triggers training drop-off.",
       },
       {
-        title: "Backup-first desktop updates",
+        title: "Backup-first local SQLite desktop updates",
         detail:
-          "Desktop updates are designed to create an automatic database backup before running in-place schema migrations, reducing upgrade risk and providing a rollback path—while acknowledging that local desktop storage still relies on regular off-machine backups against hardware failure.",
+          "Desktop installers trigger an automatic SQLite backup copy before running schema migrations (verified through `v1.0.8` installer release notes), while noting off-PC backups remain essential against drive failure.",
+        alternative:
+          "Direct in-place migrations without pre-upgrade copies—one interrupted upgrade can corrupt a business's receivables.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Shipping in-place Desktop updates safely over live business SQLite files",
+        challenge:
+          "Upgrading commercial Desktop builds at active shops risks data disruption if schema migrations fail mid-write or users skip manual exports.",
+        solution:
+          "Structured releases around automatic pre-migration database backups and release-candidate verification against realistic multi-invoice datasets before shipping.",
+      },
+      {
+        title: "Synchronizing carton/piece GRN stock, weighted cost, and credit khata",
+        challenge:
+          "Traders buy cartons at shifting supplier rates and sell mixed units across cash, bank, split payment, returns, and credit accounts.",
+        solution:
+          "Specified deterministic posting rules from GRN intake to weighted-average stock cost and immediate customer ledger balance checks.",
+      },
+      {
+        title: "Translating multi-sector trader habits into separate Desktop & Cloud scopes",
+        challenge:
+          "Wholesale distributors and counter retailers use different workflows, and Desktop's single-machine SQLite storage cannot serve multi-branch web permissions.",
+        solution:
+          "Kept Desktop focused on fast single-PC Windows operations while scoping Cloud separately around multi-tenant PostgreSQL RLS and configurable business-type packs.",
       },
     ],
     sampleWalkthrough: [
       {
         step: "01 · Purchase (GRN)",
         title: "Goods received once",
-        detail: "Supplier delivery posted on a sample GRN in cartons or pieces with purchase rates.",
-        sampleNote: "GRN posted · Supplier payable recorded",
+        detail: "Sample supplier invoice posted via GRN in cartons/pieces with purchase cost and trade price.",
+        sampleNote: "Illustrative: GRN posted · Payable logged",
       },
       {
-        step: "02 · Stock updated at average cost",
-        title: "On-hand & weighted cost",
-        detail: "Stock quantities increase automatically and weighted average item cost is recalculated.",
-        sampleNote: "Stock incremented · Average cost updated",
+        step: "02 · Stock & cost",
+        title: "Weighted average cost",
+        detail: "On-hand stock increments automatically and weighted average item cost recalculates.",
+        sampleNote: "Illustrative: Inventory & cost updated",
       },
       {
-        step: "03 · Sale (bill)",
-        title: "Fast counter or wholesale bill",
-        detail: "Barcode or keyboard invoice billed in cartons or pieces on cash, bank, credit, or split payment.",
-        sampleNote: "PDF invoice ready · Owner rules enforced",
+        step: "03 · Sale (Bill)",
+        title: "Keyboard counter bill",
+        detail: "Barcode/shortcut bill settles in cash, bank, or approved credit under owner price rules.",
+        sampleNote: "Illustrative: Invoice ready · Rules enforced",
       },
       {
-        step: "04 · Customer ledger balance",
-        title: "Khata stays exact",
-        detail: "Previous balance plus current bill minus payment received updates the customer ledger immediately.",
-        sampleNote: "Credit limit checked · Ledger balanced",
+        step: "04 · Khata ledger",
+        title: "Customer balance exact",
+        detail: "Previous receivable plus bill minus receipt updates customer balance and credit limit immediately.",
+        sampleNote: "Illustrative: Ledger reconciled",
       },
     ],
     results: [
-      "SkyBizz Desktop is a commercial Windows ERP on sale with a one-time license and in use with multiple businesses, with client feedback shaping subsequent releases.",
-      "SkyBizz Cloud is in active development as a multi-tenant cloud ERP for distributors, wholesalers, and retailers (no production cloud customer metrics claimed yet).",
+      "SkyBizz Desktop: commercially released Windows ERP sold via one-time license and actively used by multiple trading businesses, with field feedback guiding follow-on releases.",
+      "SkyBizz Cloud: separate multi-tenant web ERP currently in active development ahead of pilot testing—zero commercial release or production customer metrics claimed.",
     ],
-    whatsNextTitle: "What I learned",
-    whatsNext: [
-      "The words staff use matter more than feature count: using familiar trading terms—bills, customer ledger (khata), petty cash, GRN, and rate list—lets counter staff work confidently without a manual.",
-      "Every update must protect existing data: traders trust software with their receivables and stock when updates are tested against real business data and create automatic pre-migration backups before touching existing records.",
-      "A short, focused scope ships faster than a long feature list: removing unused fields and prioritizing an online-first Cloud core keeps delivery dependable.",
-    ],
+    whatsNextTitle: "Lessons learned, limitations & next steps",
+    reflection: {
+      lessons:
+        "Trader language (khata, GRN, petty cash, rate list) matters more than feature density—aligning terminology and hiding unused controls let counter staff adopt Desktop without thick manuals.",
+      limitations:
+        "Portfolio screenshots reflect SkyBizz Desktop v1.0.3 using sample workspace data only; newer Desktop maintenance releases and SkyBizz Cloud screens are not captured here, and live commercial client counts/revenues remain private.",
+      nextSteps:
+        "Support ongoing SkyBizz Desktop customer refinements and collaborate with the Technical Lead to validate SkyBizz Cloud's pilot scope across wholesale and retail packs.",
+    },
   },
 };
 

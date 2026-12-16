@@ -38,9 +38,9 @@ export default function Projects() {
       <div className="nb-container">
         <Reveal>
           <SectionHeader
-            index="01 — Selected Work"
-            title="Software built for real-world workflows."
-            copy="Flagship products ordered from live public software to pilot-ready SaaS and commercial ERP, followed by an open-source npm package and university coursework."
+            index="01 — Flagship Products"
+            title="Selected Work"
+            copy="Live public software, pilot-ready SaaS, and commercial ERP—followed by an open-source npm package and university coursework."
           />
         </Reveal>
 
@@ -52,10 +52,10 @@ export default function Projects() {
             return (
               <Reveal key={study.slug}>
                 <article className="nb-card group overflow-hidden rounded-md">
-                  <div className="grid lg:grid-cols-[1.18fr_0.82fr]">
+                  <div className="grid lg:grid-cols-[1.28fr_0.72fr] lg:items-stretch">
                     {/* Visual Product Stage */}
                     {previewShot ? (
-                      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-stage)] p-3.5 sm:p-5 lg:flex lg:items-center lg:border-r lg:border-b-0">
+                      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-stage)] p-2.5 sm:p-3.5 lg:flex lg:items-center lg:border-r lg:border-b-0">
                         <a
                           href={study.route}
                           onClick={(e) => handleInternalNav(e, study.route)}
@@ -81,11 +81,7 @@ export default function Projects() {
                                 height={previewShot.height}
                                 loading="lazy"
                                 decoding="async"
-                                className={`nb-stage-zoom block h-auto w-full ${
-                                  previewShot.preserveAspect
-                                    ? ""
-                                    : "aspect-[16/10] object-cover object-top"
-                                }`}
+                                className="nb-stage-zoom block h-auto w-full object-cover object-top"
                               />
                             </picture>
                           </div>
@@ -94,7 +90,7 @@ export default function Projects() {
                     ) : null}
 
                     {/* Editorial Product Specification Column */}
-                    <div className="flex flex-col justify-between p-5 sm:p-7">
+                    <div className="flex flex-col justify-between p-5 sm:p-6">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="nb-mono text-[var(--text-muted)]">
@@ -103,7 +99,7 @@ export default function Projects() {
                           <StatusBadge status={study.status} tone={study.statusTone} />
                         </div>
 
-                        <h3 className="mt-3 text-[length:var(--text-h3)] font-medium tracking-[-0.015em]">
+                        <h3 className="mt-2.5 text-[length:var(--text-h3)] font-medium tracking-[-0.015em]">
                           <a
                             href={study.route}
                             onClick={(e) => handleInternalNav(e, study.route)}
@@ -113,17 +109,17 @@ export default function Projects() {
                           </a>
                         </h3>
 
-                        <p className="mt-2.5 text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
+                        <p className="mt-2 text-[0.96875rem] leading-[1.58] text-[var(--text-secondary)]">
                           {study.outcomeOneLiner}
                         </p>
 
                         {/* Curated 3-row Verified Evidence Ledger */}
                         {study.cardEvidence?.length ? (
-                          <dl className="mt-4 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                          <dl className="mt-3.5 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
                             {study.cardEvidence.map((row) => (
                               <div
                                 key={row.label}
-                                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2"
+                                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-1.5"
                               >
                                 <dt className="nb-mono text-[var(--text-muted)]">{row.label}</dt>
                                 <dd className="m-0 text-[0.9375rem] font-medium text-[var(--text-ink)] sm:text-right">
@@ -135,12 +131,12 @@ export default function Projects() {
                         ) : null}
 
                         {/* Quiet Secondary Stack Summary */}
-                        <p className="nb-mono mt-3.5 text-[var(--text-muted)]">
+                        <p className="nb-mono mt-3 text-[var(--text-muted)]">
                           {study.stack.slice(0, 4).join(" · ")}
                         </p>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center gap-3 pt-1">
+                      <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
                         <a
                           href={study.route}
                           onClick={(e) => handleInternalNav(e, study.route)}

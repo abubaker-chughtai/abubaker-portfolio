@@ -1,36 +1,35 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Mail } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Mail, Maximize2 } from "lucide-react";
 import ArchitectureDiagram from "../components/ArchitectureDiagram.jsx";
 import Contact from "../components/Contact.jsx";
+import ImageLightbox from "../components/ImageLightbox.jsx";
 import { caseStudies, caseStudyList } from "../data/caseStudies.js";
 import { metrics } from "../data/metrics.js";
 import { useRouter } from "../utils/router.js";
 
-function buildToc(study) {
-  const items = [
-    { id: "overview", label: "Overview" },
-    { id: "problem", label: "The problem" },
-  ];
-  if (study.products) {
-    items.push({ id: "products", label: "Products" });
-  }
-  items.push({ id: "role", label: study.myRoleTitle || "My role" });
-  items.push({ id: "decisions", label: "Approach & key decisions" });
-  if (study.sampleWalkthrough) {
-    items.push({ id: "walkthrough", label: "Sample walkthrough" });
-  }
-  if (study.challenges) {
-    items.push({ id: "challenges", label: "Technical challenges" });
-  }
-  items.push({ id: "results", label: study.resultsTocLabel || "Current status" });
-  items.push({ id: "next", label: study.whatsNextTitle || "What is next" });
-  items.push({ id: "contact", label: "Contact" });
-  return items;
-}
+const TOC_ITEMS = [
+  { id: "overview", label: "Executive summary" },
+  { id: "proof", label: "Verified proof & status" },
+  { id: "demo", label: "Product demonstration" },
+  { id: "problem", label: "Problem & user context" },
+  { id: "contributions", label: "My contributions" },
+  { id: "decisions", label: "Decisions & alternatives" },
+  { id: "architecture", label: "Architecture diagram" },
+  { id: "challenges", label: "Challenges & solutions" },
+  { id: "lessons", label: "Lessons & next steps" },
+  { id: "contact", label: "Contact" },
+];
 
-function ProductFrame({ windowLabel, shot, eager = false, preserveAspect = false }) {
+function ProductFrame({
+  windowLabel,
+  shot,
+  eager = false,
+  preserveAspect = false,
+  onEnlarge,
+}) {
+  const frameLabel = shot.windowLabel || windowLabel;
   return (
-    <figure className="m-0">
+    <figure className="m-0 min-w-0">
       <div className="nb-product-stage">
         <div className="nb-product-stage-bar" aria-hidden="true">
           <span className="nb-product-stage-dots">
@@ -38,9 +37,9 @@ function ProductFrame({ windowLabel, shot, eager = false, preserveAspect = false
             <span />
             <span />
           </span>
-          <span className="nb-mono truncate text-[var(--text-muted)]">{windowLabel}</span>
+          <span className="nb-mono truncate text-[var(--text-muted)]">{frameLabel}</span>
         </div>
-        <picture>
+        <picture className="block bg-[var(--bg-surface)]">
           <source srcSet={shot.avif} type="image/avif" />
           <img
             src={shot.webp}
@@ -56,9 +55,23 @@ function ProductFrame({ windowLabel, shot, eager = false, preserveAspect = false
           />
         </picture>
       </div>
-      <figcaption className="nb-mono mt-2.5 text-[var(--text-muted)]">
-        {shot.caption}
-      </figcaption>
+      <div className="mt-2.5 flex flex-wrap items-start justify-between gap-2.5">
+        <figcaption className="nb-mono flex-1 text-[var(--text-muted)]">
+          {shot.caption}
+        </figcaption>
+        {onEnlarge ? (
+          <button
+            type="button"
+            onClick={() => onEnlarge(shot)}
+            className="nb-expand-btn shrink-0"
+          >
+            <Maximize2 size={14} aria-hidden="true" />
+            <span>
+              Enlarge <span className="visually-hidden">{frameLabel} screenshot</span>
+            </span>
+          </button>
+        ) : null}
+      </div>
     </figure>
   );
 }
@@ -69,13 +82,13 @@ export default function CaseStudyPage({ slug }) {
 
   const currentIdx = caseStudyList.findIndex((s) => s.slug === study.slug);
   const nextStudy = caseStudyList[(currentIdx + 1) % caseStudyList.length];
-  const tocItems = buildToc(study);
+  const tocItems = useMemo(() => TOC_ITEMS, []);
   const [activeId, setActiveId] = useState("overview");
+  const [lightboxShot, setLightboxShot] = useState(null);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const ids = tocItems.map((t) => t.id);
-    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const elements = tocItems.map((t) => document.getElementById(t.id)).filter(Boolean);
     if (!elements.length) return;
 
     const observer = new IntersectionObserver(
@@ -109,20 +122,6 @@ export default function CaseStudyPage({ slug }) {
     }
   };
 
-  const sectionNums = (() => {
-    const keys = [
-      "problem",
-      ...(study.products ? ["products"] : []),
-      "role",
-      "decisions",
-      ...(study.sampleWalkthrough ? ["walkthrough"] : []),
-      ...(study.challenges ? ["challenges"] : []),
-      "results",
-      "next",
-    ];
-    return Object.fromEntries(keys.map((k, idx) => [k, String(idx + 1).padStart(2, "0")]));
-  })();
-
   const statusDotClass =
     study.statusTone === "live"
       ? "bg-[var(--status-available)]"
@@ -134,8 +133,8 @@ export default function CaseStudyPage({ slug }) {
 
   return (
     <div className="nb-page-enter">
-      {/* Case Study Masthead & Overview */}
-      <section id="overview" className="py-7 sm:py-11">
+      {/* 1. Executive Summary Masthead */}
+      <section id="overview" className="py-7 sm:py-10">
         <div className="nb-container">
           <a
             href="/#work"
@@ -158,13 +157,13 @@ export default function CaseStudyPage({ slug }) {
             {study.headline}
           </h1>
 
-          <p className="mt-3.5 max-w-[64ch] text-[length:var(--text-lead)] leading-[1.58] text-[var(--text-secondary)]">
+          <p className="mt-3 max-w-[64ch] text-[length:var(--text-lead)] leading-[1.58] text-[var(--text-secondary)]">
             {study.subtitle}
           </p>
 
           {/* Overview Spec Ledger */}
           <dl className="nb-card mt-6 grid gap-5 rounded-md p-5 sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
-            <div>
+            <div className="min-w-0">
               <dt className="nb-mono text-[var(--text-muted)]">Role</dt>
               <dd className="m-0 mt-1 text-[0.9375rem] font-medium text-[var(--text-ink)]">
                 {study.role}
@@ -212,7 +211,7 @@ export default function CaseStudyPage({ slug }) {
                     >
                       Cloud
                     </a>
-                    ) and Abubaker Chughtai
+                    ) and Abubaker Chughtai (Product Lead)
                   </>
                 ) : study.team ? (
                   <>
@@ -264,7 +263,7 @@ export default function CaseStudyPage({ slug }) {
             </div>
           </dl>
 
-          {/* Executive Summary Band */}
+          {/* Hiring-Manager Executive Summary Band */}
           {study.executiveSummary?.length ? (
             <dl className="nb-surface mt-4 grid gap-4 rounded-md p-5 md:grid-cols-3 md:divide-x md:divide-[var(--border-hairline)] sm:p-6">
               {study.executiveSummary.map((item, idx) => (
@@ -278,13 +277,15 @@ export default function CaseStudyPage({ slug }) {
             </dl>
           ) : null}
 
-          {/* Primary Desktop Product Screenshot (when available) */}
+          {/* Prominent Hero Product Capture */}
           {study.screenshots?.hero ? (
-            <div className="mt-7 rounded-md bg-[var(--bg-stage)] p-3.5 sm:p-6">
+            <div className="mt-6 rounded-md bg-[var(--bg-stage)] p-3 sm:p-5">
               <ProductFrame
                 windowLabel={study.windowLabel || study.name}
                 shot={study.screenshots.hero}
+                preserveAspect={study.screenshots.hero.preserveAspect}
                 eager
+                onEnlarge={setLightboxShot}
               />
             </div>
           ) : null}
@@ -292,7 +293,7 @@ export default function CaseStudyPage({ slug }) {
       </section>
 
       {/* Main Case Study Body + Responsive TOC */}
-      <div className="border-t border-[var(--border-hairline)] py-9 sm:py-13">
+      <div className="border-t border-[var(--border-hairline)] py-9 sm:py-12">
         <div className="nb-container grid gap-10 lg:grid-cols-[14.5rem_1fr] lg:items-start lg:gap-14">
           {/* Desktop Sticky TOC Rail */}
           <nav
@@ -343,248 +344,13 @@ export default function CaseStudyPage({ slug }) {
               </ul>
             </details>
 
-            {/* The problem */}
-            <section id="problem" className="scroll-mt-24">
-              <p className="nb-mono text-[var(--accent)]">{sectionNums.problem} · Context</p>
-              <h2 className="mt-1.5 text-[length:var(--text-h2)]">The problem</h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-[1rem] leading-[1.68] text-[var(--text-secondary)]">
-                {study.problem.map((para) => (
-                  <p key={para}>{para}</p>
-                ))}
-              </div>
-            </section>
-
-            {/* Products (SkyBizz Desktop & SkyBizz Cloud) */}
-            {study.products ? (
-              <section id="products" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
-                <p className="nb-mono text-[var(--accent)]">{sectionNums.products} · Product Line</p>
-                <h2 className="mt-1.5 text-[length:var(--text-h2)]">Products</h2>
-                <div className="mt-6 space-y-7">
-                  {study.products.map((product) => (
-                    <div key={product.name} className="nb-card rounded-md p-5 sm:p-7">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-                        <h3 className="text-[length:var(--text-h3)] font-medium text-[var(--text-ink)]">
-                          {product.name}
-                        </h3>
-                        <span className="nb-mono text-[var(--text-muted)]">{product.badge}</span>
-                      </div>
-
-                      <p className="mt-3 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
-                        {product.summary}
-                      </p>
-
-                      <ul className="mt-4 max-w-[65ch] space-y-2 pl-5 text-[0.9375rem] leading-[1.6] text-[var(--text-secondary)]">
-                        {product.highlights.map((hl) => (
-                          <li key={hl}>{hl}</li>
-                        ))}
-                      </ul>
-
-                      <div className="mt-5 border-t border-[var(--border-hairline)] pt-4">
-                        <p className="nb-mono text-[var(--text-muted)]">Modules</p>
-                        <p className="mt-1.5 text-[0.9375rem] leading-[1.65] text-[var(--text-secondary)]">
-                          {product.modules.join(" · ")}
-                        </p>
-
-                        <p className="mt-3.5 text-[0.9375rem] text-[var(--text-secondary)]">
-                          <strong className="font-medium text-[var(--text-ink)]">Stack:</strong>{" "}
-                          {product.stack}
-                        </p>
-
-                        {product.screenshots?.length ? (
-                          <div className="mt-5 grid gap-5 rounded-md bg-[var(--bg-stage)] p-3.5 sm:grid-cols-2 sm:p-5">
-                            {product.screenshots.map((shot) => (
-                              <ProductFrame
-                                key={shot.webp}
-                                windowLabel={product.name}
-                                shot={shot}
-                                preserveAspect
-                              />
-                            ))}
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
-            {/* My role */}
-            <section id="role" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
-              <p className="nb-mono text-[var(--accent)]">{sectionNums.role} · Ownership</p>
-              <h2 className="mt-1.5 text-[length:var(--text-h2)]">
-                {study.myRoleTitle || "My role"}
-              </h2>
-
-              {study.roleLeadIntro ? (
-                <p className="mt-4 max-w-[65ch] text-[1rem] leading-[1.65] text-[var(--text-ink)]">
-                  {study.roleLeadIntro.prefix}
-                  <a
-                    href={study.roleLeadIntro.linkHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="nb-link font-medium"
-                  >
-                    {study.roleLeadIntro.linkText}
-                  </a>
-                  {study.roleLeadIntro.suffix}
-                </p>
-              ) : null}
-
-              <ul className="mt-4 max-w-[65ch] space-y-3 pl-5 text-[1rem] leading-[1.65] text-[var(--text-secondary)]">
-                {study.myRole.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-
-              {study.screenshots?.detail && study.screenshots?.mobile ? (
-                <div className="mt-8 grid gap-6 rounded-md bg-[var(--bg-stage)] p-3.5 sm:p-5 md:grid-cols-[1.45fr_0.55fr] md:items-start">
-                  <ProductFrame
-                    windowLabel={study.windowLabel || study.name}
-                    shot={study.screenshots.detail}
-                  />
-
-                  <figure className="m-0 mx-auto max-w-[15.5rem] md:max-w-none">
-                    <div className="nb-device-frame">
-                      <div className="nb-device-notch" aria-hidden="true" />
-                      <picture>
-                        <source srcSet={study.screenshots.mobile.avif} type="image/avif" />
-                        <img
-                          src={study.screenshots.mobile.webp}
-                          alt={study.screenshots.mobile.alt}
-                          width={study.screenshots.mobile.width}
-                          height={study.screenshots.mobile.height}
-                          loading="lazy"
-                          decoding="async"
-                          className="block h-auto w-full rounded-md border border-[var(--border-hairline)] object-cover object-top"
-                        />
-                      </picture>
-                    </div>
-                    <figcaption className="nb-mono mt-2.5 text-[var(--text-muted)]">
-                      {study.screenshots.mobile.caption}
-                    </figcaption>
-                  </figure>
-                </div>
-              ) : null}
-
-              {study.screenshots?.diagram ? (
-                <div className="mt-6 rounded-md bg-[var(--bg-stage)] p-3.5 sm:p-5">
-                  <ProductFrame
-                    windowLabel={`${study.windowLabel || study.name} · worked diagram`}
-                    shot={study.screenshots.diagram}
-                  />
-                </div>
-              ) : null}
-            </section>
-
-            {/* Approach and key decisions (+ Architecture diagram) */}
-            <section id="decisions" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
-              <p className="nb-mono text-[var(--accent)]">{sectionNums.decisions} · Judgment</p>
-              <h2 className="mt-1.5 text-[length:var(--text-h2)]">Approach and key decisions</h2>
-
-              <div
-                className={`mt-5 grid gap-5 ${
-                  study.decisions.length === 4 ? "sm:grid-cols-2" : "grid-cols-1"
-                }`}
-              >
-                {study.decisions.map((decision, idx) => (
-                  <div key={decision.title} className="nb-card rounded-md p-5 sm:p-6">
-                    <p className="nb-mono text-[var(--text-muted)]">
-                      Decision {String(idx + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="mt-1.5 text-[1.15rem] font-medium text-[var(--text-ink)]">
-                      {decision.title}
-                    </h3>
-                    <p className="mt-2 max-w-[65ch] text-[0.96875rem] leading-[1.64] text-[var(--text-secondary)]">
-                      {decision.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {study.diagramType ? (
-                <div className="mt-7">
-                  <ArchitectureDiagram type={study.diagramType} />
-                </div>
-              ) : null}
-            </section>
-
-            {/* Sample walkthrough (SkyBizz) */}
-            {study.sampleWalkthrough ? (
-              <section id="walkthrough" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
-                <p className="nb-mono text-[var(--accent)]">{sectionNums.walkthrough} · Daily Flow</p>
-                <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="text-[length:var(--text-h2)]">Sample walkthrough</h2>
-                  <span className="nb-mono rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[var(--text-ink)]">
-                    Sample data
-                  </span>
-                </div>
-                <p className="mt-3 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
-                  One posted entry updates stock and balances across the business—shown below as an illustrative flow with sample data only (no client names or figures).
-                </p>
-
-                <div className="nb-card mt-5 rounded-md p-5 sm:p-6">
-                  <div className="mb-4 flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
-                    <span className="nb-mono text-[var(--text-ink)]">
-                      Purchase (GRN) → Stock updated at average cost → Sale (bill) → Customer ledger balance
-                    </span>
-                  </div>
-
-                  <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
-                    {study.sampleWalkthrough.map((item) => (
-                      <li
-                        key={item.step}
-                        className="flex flex-col justify-between rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] p-4"
-                      >
-                        <div>
-                          <p className="nb-mono text-[var(--accent)]">{item.step}</p>
-                          <h3 className="mt-1.5 text-[1.0625rem] font-medium text-[var(--text-ink)]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
-                            {item.detail}
-                          </p>
-                        </div>
-                        <p className="nb-mono mt-3 border-t border-[var(--border-hairline)] pt-2 text-[var(--text-muted)]">
-                          {item.sampleNote}
-                        </p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </section>
-            ) : null}
-
-            {/* Technical challenges (SchoolOS AI & BuildCalcs) */}
-            {study.challenges ? (
-              <section id="challenges" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
-                <p className="nb-mono text-[var(--accent)]">{sectionNums.challenges} · Hard Problems</p>
-                <h2 className="mt-1.5 text-[length:var(--text-h2)]">Technical challenges</h2>
-                <div className="mt-5 space-y-5">
-                  {study.challenges.map((ch, idx) => (
-                    <div key={ch.title} className="nb-card rounded-md p-5 sm:p-6">
-                      <p className="nb-mono text-[var(--text-muted)]">
-                        Challenge {String(idx + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className="mt-1.5 text-[1.15rem] font-medium text-[var(--text-ink)]">
-                        {ch.title}
-                      </h3>
-                      <p className="mt-2 max-w-[65ch] text-[1rem] leading-[1.64] text-[var(--text-secondary)]">
-                        {ch.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
-            {/* Status / Results */}
-            <section id="results" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+            {/* 2. Verified Proof & Current Status */}
+            <section id="proof" className="scroll-mt-24">
               <p className="nb-mono text-[var(--accent)]">
-                {sectionNums.results} · {study.resultsKicker || "Status"}
+                02 · {study.resultsKicker || "Verified Proof"}
               </p>
               <h2 className="mt-1.5 text-[length:var(--text-h2)]">
-                {study.resultsTitle || "Current status"}
+                {study.resultsTitle || "Verified proof & current status"}
               </h2>
 
               {study.slug === "buildcalcs" ? (
@@ -616,27 +382,348 @@ export default function CaseStudyPage({ slug }) {
                 </dl>
               ) : null}
 
-              <ul className="mt-5 max-w-[65ch] space-y-3 pl-5 text-[1rem] leading-[1.65] text-[var(--text-secondary)]">
+              <ul className="mt-5 max-w-[65ch] space-y-2.5 pl-5 text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
                 {study.results.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+
+              {study.proofNote ? (
+                <p className="mt-4 max-w-[65ch] rounded border-l-2 border-[var(--accent)] bg-[var(--bg-subtle)] px-4 py-3 text-[0.9375rem] leading-[1.58] text-[var(--text-ink)]">
+                  {study.proofNote}
+                </p>
+              ) : null}
+
+              {/* SkyBizz Product Line Contrast Cards */}
+              {study.products ? (
+                <div className="mt-6 grid gap-5 md:grid-cols-2">
+                  {study.products.map((product) => (
+                    <div key={product.name} className="nb-card flex min-w-0 flex-col justify-between rounded-md p-5 sm:p-6">
+                      <div>
+                        <p className="nb-mono text-[var(--accent)]">{product.badge}</p>
+                        <h3 className="mt-1.5 text-[length:var(--text-h3)] font-medium text-[var(--text-ink)]">
+                          {product.name}
+                        </h3>
+                        <p className="mt-2 text-[0.9375rem] leading-[1.58] text-[var(--text-secondary)]">
+                          {product.summary}
+                        </p>
+                        <ul className="mt-3.5 space-y-1.5 pl-4 text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
+                          {product.highlights.map((hl) => (
+                            <li key={hl}>{hl}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="mt-4 border-t border-[var(--border-hairline)] pt-3">
+                        <p className="nb-mono text-[var(--text-muted)]">Modules</p>
+                        <p className="mt-1 text-[0.875rem] leading-[1.55] text-[var(--text-secondary)]">
+                          {product.modules.join(" · ")}
+                        </p>
+                        <p className="mt-2.5 text-[0.875rem] text-[var(--text-secondary)]">
+                          <strong className="font-medium text-[var(--text-ink)]">Stack:</strong>{" "}
+                          {product.stack}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </section>
+
+            {/* 3. Product Demonstration & Imagery */}
+            <section id="demo" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <p className="nb-mono text-[var(--accent)]">03 · Product Evidence</p>
+                  <h2 className="mt-1.5 text-[length:var(--text-h2)]">
+                    Product demonstration &amp; screens
+                  </h2>
+                </div>
+                {study.demoBadge ? (
+                  <span className="nb-mono rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[var(--text-ink)]">
+                    {study.demoBadge}
+                  </span>
+                ) : null}
+              </div>
+
+              {study.demoIntro ? (
+                <p className="mt-3 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
+                  {study.demoIntro}
+                </p>
+              ) : null}
+
+              {/* BuildCalcs & SchoolOS AI Detail + Mobile Device Showcase */}
+              {study.screenshots?.detail && study.screenshots?.mobile ? (
+                <div className="mt-6 grid gap-6 rounded-md bg-[var(--bg-stage)] p-3.5 sm:p-5 md:grid-cols-[1.45fr_0.55fr] md:items-start">
+                  <ProductFrame
+                    windowLabel={study.windowLabel || study.name}
+                    shot={study.screenshots.detail}
+                    onEnlarge={setLightboxShot}
+                  />
+
+                  <figure className="m-0 mx-auto min-w-0 w-full max-w-[16rem] md:max-w-none">
+                    <div className="nb-device-frame">
+                      <div className="nb-device-notch" aria-hidden="true" />
+                      <picture className="block bg-[var(--bg-surface)]">
+                        <source srcSet={study.screenshots.mobile.avif} type="image/avif" />
+                        <img
+                          src={study.screenshots.mobile.webp}
+                          alt={study.screenshots.mobile.alt}
+                          width={study.screenshots.mobile.width}
+                          height={study.screenshots.mobile.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="block h-auto w-full rounded-md border border-[var(--border-hairline)] object-cover object-top"
+                        />
+                      </picture>
+                    </div>
+                    <figcaption className="nb-mono mt-2.5 text-[var(--text-muted)]">
+                      {study.screenshots.mobile.caption}
+                    </figcaption>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxShot(study.screenshots.mobile)}
+                      className="nb-expand-btn mt-2"
+                    >
+                      <Maximize2 size={14} aria-hidden="true" />
+                      <span>
+                        Enlarge{" "}
+                        <span className="visually-hidden">
+                          {study.screenshots.mobile.windowLabel || "mobile"} screenshot
+                        </span>
+                      </span>
+                    </button>
+                  </figure>
+                </div>
+              ) : null}
+
+              {/* BuildCalcs Worked-Example Diagram Capture */}
+              {study.screenshots?.diagram ? (
+                <div className="mt-5 rounded-md bg-[var(--bg-stage)] p-3.5 sm:p-5">
+                  <ProductFrame
+                    windowLabel={`${study.windowLabel || study.name} · worked diagram`}
+                    shot={study.screenshots.diagram}
+                    onEnlarge={setLightboxShot}
+                  />
+                </div>
+              ) : null}
+
+              {/* SkyBizz Enlargeable Desktop v1.0.3 Gallery */}
+              {study.screenshots?.gallery?.length ? (
+                <div className="mt-6 grid gap-5 rounded-md bg-[var(--bg-stage)] p-3.5 sm:grid-cols-2 sm:p-5">
+                  {study.screenshots.gallery.map((shot, idx) => (
+                    <div
+                      key={shot.webp}
+                      className={`min-w-0 ${idx === study.screenshots.gallery.length - 1 ? "sm:col-span-2" : ""}`}
+                    >
+                      <ProductFrame
+                        windowLabel={shot.windowLabel || study.name}
+                        shot={shot}
+                        preserveAspect
+                        onEnlarge={setLightboxShot}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
+              {/* SkyBizz Illustrative Sample Workflow */}
+              {study.sampleWalkthrough ? (
+                <div id="walkthrough" className="nb-card mt-6 rounded-md p-5 sm:p-6">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+                    <span className="nb-mono text-[var(--text-ink)]">
+                      Purchase (GRN) → Stock updated at weighted cost → Sale (Bill) → Khata balance
+                    </span>
+                    <span className="nb-mono rounded border border-[var(--border-strong)] bg-[var(--bg-paper)] px-2.5 py-0.5 text-[var(--text-ink)]">
+                      Sample data
+                    </span>
+                  </div>
+
+                  <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+                    {study.sampleWalkthrough.map((item) => (
+                      <li
+                        key={item.step}
+                        className="flex min-w-0 flex-col justify-between rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] p-4"
+                      >
+                        <div>
+                          <p className="nb-mono text-[var(--accent)]">{item.step}</p>
+                          <h3 className="mt-1.5 text-[1.0625rem] font-medium text-[var(--text-ink)]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
+                            {item.detail}
+                          </p>
+                        </div>
+                        <p className="nb-mono mt-3 border-t border-[var(--border-hairline)] pt-2 text-[var(--text-muted)]">
+                          {item.sampleNote}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : null}
+            </section>
+
+            {/* 4. Problem & User Context */}
+            <section id="problem" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+              <p className="nb-mono text-[var(--accent)]">04 · Problem &amp; Context</p>
+              <h2 className="mt-1.5 text-[length:var(--text-h2)]">Problem &amp; user context</h2>
+              <div className="mt-4 max-w-[65ch] space-y-4 text-[1rem] leading-[1.65] text-[var(--text-secondary)]">
+                {study.problem.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
+            </section>
+
+            {/* 5. My Individual Contributions */}
+            <section id="contributions" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+              <p className="nb-mono text-[var(--accent)]">05 · Ownership</p>
+              <h2 className="mt-1.5 text-[length:var(--text-h2)]">
+                {study.myRoleTitle || "My individual contributions"}
+              </h2>
+
+              {study.roleLeadIntro ? (
+                <p className="mt-4 max-w-[65ch] text-[1rem] leading-[1.65] text-[var(--text-ink)]">
+                  {study.roleLeadIntro.prefix}
+                  <a
+                    href={study.roleLeadIntro.linkHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="nb-link font-medium"
+                  >
+                    {study.roleLeadIntro.linkText}
+                  </a>
+                  {study.roleLeadIntro.suffix}
+                </p>
+              ) : null}
+
+              <ul className="mt-4 max-w-[65ch] space-y-2.5 pl-5 text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
+                {study.myRole.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </section>
 
-            {/* What I learned / What I would do differently & next */}
-            <section id="next" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
-              <p className="nb-mono text-[var(--accent)]">{sectionNums.next} · Reflection</p>
+            {/* 6. Technical Decisions & Alternatives Considered */}
+            <section id="decisions" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+              <p className="nb-mono text-[var(--accent)]">06 · Judgment</p>
               <h2 className="mt-1.5 text-[length:var(--text-h2)]">
-                {study.whatsNextTitle || "What is next"}
+                Decisions &amp; alternatives considered
               </h2>
-              <ul className="mt-4 max-w-[65ch] space-y-3 pl-5 text-[1rem] leading-[1.65] text-[var(--text-secondary)]">
-                {study.whatsNext.map((item) => (
-                  <li key={item}>{item}</li>
+
+              <div
+                className={`mt-5 grid gap-5 ${
+                  study.decisions.length === 4 ? "sm:grid-cols-2" : "grid-cols-1"
+                }`}
+              >
+                {study.decisions.map((decision, idx) => (
+                  <div key={decision.title} className="nb-card rounded-md p-5 sm:p-6">
+                    <p className="nb-mono text-[var(--accent)]">
+                      Decision {String(idx + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-1.5 text-[1.15rem] font-medium text-[var(--text-ink)]">
+                      {decision.title}
+                    </h3>
+                    <p className="mt-2 max-w-[65ch] text-[0.96875rem] leading-[1.62] text-[var(--text-secondary)]">
+                      {decision.detail}
+                    </p>
+                    {decision.alternative ? (
+                      <p className="mt-3 border-t border-[var(--border-hairline)] pt-2.5 text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
+                        <strong className="font-medium text-[var(--text-ink)]">
+                          Alternative considered:
+                        </strong>{" "}
+                        {decision.alternative}
+                      </p>
+                    ) : null}
+                  </div>
                 ))}
-              </ul>
+              </div>
+            </section>
+
+            {/* 7. Architecture Diagram */}
+            {study.diagramType ? (
+              <section id="architecture" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+                <p className="nb-mono text-[var(--accent)]">07 · System Design</p>
+                <h2 className="mt-1.5 text-[length:var(--text-h2)]">Architecture diagram</h2>
+                <div className="mt-5">
+                  <ArchitectureDiagram type={study.diagramType} />
+                </div>
+              </section>
+            ) : null}
+
+            {/* 8. Technical Challenges & Solutions */}
+            {study.challenges ? (
+              <section id="challenges" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+                <p className="nb-mono text-[var(--accent)]">08 · Problem Solving</p>
+                <h2 className="mt-1.5 text-[length:var(--text-h2)]">
+                  Technical challenges &amp; solutions
+                </h2>
+                <div className="mt-5 space-y-5">
+                  {study.challenges.map((ch, idx) => (
+                    <div key={ch.title} className="nb-card rounded-md p-5 sm:p-6">
+                      <p className="nb-mono text-[var(--accent)]">
+                        Challenge {String(idx + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="mt-1.5 text-[1.15rem] font-medium text-[var(--text-ink)]">
+                        {ch.title}
+                      </h3>
+                      {ch.challenge && ch.solution ? (
+                        <div className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-5">
+                          <div>
+                            <p className="nb-mono text-[var(--text-muted)]">Constraint</p>
+                            <p className="mt-1 text-[0.96875rem] leading-[1.6] text-[var(--text-secondary)]">
+                              {ch.challenge}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="nb-mono text-[var(--text-muted)]">Solution</p>
+                            <p className="mt-1 text-[0.96875rem] leading-[1.6] text-[var(--text-ink)]">
+                              {ch.solution}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="mt-2 max-w-[65ch] text-[1rem] leading-[1.64] text-[var(--text-secondary)]">
+                          {ch.detail}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {/* 9. Lessons Learned, Limitations & Next Steps */}
+            <section id="lessons" className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-10">
+              <p className="nb-mono text-[var(--accent)]">09 · Reflection</p>
+              <h2 className="mt-1.5 text-[length:var(--text-h2)]">
+                {study.whatsNextTitle || "Lessons learned, limitations & next steps"}
+              </h2>
+
+              {study.reflection ? (
+                <dl className="nb-card mt-5 divide-y divide-[var(--border-hairline)] rounded-md">
+                  <div className="p-5 sm:p-6">
+                    <dt className="nb-mono text-[var(--accent)]">Lessons learned</dt>
+                    <dd className="m-0 mt-1.5 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
+                      {study.reflection.lessons}
+                    </dd>
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <dt className="nb-mono text-[var(--text-muted)]">Current limitations</dt>
+                    <dd className="m-0 mt-1.5 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
+                      {study.reflection.limitations}
+                    </dd>
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <dt className="nb-mono text-[var(--text-muted)]">Next steps</dt>
+                    <dd className="m-0 mt-1.5 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-ink)]">
+                      {study.reflection.nextSteps}
+                    </dd>
+                  </div>
+                </dl>
+              ) : null}
 
               {study.relatedNote ? (
-                <div className="nb-card mt-8 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
+                <div className="nb-card mt-7 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
                   <div>
                     <p className="nb-mono text-[var(--accent)]">Related engineering note</p>
                     <p className="mt-1 font-editorial text-[1.15rem] text-[var(--text-ink)]">
@@ -655,7 +742,7 @@ export default function CaseStudyPage({ slug }) {
               ) : null}
 
               {/* Next Case Study Navigation */}
-              <div className="nb-card mt-6 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
+              <div className="nb-card mt-5 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
                   <p className="nb-mono text-[var(--text-muted)]">Next case study</p>
                   <p className="mt-1 font-editorial text-[1.25rem] text-[var(--text-ink)]">
@@ -678,6 +765,9 @@ export default function CaseStudyPage({ slug }) {
 
       {/* Contact section reachable directly on every case study */}
       <Contact key={study.name} defaultTopic={study.name} sectionIndex="Contact" />
+
+      {/* Accessible Native Dialog Lightbox */}
+      <ImageLightbox shot={lightboxShot} onClose={() => setLightboxShot(null)} />
     </div>
   );
 }

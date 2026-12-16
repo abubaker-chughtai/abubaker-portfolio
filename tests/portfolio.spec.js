@@ -13,8 +13,11 @@ const STALE_METRICS = [
   "41 guides",
   "41 how-to guides",
   "1,129",
+  "1,151",
   "147 E2E",
   "147 end-to-end",
+  "151 E2E",
+  "151 Playwright",
   "2,330",
   "2,503",
   "96–100",
@@ -106,8 +109,9 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     // Case study prerendered static HTML checks
     const soHtml = await (await request.get("/work/schoolos-ai/")).text();
     expect(soHtml).toContain("SchoolOS AI — School Management Platform");
-    expect(soHtml).toContain("Technical challenges");
+    expect(soHtml).toContain("Technical challenges &amp; solutions");
     expect(soHtml).toContain("Current status &amp; readiness");
+    expect(soHtml).toContain("Public product preview");
     expect(soHtml).not.toContain("Outcome with numbers");
     expect(soHtml).toContain("aazibshahbaz.me");
 
@@ -115,6 +119,7 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     expect(bcHtml).toContain(`${BC.calculators} free`);
     expect(bcHtml).toContain(`${BC.guides} guides`);
     expect(bcHtml).toContain(BC.unitTestsFormatted);
+    expect(bcHtml).toContain(`${BC.unitTestFiles} files`);
     expect(bcHtml).toContain(`${BC.gscIndexedUrls} indexed URLs`);
     expect(bcHtml).toContain(`Performance ${BC.lighthouseMobilePerfRange}`);
     expect(bcHtml).toContain(`${BC.formulaAuditDate}`);
@@ -149,7 +154,8 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     expect(sbHtml).toContain("skybizz-desktop-new-sale.webp");
     expect(sbHtml).toContain("skybizz-desktop-reports.webp");
     expect(sbHtml).toContain("skybizz-desktop-new-grn.webp");
-    expect(sbHtml).toContain("SkyBizz Desktop, sample screen");
+    expect(sbHtml).toContain("SkyBizz Desktop v1.0.3, sample screen");
+    expect(sbHtml).toContain("no shared production infrastructure");
     expect(sbHtml).toContain("https://aazibshahbaz.me/work/skybizz-desktop");
     expect(sbHtml).toContain("https://aazibshahbaz.me/work/skybizz-cloud");
 
@@ -292,6 +298,7 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
     page,
   }) => {
     await page.goto("/");
+    await expect(page.locator("section#work h2")).toHaveText("Selected Work");
     const headings = await page.locator("section#work article h3").allInnerTexts();
     expect(headings).toHaveLength(4);
     expect(headings[0]).toContain("BuildCalcs — Free DIY Material Calculators");
@@ -512,7 +519,7 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await expect(page.getByTestId("contact-error")).toBeVisible();
   });
 
-  test("Flagship case studies render collapsible mobile TOC and SkyBizz architecture diagram", async ({
+  test("Flagship case studies render collapsible mobile TOC, SkyBizz architecture diagram, and accessible image lightbox", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
@@ -522,13 +529,25 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await expect(mobileToc).not.toHaveAttribute("open", "");
     await mobileToc.locator("summary").click();
     await expect(mobileToc).toHaveAttribute("open", "");
-    await expect(mobileToc.getByRole("link", { name: "Overview" })).toBeVisible();
+    await expect(mobileToc.getByRole("link", { name: "Executive summary" })).toBeVisible();
 
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto("/work/skybizz/", { waitUntil: "networkidle" });
+    await expect(page.locator("html.js-ready")).toBeAttached();
     await expect(
-      page.getByRole("img", { name: "SkyBizz Product Line & Shared Domain Architecture" }),
+      page.getByRole("img", { name: "SkyBizz Product Line Architecture (Separate Codebases)" }),
     ).toBeVisible();
+
+    // Open image enlargement dialog, verify 0 axe violations while open, and close via Escape
+    const enlargeBtn = page.getByRole("button", { name: /Enlarge/i }).first();
+    await enlargeBtn.click();
+    const lightbox = page.locator("dialog.nb-lightbox[open]");
+    await expect(lightbox).toBeVisible();
+    await expect(lightbox).toContainText("SkyBizz Desktop v1.0.3 · Sample data");
+    const modalAxe = await new AxeBuilder({ page }).analyze();
+    expect(modalAxe.violations).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(lightbox).toBeHidden();
   });
 
   test("resume.html prints cleanly onto 1 A4 page", async ({ page }) => {
