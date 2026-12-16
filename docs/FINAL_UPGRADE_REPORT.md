@@ -1,0 +1,193 @@
+# Final Portfolio Upgrade Report — Morning Review
+
+**Project:** Abubaker Chughtai Personal Portfolio ([abubakerchughtai.me](https://abubakerchughtai.me/))
+**Repository:** `D:\Projects\abubaker-portfolio` (`main` branch, local commits only — **not pushed, not deployed**)
+**Report Date:** December 17, 2026
+
+---
+
+## 1. Executive Summary
+
+Phases 1 through 6 of the portfolio upgrade have been completed sequentially and verified locally while preserving the approved **Engineer's Notebook** visual identity (`#F6F4EF` light paper, `#0E0E0C` dark ink, self-hosted variable fonts, `44×44 px` interactive target floor, and strict accessibility guarantees).
+
+Key outcomes achieved locally:
+- Unified positioning as **Full-Stack Engineer & Product Builder** with verified project ordering (`BuildCalcs` → `SchoolOS AI` → `SkyBizz` → `buildcalcs` npm package → academic coursework) and centralized facts in `src/data/metrics.json`.
+- Evolved visual hierarchy, recessed `.nb-product-stage` browser/device framing, borderless Hero proof strip, typographic skill lists (removing pill clutter), and WCAG 2 AA contrast compliance across both themes.
+- Rebuilt all three flagship case studies around a **9-part proof-first sequence** with paired `Constraint` / `Solution` cards, rejected alternatives considered, accurate separate-codebase architecture diagrams on SkyBizz, honest screenshot badges (`Public product preview`, `SkyBizz Desktop v1.0.3 · Sample data`), and an accessible native `<dialog>` lightbox.
+- Added three lightweight, zero-dependency **interactive demonstrations** (`ConcreteSlabDemo`, `SkyBizzWorkflowDemo`, `SchoolOSWorkflowDemo`) grounded in verified BuildCalcs formulas and synthetic/architecture-only data.
+- Expanded structured data (`BreadcrumbList`, `SoftwareSourceCode`), preloads, `sitemap.xml`, `README.md`, and Web3Forms duplicate-submission guardrails.
+
+---
+
+## 2. Phase Completion Status
+
+| Phase | Scope | Status | Local Checkpoint Commit |
+| --- | --- | --- | --- |
+| **Phase 1 & Phase 2** | Positioning, verified metrics, JSON-LD `affiliation`, resume HTML/PDF pipeline, `oxlint` setup & genuine React hook fixes, Engineer's Notebook UI evolution, WCAG contrast hardening | **Completed (Verified)** | `9f97ab5` |
+| **Phase 3** | Selected Work prominence, 9-part proof-first case studies, SkyBizz Desktop vs Cloud separation, BuildCalcs Dec 16 metrics sync, accessible `<dialog>` image lightbox | **Completed (Verified)** | `fd1bc41` |
+| **Phase 4** | Pure BuildCalcs slab demo + `node:test` suite (`5/5`), interactive SkyBizz sample workflow stepper, SchoolOS AI role/RLS boundary explorer | **Completed (Verified)** | `80475fd` |
+| **Phase 5** | `BreadcrumbList` & `SoftwareSourceCode` JSON-LD, SkyBizz hero image preload, Notes cards polish, Contact `Business partnership` topic + duplicate guard | **Completed (Verified)** | `41ff381` |
+| **Phase 6** | Final functional, E2E (`33/33`), `axe-core` (`0`), Lighthouse (`100` across 5 routes × 2 presets), visual QA (`375px` & `1366px` light/dark), security/repo audit, final report | **Completed (Verified Locally)** | Created at final Step (see `git log`) |
+
+**Blocked / Owner-Decision Items (Not Executed):** Pushing to GitHub (`origin/main`), manual Vercel deployment to `abubakerchughtai`, live Web3Forms inbox delivery test, and capturing authenticated in-app SchoolOS AI / unreleased SkyBizz Cloud screenshots.
+
+---
+
+## 3. Before-and-After Improvements
+
+1. **Selected Work Cards & Homepage Prominence:**
+   - *Before:* Section H2 repeated `"Software built for real-world workflows."`, cards had wide stage padding and heavy stacked tag/metric pills.
+   - *After:* Crisp `"Selected Work"` (`01 — Flagship Products`) heading, `1.28fr : 0.72fr` stage prominence with tighter framing, structured 3-row evidence ledgers (`<dl>`), quiet inline stack summary, and dot-separated `Skills` capability lists.
+2. **Case Study Architecture:**
+   - *Before:* Status/metrics sat near the bottom, SkyBizz screenshots sat inside a single cramped Desktop card without hero framing or challenges section, and SchoolOS/SkyBizz lacked explicit alternative-considered reasoning and enlargement modals.
+   - *After:* All three flagship studies follow `#overview` → `#proof` → `#demo` → `#problem` → `#contributions` → `#decisions` → `#architecture` → `#challenges` → `#lessons`, pairing `Constraint` + `Solution` cards, `Decision` + `Alternative considered`, enlargeable full-res captures, and a prominent `SkyBizz Desktop v1.0.3` hero screenshot + separate-codebases SVG architecture diagram.
+3. **Interactivity & Conversion:**
+   - *Before:* Static text explanations of BuildCalcs math, SkyBizz ledgers, and SchoolOS isolation.
+   - *After:* Three interactive demonstrations plus a 30-second Web3Forms duplicate-submission guard and `Business partnership` topic routing.
+
+---
+
+## 4. New Functionality
+
+- `src/components/ImageLightbox.jsx`: Native `<dialog closedby="any">` screenshot enlargement modal (`Enlarge` trigger on every case-study image, source/version badges, `Escape`/backdrop dismiss, focus restoration, zero external libraries).
+- `src/utils/slabDemoFormula.js` & `src/components/ConcreteSlabDemo.jsx`: Imperial/Metric BuildCalcs slab estimator (`20×10 ft @ 4 in @ 10% waste` = `2.72 cu yd`, `123` × `80 lb` bags; `10×10 ft @ 4 in @ 0% waste` = `1.23 cu yd`, `56` × `80 lb` bags) with inline validation and `buildcalcs.app` link.
+- `src/components/SkyBizzWorkflowDemo.jsx`: 4-step synthetic-data workflow stepper (`GRN` → `Weighted Avg Cost` → `Sales Invoice` → `Khata Balance`) with `Approved Credit` vs `Cash Sale` mode toggle.
+- `src/components/SchoolOSWorkflowDemo.jsx`: 5-role PostgreSQL RLS & permitted workspace boundary explorer (`Owner`, `Principal`, `Accountant`, `Teacher`, `Parent Portal`).
+- `scripts/generate-resume-html.mjs` & `scripts/resume.template.html`: Single-source metrics pipeline synchronizing `public/resume.html` and `public/Abubaker-Chughtai-Resume.pdf`.
+- `src/components/Contact.jsx`: In-flight submit lock (`submittingRef`) + 30-second duplicate submission guard (`data-testid="contact-duplicate"`).
+
+---
+
+## 5. Design Decisions & Reasoning
+
+- **WCAG 2 AA Stage Contrast Fix:** Adding `--bg-stage` (`#EAE6DC`) initially dropped muted mono captions below `4.5:1` (`4.26:1`); darkening light-mode `--text-muted` from `#6E6B64` to `#5C5952` resolved every `axe-core` contrast finding across all pages.
+- **Zero Animation Library Discipline (Modern Web Guidance):** Following **Modern Web Guidance**, spatial motion (`translateY`, card arrow shifts, subtle image zoom) is scoped strictly inside `@media (prefers-reduced-motion: no-preference)` instead of a heavy global animation reset, while `<dialog>` modals and `<details>` mobile TOC leverage native browser primitives for small bundle weight and reliable keyboard accessibility.
+- **Separation of Truth:** Unreleased `SkyBizz Cloud` screens and private `SchoolOS AI` authenticated records are never fabricated; existing captures explicitly state their source and scope.
+
+---
+
+## 6. Verified Evidence Sources & Dates
+
+- **BuildCalcs (`buildcalcs.app`):** Verified read-only against `D:\Projects\Tool Website\WEEK_REPORT_ONPAGE_ACCURACY.md` (`Dec 16, 2026` release commits `8c5782b` / `b393625`, deployed `69b088e9-eee2-44ba-810b-c985673241b8`) and `D:\Projects\Tool Website\src\lib\formulas\concrete-slab.ts` (`48` calculators, `45` guides, `9` hubs, `177` static pages, `1,164` Vitest unit tests across `86` files, `153` Playwright E2E tests, `0` hard content-audit failures, `48/48` independent math check on `Dec 12, 2026`, Mobile Lighthouse `96–99` Perf & `100` A11y/BP/SEO on `Dec 12, 2026` [noted as not rerun for Dec 16 content edits], GSC indexing `118` indexed / `123` sitemap URLs snapshot on `Dec 16, 2026`). Unverified GSC `2,503` impressions period remains omitted.
+- **SkyBizz (`SkyBizz Desktop` & `SkyBizz Cloud`):** Verified read-only against `D:\Projects\Skybizz Cloud\RELEASE-NOTES.md` (`v1.0.8` automatic pre-migration backup notes) and existing sample-workspace captures (`v1.0.3`) in `public/images/work/`.
+- **SchoolOS AI (`schoolosai.com`):** Grounded strictly in verified portfolio facts (`Pilot in preparation`, Supabase PostgreSQL RLS on authenticated queries, 6 portals + Super Admin, trilingual assistant, `schoolosai.com` public preview screenshots).
+
+---
+
+## 7. Modified & Created Files Summary (Across Phases 1–6)
+
+- **New Modules & Scripts:** `src/data/metrics.json`, `src/data/metrics.js`, `src/utils/slabDemoFormula.js`, `src/components/ImageLightbox.jsx`, `src/components/ConcreteSlabDemo.jsx`, `src/components/SkyBizzWorkflowDemo.jsx`, `src/components/SchoolOSWorkflowDemo.jsx`, `scripts/generate-resume-html.mjs`, `scripts/resume.template.html`, `tests/slabDemoFormula.test.mjs`, `.oxlintrc.json`, `docs/FINAL_UPGRADE_REPORT.md`.
+- **Key Modified Files:** `index.html`, `package.json`, `package-lock.json`, `README.md`, `PROGRESS.md`, `docs/DESIGN.md`, `public/resume.html`, `public/Abubaker-Chughtai-Resume.pdf`, `public/sitemap.xml`, `public/og/*.png`, `scripts/generate-og.mjs`, `scripts/generate_resume.py`, `scripts/prerender.mjs`, `src/index.css`, `src/App.jsx`, `src/utils/theme.js`, `src/data/*.js`, `src/components/*`, `src/pages/CaseStudyPage.jsx`, `src/pages/NotesPage.jsx`, `src/pages/NoteArticlePage.jsx`, `tests/portfolio.spec.js`.
+- **Preserved Untracked Local Visual QA Snapshots (Excluded from Git):** `docs/screenshots/phase{1,2,3}-*.png` (24 files) and `.cache/screenshots/phase*/` (gitignored).
+
+---
+
+## 8. Local Git Checkpoint Commit Hashes
+
+- `9f97ab5` (`9f97ab5d51f2172915781208fdd8d81546fa8824`) — `feat: complete portfolio phase 1 branding and phase 2 UI/UX evolution`
+- `fd1bc41` (`fd1bc41aebd4e182360dff91d07eeb4cf4e05e1e`) — `feat: complete portfolio phase 3 proof-first flagship case studies`
+- `80475fd` (`80475fdddf547ca17c9896ed2828160f496a02de`) — `feat: complete portfolio phase 4 interactive product demonstrations`
+- `41ff381` (`41ff3818e7fb1554049d59a7e57e8638b5ae5454`) — `feat: complete portfolio phase 5 personal authority, SEO, and contact polish`
+- Final Phase 6 documentation & report commit (`docs: complete portfolio phase 6 audit and final upgrade report`) recorded as HEAD after writing this file.
+
+---
+
+## 9. Full Test Results
+
+- **Unit Tests (`npm run test:unit`):** **5 / 5 passed** (`tests/slabDemoFormula.test.mjs`, verifying 20×10 ft & 10×10 ft BuildCalcs benchmarks, metric conversions, boundary rejection, and input converter).
+- **Lint (`npx oxlint --deny-warnings`):** **0 warnings, 0 errors** across `42` files and `104` rules (`31ms`).
+- **Build & Resume PDF (`npm run build` + `scripts/generate_resume.py`):** Passed (`vite v7.3.6`, `1704` modules, 8 prerendered routes); `public/Abubaker-Chughtai-Resume.pdf` verified at **1 A4 page** via both `pypdf` and Playwright PDF print check.
+- **Playwright + `axe-core` (`npm run test:e2e`):** **33 / 33 passed** (`39.1s`):
+  - HTTP 200 status, prerendered HTML, SEO meta lengths, canonical/OG/Twitter URLs, Google verification tags (`3`), Person JSON-LD (`affiliation`, no graduation claim), `BreadcrumbList` & `SoftwareSourceCode` schemas, and sitemap/robots/PDF checks.
+  - `/resume` and `/resume/` `301` redirect to `/resume.html`, legacy `/og-image.jpg` `301` to `/og/home.png`, and `/this-does-not-exist` `404` `noindex` recovery page.
+  - Hero above-the-fold layout checks at `1366×768`, `1280×800`, and `375×812`.
+  - Zero horizontal scroll (`scrollWidth <= innerWidth`) across **all 8 viewport widths** (`320, 375, 414, 768, 1024, 1280, 1366, 1920px`) on all routes.
+  - Zero `axe-core` violations across **all 9 routes in both Light and Dark modes** (`18` matrix checks) plus open Command Menu and open `ImageLightbox` modal.
+  - Interactive checks: `Ctrl+K` Command Menu, theme toggle persistence, mocked Web3Forms validation / success / error / duplicate submission block, all 3 interactive Phase 4 product demos, collapsible mobile TOC, SkyBizz separate-codebases SVG, and 1-page A4 `resume.html` print verification.
+
+---
+
+## 10. Local Lab Lighthouse Results (Phase 6 Final Build)
+
+> **Important scope note:** These measurements come from local Lighthouse 13 CLI audits against gzip-served `dist/` on `127.0.0.1` (`node .cache/scripts/run-phase6-lighthouse.mjs` → `.cache/lighthouse-phase6-results.json`). They verify lab performance and optimization; real-user production telemetry will depend on live visitor devices and network conditions.
+
+| Route | Mobile (Perf / A11y / BP / SEO) | Mobile LCP / CLS / TBT | Desktop (Perf / A11y / BP / SEO) | Desktop LCP / CLS / TBT |
+| --- | --- | --- | --- | --- |
+| `/` | `100 / 100 / 100 / 100` | `0.76s / 0 / 27ms` | `100 / 100 / 100 / 100` | `0.39s / 0 / 0ms` |
+| `/work/buildcalcs/` | `100 / 100 / 100 / 100` | `0.76s / 0 / 12ms` | `100 / 100 / 100 / 100` | `0.50s / 0 / 0ms` |
+| `/work/schoolos-ai/` | `100 / 100 / 100 / 100` | `0.76s / 0 / 36ms` | `100 / 100 / 100 / 100` | `0.21s / 0 / 0ms` |
+| `/work/skybizz/` | `100 / 100 / 100 / 100` | `0.91s / 0 / 6ms` | `100 / 100 / 100 / 100` | `0.41s / 0 / 0ms` |
+| `/notes/` | `100 / 100 / 100 / 100` | `0.77s / 0 / 24ms` | `100 / 100 / 100 / 100` | `0.39s / 0 / 0ms` |
+
+---
+
+## 11. Before-and-After Bundle Sizes
+
+| Stage | JS Bundle (`dist/assets/index-*.js`) | CSS Bundle (`dist/assets/index-*.css`) |
+| --- | --- | --- |
+| Phase 1 Baseline (pre-Phase 2 UI changes) | `334.69 kB` (`97.23 kB` gzip) | `30.69 kB` (`6.83 kB` gzip) |
+| Phase 2 (UI evolution & SkyBizz diagram) | `349.27 kB` (`99.99 kB` gzip) | `37.99 kB` (`7.81 kB` gzip) |
+| Phase 3 (9-part case studies & Lightbox) | `359.24 kB` (`102.94 kB` gzip) | `39.61 kB` (`8.03 kB` gzip) |
+| Phase 4 (3 interactive demos) | `380.66 kB` (`108.15 kB` gzip) | `40.36 kB` (`8.15 kB` gzip) |
+| **Phase 5 & 6 Final Release Candidate** | **`381.40 kB` (`108.40 kB` gzip)** | **`40.36 kB` (`8.15 kB` gzip)** |
+
+Total delta from Phase 1 baseline: `+46.71 kB` raw / `+11.17 kB` gzip JS and `+9.67 kB` raw / `+1.32 kB` gzip CSS, with **0** added runtime npm dependencies and **100** Performance preserved across all tested routes.
+
+---
+
+## 12. Final Desktop & Mobile Visual QA Screenshots
+
+All final Phase 6 captures are stored locally inside gitignored `.cache/` and visually inspected at `1366×768` and `375×812` in both Light and Dark themes:
+- Light: `.cache/screenshots/phase6-light/phase6-{home,buildcalcs,schoolos-ai,skybizz,notes}-{375,1366}.png`
+- Dark: `.cache/screenshots/phase6-dark/phase6-{home,buildcalcs,schoolos-ai,skybizz,notes}-{375,1366}-dark.png`
+- Prior Phase 1–3 light snapshots preserved locally in `docs/screenshots/phase{1,2,3}-*.png` (untracked).
+
+---
+
+## 13. Skipped / Partially Completed / Blocked Items
+
+- **Completed:** All Phases 1–6 engineering, UI/UX, interactive demos, SEO/structured data, documentation, unit tests, lint, Playwright/axe tests, resume sync, Lighthouse lab audits, and visual QA.
+- **Blocked (By Policy / Owner Action):**
+  - Git push & Vercel production deployment (withheld awaiting owner morning approval).
+  - Live external Web3Forms submission (verified strictly via Playwright route mocking per no-real-external-messages rule).
+  - SchoolOS AI authenticated in-app screenshots & SkyBizz Cloud screenshots (no authentic synthetic captures exist on disk; never fabricated).
+  - Genuine permission-based client testimonials (no verified testimonials exist yet; omitted honestly rather than inventing placeholders).
+  - Google Search Console `2,503` impressions figure (reporting period unverified in BuildCalcs docs; omitted).
+
+---
+
+## 14. Missing Screenshots & Evidence for Future Owner Collection
+
+1. **SchoolOS AI (Synthetic Data Only):** Authenticated PKR fee challan ledger, biometric fingerprint attendance log, accountant view, and live SchoolOS Assistant query citing synthetic school tables.
+2. **SkyBizz Cloud (Once Pilot-Ready):** Multi-tenant billing, owner approvals, and day-close screens populated solely with synthetic trader records (plus optional `v1.0.8+` SkyBizz Desktop refresh).
+3. **Testimonials & Adoption Metrics:** Permission-based written quotes from commercial SkyBizz Desktop buyers or pilot SchoolOS AI school owners once gathered.
+
+---
+
+## 15. Remaining Risks & Limitations
+
+- **Local Web3Forms Verification Only:** Ensure `VITE_WEB3FORMS_ACCESS_KEY` is present in `.env.local` (or Vercel build env) before building the final deployed `dist/` artifact, then submit one real test message after deployment.
+- **BuildCalcs Lighthouse Date:** Portfolio accurately records `Dec 12, 2026` as BuildCalcs' static Lighthouse audit date (`96–99` Mobile Perf, `100` A11y/BP/SEO) because the `Dec 16` BuildCalcs text/OG patch did not rerun Lighthouse.
+- **Untracked Local Screenshots:** `docs/screenshots/phase{1,2,3}-*.png` remain untracked locally for your inspection; delete or move them to `.cache/` if you want an empty `git status` before pushing.
+
+---
+
+## 16. Exact Release & Deployment Steps for Owner Approval
+
+Once you finish reviewing the local build (`npm run preview`) and Git history (`git log --oneline -n 6`):
+
+1. Clean up or relocate `docs/screenshots/phase{1,2,3}-*.png` if desired.
+2. Verify `.env.local` contains your production `VITE_WEB3FORMS_ACCESS_KEY`.
+3. Re-run final production build & E2E verification:
+   ```bash
+   npm run lint && npm run test:unit && npm run build && npm run test:e2e
+   ```
+4. Push `main` to GitHub (optional/separate from Vercel manual deploy):
+   ```bash
+   git push origin main
+   ```
+5. Deploy `dist/` manually to the existing Vercel project `abubakerchughtai`:
+   ```bash
+   npx vercel --prod
+   ```
+6. Smoke-test `https://abubakerchughtai.me/`, `/work/buildcalcs/`, `/work/schoolos-ai/`, `/work/skybizz/`, `/notes/`, `/resume.html`, `/Abubaker-Chughtai-Resume.pdf`, and send one live test message via the contact form.

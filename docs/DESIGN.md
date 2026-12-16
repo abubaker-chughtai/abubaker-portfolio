@@ -149,3 +149,16 @@ Building on the Engineer's Notebook foundation, Phase 2 refines hierarchy, produ
    - Built a zero-dependency `<dialog closedby="any">` viewer (`src/components/ImageLightbox.jsx`, `.nb-lightbox`, `.nb-expand-btn`) triggered from every framed case-study capture so small ERP table labels (`SkyBizz Desktop v1.0.3`), working calculator outputs (`BuildCalcs`), and assistant previews (`SchoolOS AI`) can be inspected at full viewport scale via mouse or keyboard without UI bloat or crop distortion.
 4. **Architecture & Source Honesty:**
    - Updated the SkyBizz desktop/mobile architecture SVGs (`src/components/ArchitectureDiagram.jsx`) to depict shared domain specifications across two separate codebases (`Electron + SQLite` vs `Next.js + PostgreSQL RLS`), avoiding any implication of shared runtime infrastructure or released Cloud product metrics.
+
+---
+
+## 9. Phase 4–5 Evolution — Interactive Demonstrations, Authority & Conversion (2026-12-17)
+
+1. **Purposeful Interactive Product Demonstrations (Zero New Dependencies):**
+   - `ConcreteSlabDemo` (`src/components/ConcreteSlabDemo.jsx` + `src/utils/slabDemoFormula.js`): interactive Imperial/Metric concrete slab estimator verified directly against BuildCalcs pure estimator logic (Quikrete #1101 bag yields & ACI 318 cured density) with inline range validation, presets, `aria-live="polite"` readout, and direct link to `buildcalcs.app`.
+   - `SkyBizzWorkflowDemo` (`src/components/SkyBizzWorkflowDemo.jsx`): 4-step synthetic-data interactive walkthrough (`Purchase GRN -> Stock Weighted Avg Cost -> Sales Invoice -> Khata Balance`) with Cash vs Approved Credit toggle demonstrating business rules without imitating the live ERP UI.
+   - `SchoolOSWorkflowDemo` (`src/components/SchoolOSWorkflowDemo.jsx`): 5-role PostgreSQL RLS & permitted workspace boundary explorer cleanly illustrating tenant/role isolation without fabricating AI replies or exposing school records.
+2. **Structured Data & Authority Graph:**
+   - Extended `scripts/prerender.mjs` with `BreadcrumbList` schemas across all flagship case studies and engineering notes, added a `SoftwareSourceCode` node on `/work/buildcalcs/` linking to `buildcalcs` on npm and GitHub, preloaded `/images/work/skybizz-desktop-dashboard.avif` on `/work/skybizz/`, and updated `public/sitemap.xml` (`2026-12-17`).
+3. **Contact Conversion Guardrails:**
+   - Expanded `Contact.jsx` topics to include `Business partnership` alongside hiring, freelance, and product options, and added an in-flight submit lock plus a 30-second duplicate-submission guard (`data-testid="contact-duplicate"`).
