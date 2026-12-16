@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "portfolio-theme";
 const LIGHT_BG = "#F6F4EF";
@@ -33,58 +33,53 @@ export function getResolvedTheme() {
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function hasExplicitThemeOverride() {
+  if (typeof window === "undefined") return false;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === "light" || saved === "dark";
+  } catch {
+    return false;
+  }
+}
+
+function subscribeTheme(onStoreChange) {
+  if (typeof window === "undefined") return () => {};
+
+  const onStorage = (e) => {
+    if (e.key === STORAGE_KEY) {
+      applyThemeToDom(getResolvedTheme(), Boolean(e.newValue));
+      onStoreChange();
+    }
+  };
+
+  const mql = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const onMediaChange = (e) => {
+    if (hasExplicitThemeOverride()) return;
+    applyThemeToDom(e.matches ? "dark" : "light", false);
+    onStoreChange();
+  };
+
+  const onCustomTheme = () => {
+    onStoreChange();
+  };
+
+  window.addEventListener("storage", onStorage);
+  window.addEventListener("portfolio-theme-change", onCustomTheme);
+  mql?.addEventListener?.("change", onMediaChange);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener("portfolio-theme-change", onCustomTheme);
+    mql?.removeEventListener?.("change", onMediaChange);
+  };
+}
+
 export function useTheme() {
-  // Start at "light" to match SSR prerendered HTML without hydration mismatch;
-  // CSS variables already reflect data-theme before first paint.
-  const [theme, setThemeState] = useState("light");
+  const theme = useSyncExternalStore(subscribeTheme, getResolvedTheme, () => "light");
 
   useEffect(() => {
-    const current = getResolvedTheme();
-    setThemeState(current);
-    let hasOverride = false;
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      hasOverride = saved === "light" || saved === "dark";
-    } catch {
-      hasOverride = false;
-    }
-    applyThemeToDom(current, hasOverride);
-
-    const onStorage = (e) => {
-      if (e.key === STORAGE_KEY) {
-        const next = getResolvedTheme();
-        setThemeState(next);
-        applyThemeToDom(next, Boolean(e.newValue));
-      }
-    };
-
-    const mql = window.matchMedia?.("(prefers-color-scheme: dark)");
-    const onMediaChange = (e) => {
-      try {
-        if (window.localStorage.getItem(STORAGE_KEY)) return;
-      } catch {
-        // Ignore
-      }
-      const next = e.matches ? "dark" : "light";
-      setThemeState(next);
-      applyThemeToDom(next, false);
-    };
-
-    const onCustomTheme = (e) => {
-      if (e.detail === "light" || e.detail === "dark") {
-        setThemeState(e.detail);
-      }
-    };
-
-    window.addEventListener("storage", onStorage);
-    window.addEventListener("portfolio-theme-change", onCustomTheme);
-    mql?.addEventListener?.("change", onMediaChange);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      window.removeEventListener("portfolio-theme-change", onCustomTheme);
-      mql?.removeEventListener?.("change", onMediaChange);
-    };
-  }, []);
+    applyThemeToDom(getResolvedTheme(), hasExplicitThemeOverride());
+  }, [theme]);
 
   const toggleTheme = useCallback(() => {
     const current = getResolvedTheme();
@@ -95,7 +90,6 @@ export function useTheme() {
       // Ignore storage write blocks
     }
     applyThemeToDom(next, true);
-    setThemeState(next);
     window.dispatchEvent(new CustomEvent("portfolio-theme-change", { detail: next }));
     return next;
   }, []);

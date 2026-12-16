@@ -19,7 +19,7 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 import { RouterProvider, useRouter } from "./utils/router.js";
 import { useTheme } from "./utils/theme.js";
 
-const HOME_TITLE = "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs";
+const HOME_TITLE = "Abubaker Chughtai — Full-Stack Engineer & Product Builder";
 const NOTES_TITLE = "Engineering Notes — Abubaker Chughtai";
 const NOT_FOUND_TITLE = "Page Not Found — Abubaker Chughtai";
 

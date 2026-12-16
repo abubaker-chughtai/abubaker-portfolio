@@ -1,7 +1,7 @@
 export default function SectionHeader({ index, title, copy }) {
   return (
-    <div className="mb-8 sm:mb-10">
-      <p className="nb-mono mb-2 text-[var(--accent)]">
+    <div className="mb-7 sm:mb-9">
+      <p className="nb-mono mb-2 tracking-[0.04em] text-[var(--accent)]">
         {index}
       </p>
       <h2 className="text-[length:var(--text-h2)] leading-[1.14] tracking-[-0.02em]">

@@ -5,6 +5,22 @@ import { useRouter } from "../utils/router.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
+function StatusBadge({ status, tone }) {
+  const dotClass =
+    tone === "live"
+      ? "bg-[var(--status-available)]"
+      : tone === "pilot"
+        ? "bg-[var(--accent)]"
+        : "bg-[var(--text-ink)]";
+
+  return (
+    <span className="nb-mono inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[var(--text-ink)]">
+      <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${dotClass}`} aria-hidden="true" />
+      <span>{status}</span>
+    </span>
+  );
+}
+
 export default function Projects() {
   const { navigate } = useRouter();
 
@@ -23,107 +39,115 @@ export default function Projects() {
         <Reveal>
           <SectionHeader
             index="01 — Selected Work"
-            title="Products built, tested, and shipped."
-            copy="Three flagship software products with engineering and product case studies, an open-source JavaScript library on npm, and foundational university systems work."
+            title="Software built for real-world workflows."
+            copy="Flagship products ordered from live public software to pilot-ready SaaS and commercial ERP, followed by an open-source npm package and university coursework."
           />
         </Reveal>
 
-        {/* Flagship Case Study Cards: 1. SchoolOS AI, 2. BuildCalcs, 3. SkyBizz */}
+        {/* Flagship Product Cards: 1. BuildCalcs, 2. SchoolOS AI, 3. SkyBizz */}
         <div className="space-y-8 sm:space-y-10">
           {caseStudyList.map((study) => {
             const displayTitle = study.cardTitle || study.headline;
             const previewShot = study.cardScreenshot || study.screenshots?.hero;
             return (
               <Reveal key={study.slug}>
-                <article className="nb-surface overflow-hidden rounded-md">
-                  <div className="grid lg:grid-cols-[1.12fr_0.88fr]">
+                <article className="nb-card group overflow-hidden rounded-md">
+                  <div className="grid lg:grid-cols-[1.18fr_0.82fr]">
+                    {/* Visual Product Stage */}
                     {previewShot ? (
-                      <a
-                        href={study.route}
-                        onClick={(e) => handleInternalNav(e, study.route)}
-                        aria-label={`Read the ${study.name} case study`}
-                        className={`border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 no-underline sm:p-5 lg:border-r lg:border-b-0 ${
-                          previewShot.preserveAspect ? "flex items-center" : "block"
-                        }`}
-                      >
-                        <picture className="block w-full">
-                          <source srcSet={previewShot.avif} type="image/avif" />
-                          <img
-                            src={previewShot.webp}
-                            alt={previewShot.alt}
-                            width={previewShot.width}
-                            height={previewShot.height}
-                            loading="lazy"
-                            decoding="async"
-                            className={`h-auto w-full rounded-sm border border-[var(--border-hairline)] ${
-                              previewShot.preserveAspect
-                                ? ""
-                                : "aspect-[16/10] object-cover object-top"
-                            }`}
-                          />
-                        </picture>
-                      </a>
+                      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-stage)] p-3.5 sm:p-5 lg:flex lg:items-center lg:border-r lg:border-b-0">
+                        <a
+                          href={study.route}
+                          onClick={(e) => handleInternalNav(e, study.route)}
+                          className="nb-product-stage block w-full no-underline"
+                        >
+                          <div className="nb-product-stage-bar" aria-hidden="true">
+                            <span className="nb-product-stage-dots">
+                              <span />
+                              <span />
+                              <span />
+                            </span>
+                            <span className="nb-mono truncate text-[var(--text-muted)]">
+                              {study.windowLabel || study.name}
+                            </span>
+                          </div>
+                          <div className="overflow-hidden bg-[var(--bg-surface)]">
+                            <picture className="block w-full">
+                              <source srcSet={previewShot.avif} type="image/avif" />
+                              <img
+                                src={previewShot.webp}
+                                alt={`${previewShot.alt} — open ${study.name} case study`}
+                                width={previewShot.width}
+                                height={previewShot.height}
+                                loading="lazy"
+                                decoding="async"
+                                className={`nb-stage-zoom block h-auto w-full ${
+                                  previewShot.preserveAspect
+                                    ? ""
+                                    : "aspect-[16/10] object-cover object-top"
+                                }`}
+                              />
+                            </picture>
+                          </div>
+                        </a>
+                      </div>
                     ) : null}
 
+                    {/* Editorial Product Specification Column */}
                     <div className="flex flex-col justify-between p-5 sm:p-7">
                       <div>
-                        <p className="nb-mono text-[var(--text-muted)]">
-                          {study.periodLine || `${study.role} · ${study.year}`}
-                        </p>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="nb-mono text-[var(--text-muted)]">
+                            {study.index} · {study.role}
+                          </span>
+                          <StatusBadge status={study.status} tone={study.statusTone} />
+                        </div>
 
                         <h3 className="mt-3 text-[length:var(--text-h3)] font-medium tracking-[-0.015em]">
                           <a
                             href={study.route}
                             onClick={(e) => handleInternalNav(e, study.route)}
-                            className="text-[var(--text-ink)] no-underline hover:text-[var(--accent)]"
+                            className="text-[var(--text-ink)] no-underline transition-colors hover:text-[var(--accent)]"
                           >
                             {displayTitle}
                           </a>
                         </h3>
 
-                        <p className="mt-3 text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
+                        <p className="mt-2.5 text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
                           {study.outcomeOneLiner}
                         </p>
 
-                        {study.metricChips?.length ? (
-                          <ul
-                            aria-label={`${study.name} key metrics`}
-                            className="mt-3.5 flex list-none flex-wrap gap-1.5 p-0"
-                          >
-                            {study.metricChips.map((chip) => (
-                              <li
-                                key={chip}
-                                className="nb-mono max-w-full break-words rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[var(--text-ink)]"
+                        {/* Curated 3-row Verified Evidence Ledger */}
+                        {study.cardEvidence?.length ? (
+                          <dl className="mt-4 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                            {study.cardEvidence.map((row) => (
+                              <div
+                                key={row.label}
+                                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2"
                               >
-                                {chip}
-                              </li>
+                                <dt className="nb-mono text-[var(--text-muted)]">{row.label}</dt>
+                                <dd className="m-0 text-[0.9375rem] font-medium text-[var(--text-ink)] sm:text-right">
+                                  {row.value}
+                                </dd>
+                              </div>
                             ))}
-                          </ul>
+                          </dl>
                         ) : null}
 
-                        <ul
-                          aria-label={`${study.name} tech stack`}
-                          className="mt-4 flex list-none flex-wrap gap-1.5 p-0"
-                        >
-                          {study.stack.map((tech) => (
-                            <li
-                              key={tech}
-                              className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-0.5 text-[var(--text-secondary)]"
-                            >
-                              {tech}
-                            </li>
-                          ))}
-                        </ul>
+                        {/* Quiet Secondary Stack Summary */}
+                        <p className="nb-mono mt-3.5 text-[var(--text-muted)]">
+                          {study.stack.slice(0, 4).join(" · ")}
+                        </p>
                       </div>
 
-                      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5">
+                      <div className="mt-5 flex flex-wrap items-center gap-3 pt-1">
                         <a
                           href={study.route}
                           onClick={(e) => handleInternalNav(e, study.route)}
                           className="nb-btn-primary !text-[0.9375rem]"
                         >
                           <span>Read case study</span>
-                          <ArrowRight size={16} aria-hidden="true" />
+                          <ArrowRight size={16} className="nb-arrow-shift" aria-hidden="true" />
                         </a>
 
                         {study.links?.[0] ? (
@@ -158,12 +182,12 @@ export default function Projects() {
         {/* 4. Open-Source npm Package */}
         {npmProject ? (
           <Reveal className="mt-8 sm:mt-10">
-            <article className="nb-surface rounded-md p-5 sm:p-7">
+            <article className="nb-card rounded-md p-5 sm:p-7">
               <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div>
                   <div className="nb-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
-                    <span>Author &amp; Maintainer · Open Source</span>
-                    <span>2026</span>
+                    <span>04 · Author &amp; Maintainer</span>
+                    <span>{npmProject.note || "Published on npm"}</span>
                   </div>
                   <h3 className="mt-2 text-[length:var(--text-h3)] font-medium">
                     {npmProject.title}
@@ -171,19 +195,9 @@ export default function Projects() {
                   <p className="mt-2 max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
                     {npmProject.outcome}
                   </p>
-                  <ul
-                    aria-label="buildcalcs npm tech stack"
-                    className="mt-3.5 flex list-none flex-wrap gap-1.5 p-0"
-                  >
-                    {npmProject.tech.map((item) => (
-                      <li
-                        key={item}
-                        className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-0.5 text-[var(--text-secondary)]"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="nb-mono mt-3 text-[var(--text-muted)]">
+                    {npmProject.tech.join(" · ")}
+                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -220,10 +234,10 @@ export default function Projects() {
               <h3 className="text-[1.125rem] font-medium text-[var(--text-ink)]">
                 Other work
               </h3>
-              <span className="nb-mono text-[var(--text-muted)]">UMT coursework</span>
+              <span className="nb-mono text-[var(--text-muted)]">05 · Academic coursework · UMT</span>
             </div>
 
-            <ul className="mt-4 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0 list-none">
+            <ul className="mt-4 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0">
               {courseProjects.map((project) => (
                 <li
                   key={project.id}
@@ -234,7 +248,7 @@ export default function Projects() {
                       <span className="font-medium text-[var(--text-ink)]">
                         {project.title}
                       </span>
-                      <span className="nb-mono text-[0.75rem] text-[var(--text-muted)]">
+                      <span className="nb-mono text-[var(--text-muted)]">
                         {project.category}
                       </span>
                     </div>
@@ -244,10 +258,10 @@ export default function Projects() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:justify-end">
-                    <span className="nb-mono text-[0.75rem] text-[var(--text-muted)]">
+                    <span className="nb-mono text-[var(--text-muted)]">
                       {project.tech.join(" · ")}
                     </span>
-                    <span className="nb-mono text-[0.75rem] text-[var(--text-secondary)]">
+                    <span className="nb-mono text-[var(--text-secondary)]">
                       {project.year}
                     </span>
                   </div>

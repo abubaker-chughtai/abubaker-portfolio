@@ -1,8 +1,15 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const OUT_DIR = path.resolve("public/og");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const METRICS = JSON.parse(
+  await readFile(path.resolve(__dirname, "../src/data/metrics.json"), "utf8"),
+);
+const m = METRICS.buildcalcs;
+
+const OUT_DIR = path.resolve(__dirname, "../public/og");
 await mkdir(OUT_DIR, { recursive: true });
 
 function escapeXml(str) {
@@ -59,27 +66,27 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight }) {
 const cards = [
   {
     file: "home.png",
-    kicker: "TAKING ON FREELANCE BUILDS · OPEN TO ENGINEERING ROLES",
-    titleLines: ["Abubaker Chughtai", "Software Office Staff Trust"],
-    subtitle: "Co-founder of SchoolOS AI & SkyBizz Technologies · Creator of BuildCalcs.",
-    footerLeft: "3 SHIPPED PRODUCTS · CO-FOUNDER OF 2 COMPANIES",
+    kicker: "FULL-STACK ENGINEER & PRODUCT BUILDER",
+    titleLines: ["Abubaker Chughtai", "Full-Stack Engineer"],
+    subtitle: METRICS.positioning.heroHeadline,
+    footerLeft: "BUILDCALCS · SCHOOLOS AI · SKYBIZZ",
     footerRight: "LAHORE, PAKISTAN",
   },
   {
+    file: "work-buildcalcs.png",
+    kicker: "CASE STUDY 01 · LIVE PUBLIC PRODUCT",
+    titleLines: ["BuildCalcs — Free DIY", "Material Calculators"],
+    subtitle: `${m.calculators} calculators & ${m.guides} guides · ${m.unitTestsFormatted} Vitest · ${m.e2eTests} Playwright.`,
+    footerLeft: "NEXT.JS · TYPESCRIPT · CLOUDFLARE PAGES & D1",
+    footerRight: "buildcalcs.app",
+  },
+  {
     file: "work-schoolos-ai.png",
-    kicker: "CASE STUDY 01 · CO-FOUNDER & TECHNICAL LEAD",
+    kicker: "CASE STUDY 02 · CO-FOUNDER & TECHNICAL LEAD",
     titleLines: ["SchoolOS AI — School", "Management Platform"],
     subtitle: "Multi-school operations in PKR with PostgreSQL RLS & Urdu/English AI assistant.",
     footerLeft: "NEXT.JS · TYPESCRIPT · SUPABASE · POSTGRESQL · VERCEL",
     footerRight: "schoolosai.com",
-  },
-  {
-    file: "work-buildcalcs.png",
-    kicker: "CASE STUDY 02 · LIVE PRODUCT",
-    titleLines: ["BuildCalcs — Free DIY", "Material Calculators"],
-    subtitle: "48 calculators & 41 guides · 1,129 Vitest tests · 147 Playwright tests.",
-    footerLeft: "NEXT.JS · TYPESCRIPT · CLOUDFLARE PAGES & D1 · NPM",
-    footerRight: "buildcalcs.app",
   },
   {
     file: "work-skybizz.png",
@@ -102,22 +109,22 @@ const cards = [
     kicker: "ENGINEERING NOTE 01 · DEC 14, 2026",
     titleLines: ["How 1,100+ Tests Keep", "48 Calculators Honest"],
     subtitle: "Locking every BuildCalcs calculator, guide, and diagram to one TypeScript formula engine.",
-    footerLeft: "1,129 VITEST · 147 PLAYWRIGHT · 48 CALCULATORS",
+    footerLeft: `${m.unitTestsFormatted} VITEST · ${m.e2eTests} PLAYWRIGHT · ${m.calculators} CALCULATORS`,
     footerRight: "abubakerchughtai.me/notes",
   },
   {
     file: "notes-keeping-every-schools-data-separate.png",
     kicker: "ENGINEERING NOTE 02 · DEC 14, 2026",
     titleLines: ["Keeping Every School's", "Data Separate"],
-    subtitle: "Enforcing multi-school isolation in SchoolOS AI with PostgreSQL Row-Level Security.",
+    subtitle: "Scoping multi-school records in SchoolOS AI with PostgreSQL Row-Level Security.",
     footerLeft: "POSTGRESQL RLS · SUPABASE · SCHOOLOS AI",
     footerRight: "abubakerchughtai.me/notes",
   },
   {
     file: "resume.png",
     kicker: "CURRICULUM VITAE · ONE-PAGE RESUME",
-    titleLines: ["Abubaker Chughtai", "Software Engineering Resume"],
-    subtitle: "Co-Founder at SchoolOS AI & SkyBizz Technologies · Creator of BuildCalcs.",
+    titleLines: ["Abubaker Chughtai", "Full-Stack Engineer"],
+    subtitle: "Full-Stack Engineer & Product Builder · BuildCalcs, SchoolOS AI & SkyBizz.",
     footerLeft: "BS SOFTWARE ENGINEERING @ UMT LAHORE",
     footerRight: "abubakerchughtai.me/resume.html",
   },

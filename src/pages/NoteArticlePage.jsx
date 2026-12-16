@@ -123,7 +123,7 @@ export default function NoteArticlePage({ slug }) {
         </div>
       </article>
 
-      <Contact defaultTopic={note.relatedStudy.name} sectionIndex="Contact" />
+      <Contact key={note.relatedStudy.name} defaultTopic={note.relatedStudy.name} sectionIndex="Contact" />
     </div>
   );
 }

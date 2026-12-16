@@ -1,5 +1,33 @@
+import fs from "node:fs";
+import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
+const METRICS = JSON.parse(
+  fs.readFileSync(path.resolve("src/data/metrics.json"), "utf8"),
+);
+const BC = METRICS.buildcalcs;
+const POS = METRICS.positioning;
+
+const STALE_METRICS = [
+  "41 guides",
+  "41 how-to guides",
+  "1,129",
+  "147 E2E",
+  "147 end-to-end",
+  "2,330",
+  "2,503",
+  "96–100",
+  "undefined",
+];
+
+const FORBIDDEN_ABSOLUTE_CLAIMS = [
+  "is a guarantee",
+  "guarantees tenant",
+  "ever lost",
+  "one school never sees another",
+  "powering both buildcalcs.app and the open-source",
+];
 
 const ROUTES = [
   "/",
@@ -16,6 +44,7 @@ const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1366, 1920];
 test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
   test("every route returns HTTP 200 with prerendered HTML, valid SEO tags, corrected roles, and zero Google Fonts", async ({
     request,
+    page,
   }) => {
     for (const route of ROUTES) {
       const res = await request.get(route);
@@ -27,6 +56,13 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
       expect(html.toLowerCase()).not.toContain("lead product and engineering");
       expect(html.toLowerCase()).not.toContain("lead its product and technical work");
 
+      for (const stale of STALE_METRICS) {
+        expect(html, `${route} has no stale metric "${stale}"`).not.toContain(stale);
+      }
+      for (const forbidden of FORBIDDEN_ABSOLUTE_CLAIMS) {
+        expect(html.toLowerCase(), `${route} has no overclaim "${forbidden}"`).not.toContain(forbidden);
+      }
+
       const titleMatch = html.match(/<title>([^<]+)<\/title>/);
       expect(titleMatch, `${route} has <title>`).toBeTruthy();
       const decodedTitle = titleMatch[1].replace(/&amp;/g, "&");
@@ -34,8 +70,9 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
 
       const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
       expect(descMatch, `${route} has meta description`).toBeTruthy();
-      expect(descMatch[1].length, `${route} description >= 70 chars`).toBeGreaterThanOrEqual(70);
-      expect(descMatch[1].length, `${route} description <= 160 chars`).toBeLessThanOrEqual(160);
+      const decodedDesc = descMatch[1].replace(/&amp;/g, "&");
+      expect(decodedDesc.length, `${route} description >= 70 chars`).toBeGreaterThanOrEqual(70);
+      expect(decodedDesc.length, `${route} description <= 160 chars`).toBeLessThanOrEqual(160);
 
       expect(html).toContain('rel="canonical"');
       expect(html).toContain('property="og:image"');
@@ -50,24 +87,58 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     const googleVerifications = homeHtml.match(/name="google-site-verification"/g) || [];
     expect(googleVerifications.length).toBe(3);
     expect(homeHtml).toContain("Taking on freelance builds · Open to engineering roles");
-    expect(homeHtml).toContain("I build software that office staff trust without reading a manual.");
-    expect(homeHtml).toContain("Co-Founder &amp; Technical Lead, SchoolOS AI · Co-Founder &amp; Product Lead, SkyBizz Technologies".replace(/&amp;/g, "&"));
+    expect(homeHtml).toContain(POS.heroHeadline);
+    expect(homeHtml).toContain(POS.roleTitle.replace(/&/g, "&amp;"));
+    expect(homeHtml).not.toContain("&amp;amp;");
+
+    const jsonLdMatch = homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    expect(jsonLdMatch, "home JSON-LD present").toBeTruthy();
+    const homeSchema = JSON.parse(jsonLdMatch[1]);
+    const person = homeSchema["@graph"].find((n) => n["@type"] === "Person");
+    expect(person, "Person schema node exists").toBeTruthy();
+    expect(person.jobTitle).toContain(POS.roleTitle);
+    expect(person.jobTitle).toContain("Co-Founder & Technical Lead, SchoolOS AI");
+    expect(person.jobTitle).toContain("Co-Founder & Product Lead, SkyBizz Technologies");
+    expect(person.alumniOf).toBeUndefined();
+    expect(person.affiliation?.name).toBe("University of Management and Technology");
+    expect(person.affiliation?.description.toLowerCase()).toContain("currently enrolled");
 
     // Case study prerendered static HTML checks
     const soHtml = await (await request.get("/work/schoolos-ai/")).text();
     expect(soHtml).toContain("SchoolOS AI — School Management Platform");
     expect(soHtml).toContain("Technical challenges");
+    expect(soHtml).toContain("Current status &amp; readiness");
+    expect(soHtml).not.toContain("Outcome with numbers");
     expect(soHtml).toContain("aazibshahbaz.me");
 
     const bcHtml = await (await request.get("/work/buildcalcs/")).text();
-    expect(bcHtml).toContain("48 free");
-    expect(bcHtml).toContain("41 how-to guides");
-    expect(bcHtml).toContain("1,129");
-    expect(bcHtml).toContain("2,330 Google search impressions");
-    expect(bcHtml).toContain("Dec 2026 audit");
-    expect(bcHtml).toContain("147");
+    expect(bcHtml).toContain(`${BC.calculators} free`);
+    expect(bcHtml).toContain(`${BC.guides} guides`);
+    expect(bcHtml).toContain(BC.unitTestsFormatted);
+    expect(bcHtml).toContain(`${BC.gscIndexedUrls} indexed URLs`);
+    expect(bcHtml).toContain(`Performance ${BC.lighthouseMobilePerfRange}`);
+    expect(bcHtml).toContain(`${BC.formulaAuditDate}`);
+    expect(bcHtml).toContain(`${BC.e2eTests}`);
     expect(bcHtml).not.toContain("1,116");
     expect(bcHtml).toContain("buildcalcs-diagram-desktop");
+
+    const resumeHtml = await (await request.get("/resume.html")).text();
+    expect(resumeHtml).toContain(POS.roleTitle.replace(/&/g, "&amp;"));
+    expect(resumeHtml).not.toContain("&amp;amp;");
+    await page.goto("/resume.html");
+    const resumeVisibleText = await page.locator("main").innerText();
+    expect(resumeVisibleText).toContain(POS.roleTitle);
+    expect(resumeVisibleText).toContain(METRICS.schoolos.status);
+    for (const token of [
+      String(BC.calculators),
+      String(BC.guides),
+      BC.unitTestsFormatted,
+      String(BC.e2eTests),
+      BC.lighthouseMobilePerfRange,
+      BC.lighthouseAuditDate,
+    ]) {
+      expect(resumeVisibleText, `/resume.html visible text contains ${token}`).toContain(token);
+    }
 
     const sbHtml = await (await request.get("/work/skybizz/")).text();
     expect(sbHtml).toContain("SkyBizz · ERP for trading businesses");
@@ -202,7 +273,7 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
       for (const locator of [
         page.getByRole("heading", {
           level: 1,
-          name: /I build software that office staff trust without reading a manual/i,
+          name: /I build reliable software for real-world workflows/i,
         }),
         page.getByText("Taking on freelance builds · Open to engineering roles"),
         page.getByRole("link", { name: /See my work/i }),
@@ -223,25 +294,21 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
     await page.goto("/");
     const headings = await page.locator("section#work article h3").allInnerTexts();
     expect(headings).toHaveLength(4);
-    expect(headings[0]).toContain("SchoolOS AI");
-    expect(headings[1]).toContain("BuildCalcs — Free DIY Material Calculators");
+    expect(headings[0]).toContain("BuildCalcs — Free DIY Material Calculators");
+    expect(headings[1]).toContain("SchoolOS AI");
     expect(headings[2]).toContain("SkyBizz — ERP for Trading Businesses");
     expect(headings[3]).toContain("buildcalcs — Open-Source npm Package");
 
-    const buildcalcsCard = page.locator("section#work article").nth(1);
+    const buildcalcsCard = page.locator("section#work article").nth(0);
     const buildcalcsText = await buildcalcsCard.innerText();
-    expect(buildcalcsText).toContain(
-      "Free DIY material calculators for US homeowners, with an open-source npm package.",
-    );
-    for (const chip of [
-      "48 calculators",
-      "41 guides",
-      "1,129 unit tests",
-      "147 E2E tests",
-      "2,330 Google impressions / 28 days",
-      "Lighthouse 96–100",
+    expect(buildcalcsText).toContain(`${BC.calculators} calculators and ${BC.guides} guides`);
+    await expect(buildcalcsCard.getByText("Live public product", { exact: true })).toBeVisible();
+    for (const evidence of [
+      `${BC.calculators} calculators · ${BC.guides} guides`,
+      `${BC.unitTestsFormatted} unit · ${BC.e2eTests} E2E tests`,
+      `Mobile Perf ${BC.lighthouseMobilePerfRange} · A11y/BP/SEO ${BC.lighthouseMobileOtherScore}`,
     ]) {
-      await expect(buildcalcsCard.getByText(chip, { exact: true })).toBeVisible();
+      await expect(buildcalcsCard.getByText(evidence, { exact: true })).toBeVisible();
     }
 
     const otherWorkText = await page.locator("section#work").innerText();
@@ -290,6 +357,7 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
 
     // Even when the command menu is open, the document keeps a single H1
     await page.goto("/");
+    await expect(page.locator("html.js-ready")).toBeAttached();
     await page.keyboard.press("Control+k");
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 2, name: "Command Menu" })).toBeVisible();
@@ -442,6 +510,25 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await page.getByRole("button", { name: /Send message/i }).click();
 
     await expect(page.getByTestId("contact-error")).toBeVisible();
+  });
+
+  test("Flagship case studies render collapsible mobile TOC and SkyBizz architecture diagram", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/work/buildcalcs/", { waitUntil: "networkidle" });
+    const mobileToc = page.locator("details.nb-toc-mobile");
+    await expect(mobileToc).toBeVisible();
+    await expect(mobileToc).not.toHaveAttribute("open", "");
+    await mobileToc.locator("summary").click();
+    await expect(mobileToc).toHaveAttribute("open", "");
+    await expect(mobileToc.getByRole("link", { name: "Overview" })).toBeVisible();
+
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto("/work/skybizz/", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("img", { name: "SkyBizz Product Line & Shared Domain Architecture" }),
+    ).toBeVisible();
   });
 
   test("resume.html prints cleanly onto 1 A4 page", async ({ page }) => {

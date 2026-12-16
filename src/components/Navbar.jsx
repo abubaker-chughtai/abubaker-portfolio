@@ -25,7 +25,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
   const contactHref = isHome ? "/#contact" : "#contact";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-paper)]/96">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-paper)]/92 backdrop-blur-sm">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -43,16 +43,26 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={(e) => handleLinkClick(e, item.href, item.staticDoc)}
-              className="inline-flex min-h-[2.75rem] items-center rounded-md px-3 text-[0.9375rem] text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-ink)]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              path === item.href ||
+              (item.href === "/notes/" && path.startsWith("/notes/"));
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href, item.staticDoc)}
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex min-h-[2.75rem] items-center rounded-md px-3 text-[0.9375rem] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-ink)] ${
+                  isActive
+                    ? "font-medium text-[var(--text-ink)]"
+                    : "text-[var(--text-secondary)]"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">

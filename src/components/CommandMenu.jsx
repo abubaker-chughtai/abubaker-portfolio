@@ -38,17 +38,6 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
         },
       },
       {
-        id: "cmd-cs-schoolos",
-        group: "Case Study",
-        label: "Open Case Study: SchoolOS AI",
-        keywords: "schoolos ai school pakistan supabase postgresql rls",
-        Icon: FolderOpen,
-        action: () => {
-          onClose();
-          navigate("/work/schoolos-ai/");
-        },
-      },
-      {
         id: "cmd-cs-buildcalcs",
         group: "Case Study",
         label: "Open Case Study: BuildCalcs",
@@ -57,6 +46,17 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
         action: () => {
           onClose();
           navigate("/work/buildcalcs/");
+        },
+      },
+      {
+        id: "cmd-cs-schoolos",
+        group: "Case Study",
+        label: "Open Case Study: SchoolOS AI",
+        keywords: "schoolos ai school pakistan supabase postgresql rls",
+        Icon: FolderOpen,
+        action: () => {
+          onClose();
+          navigate("/work/schoolos-ai/");
         },
       },
       {
@@ -246,9 +246,6 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
       if (!dialog.open) {
         dialog.showModal();
       }
-      setQuery("");
-      setActiveIndex(0);
-      setCopiedNotice("");
       requestAnimationFrame(() => {
         inputRef.current?.focus();
       });
@@ -264,6 +261,9 @@ export default function CommandMenu({ open, onClose, theme, onToggleTheme }) {
 
     const handleNativeClose = () => {
       dialog.returnValue = "";
+      setQuery("");
+      setActiveIndex(0);
+      setCopiedNotice("");
       onClose();
     };
     dialog.addEventListener("close", handleNativeClose);

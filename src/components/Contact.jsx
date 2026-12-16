@@ -7,9 +7,9 @@ import SectionHeader from "./SectionHeader.jsx";
 const TOPICS = [
   "Hiring / internship",
   "Freelance project",
+  "BuildCalcs",
   "SchoolOS AI",
   "SkyBizz",
-  "BuildCalcs",
   "Something else",
 ];
 
@@ -46,7 +46,7 @@ export default function Contact({
   accessKeyOverride,
 }) {
   const uid = useId();
-  const mountedAtRef = useRef(Date.now());
+  const mountedAtRef = useRef(0);
   const nameRef = useRef(null);
   const emailRef = useRef(null);
   const topicRef = useRef(null);
@@ -66,12 +66,6 @@ export default function Contact({
     message: "",
     botcheck: false,
   });
-
-  useEffect(() => {
-    if (TOPICS.includes(defaultTopic)) {
-      setValues((prev) => ({ ...prev, topic: defaultTopic }));
-    }
-  }, [defaultTopic]);
 
   const [touched, setTouched] = useState({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
@@ -203,14 +197,14 @@ export default function Contact({
           <SectionHeader
             index={sectionIndex}
             title="Start a conversation."
-            copy="I am open to internships, full-time engineering roles, and freelance projects. Send a direct note about an opportunity, SchoolOS AI, SkyBizz, or BuildCalcs—or reach out through email, LinkedIn, or phone."
+            copy="Open to full-time engineering roles, freelance builds, product partnerships, and internships. Send a note about a project, BuildCalcs, SchoolOS AI, or SkyBizz—or reach out via email, LinkedIn, or phone."
           />
         </Reveal>
 
         <div className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12">
           {/* Direct Channels Ledger */}
           <Reveal>
-            <div className="nb-surface divide-y divide-[var(--border-hairline)] rounded-md">
+            <div className="nb-card divide-y divide-[var(--border-hairline)] rounded-md">
               <div className="p-5">
                 <p className="nb-mono text-[var(--text-muted)]">Direct Email</p>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -294,7 +288,7 @@ export default function Contact({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="nb-surface rounded-md p-5 sm:p-7"
+              className="nb-card rounded-md p-5 sm:p-7"
             >
               {isKeyMissing ? (
                 <div

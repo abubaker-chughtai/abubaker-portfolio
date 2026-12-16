@@ -1,3 +1,7 @@
+import { metrics } from "./metrics.js";
+
+const bc = metrics.buildcalcs;
+
 export const notes = [
   {
     slug: "how-tests-keep-48-calculators-honest",
@@ -6,7 +10,7 @@ export const notes = [
     title: "How 1,100+ Tests Keep 48 Calculators Honest",
     seoTitle: "How 1,100+ Tests Keep 48 Calculators Honest",
     description:
-      "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so a number can never quietly drift between pages.",
+      "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so automated parity tests catch drift between pages before release.",
     published: "2026-12-14",
     publishedLabel: "Dec 14, 2026",
     readTime: "4 min read",
@@ -19,7 +23,7 @@ export const notes = [
     intro: [
       "A material calculator has one job: tell you how many bags, boards or boxes to buy. If it is wrong, someone makes a second trip to the hardware store, or wastes money on material they cannot return.",
       "On BuildCalcs, that number now shows up in many places at once: the calculator result, the quick answer at the top of the page, the worked example, the diagram, the guide that explains it and the common questions. The real risk is not one bad formula. It is two pages that quietly disagree.",
-      "So I built the site around one rule: every number comes from one formula engine, and tests fail the moment any page says something different.",
+      "So I built the site around one rule: every number comes from one formula engine, and automated tests fail the moment any page says something different.",
     ],
     sections: [
       {
@@ -46,7 +50,7 @@ export const notes = [
       {
         heading: "A second, independent check",
         paragraphs: [
-          "In a December 2026 audit, every default scenario was recomputed from first principles in a separate script that did not import the app's code. All 48 matched the live result, the quick answer, the diagram label and the guide.",
+          `In the ${bc.formulaAuditDate} audit, every default scenario was recomputed from first principles in a separate script that did not import the app's code. All ${bc.calculators} matched the live result, the quick answer, the worked example, and the diagram labels. Since then, the automated suite has grown to ${bc.unitTestsFormatted} Vitest unit tests across ${bc.unitTestFiles} files and ${bc.e2eTests} Playwright end-to-end tests covering all ${bc.calculators} calculators and ${bc.guides} guides.`,
         ],
       },
       {
@@ -77,7 +81,7 @@ export const notes = [
     title: "Keeping Every School's Data Separate in SchoolOS AI",
     seoTitle: "Keeping Every School's Data Separate in SchoolOS AI",
     description:
-      "How SchoolOS AI keeps each school's records isolated inside one shared database, and the safety habits we added before the first pilot.",
+      "How SchoolOS AI scopes each school's records inside one shared PostgreSQL database with RLS, role checks, and pilot-readiness safeguards.",
     published: "2026-12-14",
     publishedLabel: "Dec 14, 2026",
     readTime: "4 min read",
@@ -102,7 +106,7 @@ export const notes = [
         heading: "Row-Level Security does the gatekeeping",
         paragraphs: [
           "PostgreSQL Row-Level Security (RLS) attaches rules to the data itself. A request only gets the rows that belong to the signed-in user's school, and only what that user's role is allowed to see.",
-          "Because this happens inside the database, a mistake in one screen cannot leak another school's records. The page simply gets nothing back.",
+          "Because this check runs inside PostgreSQL for authenticated user queries, a missing filter in a UI query returns no cross-school rows. That safeguard still depends on keeping RLS enabled on every tenant table, writing accurate policies, and keeping privileged service-role server code tightly controlled.",
         ],
       },
       {
@@ -122,13 +126,13 @@ export const notes = [
         heading: "Habits that protect real schools",
         paragraphs: [
           "School offices often share one computer, so staff sessions end after 30 minutes without activity. Nightly encrypted backups run automatically. Errors are monitored in production.",
-          "Before any school went live, we tested the isolation rules directly against the database, not only through the screens.",
+          "Before onboarding any pilot school, we tested the isolation rules directly against the database, not only through the screens.",
         ],
       },
       {
         heading: "What I learned",
         paragraphs: [
-          "Security that lives only in the interface is a promise. Security that lives in the database is a guarantee. When you build for schools, you are holding children's records, and the database should be the last line that never moves.",
+          "Security that lives only in the interface is easy to bypass with a missing filter. Enforcing tenant and role policies in PostgreSQL adds a much stronger database-level safeguard, provided every table has RLS enabled, service-role code stays tightly controlled, and isolation tests run whenever the schema changes.",
         ],
       },
     ],

@@ -8,6 +8,10 @@ import { createServer } from "vite";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BUILD_TIME = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
 const DIST_DIR = path.resolve(__dirname, "../dist");
+const METRICS = JSON.parse(
+  await readFile(path.resolve(__dirname, "../src/data/metrics.json"), "utf8"),
+);
+const bc = METRICS.buildcalcs;
 
 function escapeHtml(str) {
   return String(str)
@@ -60,13 +64,13 @@ const ROUTES = [
     route: "/",
     outFile: path.join(DIST_DIR, "index.html"),
     meta: {
-      title: "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs",
+      title: "Abubaker Chughtai — Full-Stack Engineer & Product Builder",
       description:
-        "Full-stack developer in Lahore. Co-founder of SchoolOS AI and SkyBizz Technologies, creator of BuildCalcs, and BS Software Engineering student at UMT.",
+        "Full-Stack Engineer & Product Builder in Lahore. Creator of BuildCalcs, Co-Founder & Technical Lead at SchoolOS AI, and Product Lead at SkyBizz.",
       canonical: "https://abubakerchughtai.me/",
       ogType: "website",
       ogImage: "https://abubakerchughtai.me/og/home.png",
-      ogAlt: "Abubaker Chughtai — Co-founder of SchoolOS AI & SkyBizz Technologies, creator of BuildCalcs",
+      ogAlt: "Abubaker Chughtai — Full-Stack Engineer & Product Builder",
       preloadImage: { href: "/abubaker-profile.webp", type: "image/webp" },
       jsonLd: {
         "@context": "https://schema.org",
@@ -75,9 +79,9 @@ const ROUTES = [
             "@type": "ProfilePage",
             "@id": "https://abubakerchughtai.me/#profile-page",
             url: "https://abubakerchughtai.me/",
-            name: "Abubaker Chughtai — SchoolOS AI, SkyBizz & BuildCalcs",
+            name: "Abubaker Chughtai — Full-Stack Engineer & Product Builder",
             description:
-              "Full-stack developer in Lahore. Co-founder of SchoolOS AI and SkyBizz Technologies, creator of BuildCalcs, and BS Software Engineering student at UMT.",
+              "Full-Stack Engineer & Product Builder in Lahore. Creator of BuildCalcs, Co-Founder & Technical Lead at SchoolOS AI, and Product Lead at SkyBizz.",
             inLanguage: "en-PK",
             dateModified: BUILD_TIME,
             mainEntity: { "@id": "https://abubakerchughtai.me/#person" },
@@ -105,9 +109,9 @@ const ROUTES = [
               height: 1024,
             },
             jobTitle:
-              "Co-Founder & Technical Lead, SchoolOS AI · Co-Founder & Product Lead, SkyBizz Technologies",
+              "Full-Stack Engineer & Product Builder · Co-Founder & Technical Lead, SchoolOS AI · Co-Founder & Product Lead, SkyBizz Technologies",
             description:
-              "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-Founder & Technical Lead of SchoolOS AI, Co-Founder & Product Lead of SkyBizz Technologies, and creator of BuildCalcs.",
+              "Full-Stack Engineer & Product Builder in Lahore. Creator of BuildCalcs, Co-Founder & Technical Lead of SchoolOS AI, Co-Founder & Product Lead of SkyBizz Technologies, currently pursuing a BS in Software Engineering at UMT Lahore.",
             email: "mailto:mabubakerchughtai120@gmail.com",
             telephone: "+92-323-1011927",
             address: {
@@ -116,11 +120,12 @@ const ROUTES = [
               addressRegion: "Punjab",
               addressCountry: "PK",
             },
-            alumniOf: {
+            affiliation: {
               "@type": "CollegeOrUniversity",
               name: "University of Management and Technology",
               alternateName: "UMT Lahore",
-              description: "BS Software Engineering",
+              url: "https://www.umt.edu.pk/",
+              description: "Currently enrolled — BS Software Engineering (Oct 2024 – Present)",
             },
             worksFor: [
               {
@@ -226,7 +231,7 @@ const ROUTES = [
     meta: {
       title: "BuildCalcs Case Study — Abubaker Chughtai",
       description:
-        "How I built BuildCalcs: 48 free DIY calculators and 41 guides in Next.js and TypeScript with 1,129 unit tests, 147 Playwright tests, and Lighthouse 96–100.",
+        `How I built BuildCalcs: ${bc.calculators} calculators & ${bc.guides} guides in Next.js and TypeScript with ${bc.unitTestsFormatted} unit tests and ${bc.e2eTests} E2E tests.`,
       canonical: "https://abubakerchughtai.me/work/buildcalcs/",
       ogType: "article",
       ogImage: "https://abubakerchughtai.me/og/work-buildcalcs.png",
@@ -242,7 +247,7 @@ const ROUTES = [
             name: "BuildCalcs — Free DIY Material Calculators (Case Study)",
             headline: "BuildCalcs — Free DIY Material Calculators",
             description:
-              "Engineering case study of BuildCalcs: 48 home-improvement material calculators and 41 how-to guides built with Next.js, TypeScript, Cloudflare Pages and D1, 1,129 unit tests, and 147 Playwright tests.",
+              `Engineering case study of BuildCalcs: ${bc.calculators} home-improvement material calculators and ${bc.guides} guides built with Next.js, TypeScript, Cloudflare Pages and D1, ${bc.unitTestsFormatted} unit tests, and ${bc.e2eTests} Playwright tests.`,
             dateModified: BUILD_TIME,
             inLanguage: "en-PK",
             author: {
@@ -261,7 +266,7 @@ const ROUTES = [
             applicationCategory: "UtilitiesApplication",
             operatingSystem: "Web",
             description:
-              "Free website with 48 home-improvement calculators with feet-and-inches input, metric mode, and printable shopping lists.",
+              `Free website with ${bc.calculators} home-improvement calculators and ${bc.guides} guides with feet-and-inches input, metric mode, and printable shopping lists.`,
             author: {
               "@type": "Person",
               name: "Abubaker Chughtai",
@@ -385,7 +390,7 @@ const ROUTES = [
     meta: {
       title: "How 1,100+ Tests Keep 48 Calculators Honest",
       description:
-        "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so a number can never quietly drift between pages.",
+        "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so automated parity tests catch drift between pages before release.",
       canonical: "https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/",
       ogType: "article",
       ogImage: "https://abubakerchughtai.me/og/notes-how-tests-keep-48-calculators-honest.png",
@@ -399,10 +404,10 @@ const ROUTES = [
         url: "https://abubakerchughtai.me/notes/how-tests-keep-48-calculators-honest/",
         headline: "How 1,100+ Tests Keep 48 Calculators Honest",
         description:
-          "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so a number can never quietly drift between pages.",
+          "How BuildCalcs locks every calculator, guide and diagram to one formula engine, so automated parity tests catch drift between pages before release.",
         image: "https://abubakerchughtai.me/og/notes-how-tests-keep-48-calculators-honest.png",
         datePublished: "2026-12-14",
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-16",
         inLanguage: "en",
         author: {
           "@type": "Person",
@@ -421,7 +426,7 @@ const ROUTES = [
     meta: {
       title: "Keeping Every School's Data Separate in SchoolOS AI",
       description:
-        "How SchoolOS AI keeps each school's records isolated inside one shared database, and the safety habits we added before the first pilot.",
+        "How SchoolOS AI scopes each school's records inside one shared PostgreSQL database with RLS, role checks, and pilot-readiness safeguards.",
       canonical: "https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/",
       ogType: "article",
       ogImage: "https://abubakerchughtai.me/og/notes-keeping-every-schools-data-separate.png",
@@ -435,10 +440,10 @@ const ROUTES = [
         url: "https://abubakerchughtai.me/notes/keeping-every-schools-data-separate/",
         headline: "Keeping Every School's Data Separate in SchoolOS AI",
         description:
-          "How SchoolOS AI keeps each school's records isolated inside one shared database, and the safety habits we added before the first pilot.",
+          "How SchoolOS AI scopes each school's records inside one shared PostgreSQL database with RLS, role checks, and pilot-readiness safeguards.",
         image: "https://abubakerchughtai.me/og/notes-keeping-every-schools-data-separate.png",
         datePublished: "2026-12-14",
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-16",
         inLanguage: "en",
         author: {
           "@type": "Person",

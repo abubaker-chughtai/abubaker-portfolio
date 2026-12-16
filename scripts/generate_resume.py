@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -19,6 +20,11 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "Abubaker-Chughtai-Resume.pdf"
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+
+METRICS = json.loads((ROOT / "src" / "data" / "metrics.json").read_text(encoding="utf-8"))
+BC = METRICS["buildcalcs"]
+NPM_PKG = METRICS["buildcalcsNpm"]
+POS = METRICS["positioning"]
 
 # "Engineer's Notebook" palette tokens
 INK = colors.HexColor("#141413")
@@ -153,7 +159,7 @@ story = []
 header_left = [
     Paragraph("Abubaker Chughtai", styles["Name"]),
     Paragraph(
-        "Full-Stack Developer | Co-Founder at SchoolOS AI & SkyBizz | BSSE @ UMT",
+        f"{POS['roleTitle']} | Co-Founder at SchoolOS AI & SkyBizz",
         styles["Role"],
     ),
 ]
@@ -184,7 +190,11 @@ story.extend([header, Spacer(1, 3)])
 story += section("Profile")
 story.append(
     Paragraph(
-        "Full-stack developer and BS Software Engineering student at UMT Lahore. Co-Founder and Technical Lead of SchoolOS AI (school management platform for private schools in Pakistan), Co-Founder and Product Lead of SkyBizz Technologies (SkyBizz Desktop Windows ERP on sale and SkyBizz Cloud ERP in development), and creator of BuildCalcs (48 free DIY material calculators). Builds with Next.js, TypeScript, Supabase and PostgreSQL, focused on clear workflows, tests, accessibility and speed.",
+        f"Full-stack engineer and product builder in Lahore building reliable software for real-world workflows. "
+        f"Creator of BuildCalcs ({BC['calculators']} free DIY material calculators and {BC['guides']} guides), "
+        f"Co-Founder & Technical Lead of SchoolOS AI (multi-school SaaS for Pakistan, pilot in preparation), and "
+        f"Co-Founder & Product Lead of SkyBizz Technologies (SkyBizz Desktop commercial Windows ERP and SkyBizz Cloud in development), "
+        f"while completing a BS in Software Engineering at UMT Lahore. Builds with Next.js, TypeScript, Supabase, and PostgreSQL.",
         styles["Body"],
     )
 )
@@ -207,9 +217,9 @@ experience = [
         "SchoolOS AI - Lahore",
         "Aug 2026 - Present",
         [
-            "Lead technical architecture, development, automated testing and deployment for a multi-school platform in Pakistan, working with Co-Founder & Product Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
+            "Lead technical architecture, development, automated testing and deployment for a multi-school platform in Pakistan (pilot in preparation), working with Co-Founder & Product Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
             "Built admissions, attendance with fingerprint devices, timetable, diary, PKR fees and challans, results, parent/student portals, and an AI assistant in English, Urdu and Roman Urdu.",
-            "Configured multi-school PostgreSQL row-level security, role-based access, Super Admin console, nightly encrypted backups and error monitoring.",
+            "Configured multi-school PostgreSQL row-level security policies, role-based access, Super Admin console, nightly encrypted backups and error monitoring.",
         ],
     ),
     (
@@ -252,24 +262,24 @@ for title, org, dates, bullets in experience:
 story += section("Selected Projects")
 projects = [
     (
-        "SchoolOS AI - schoolosai.com",
-        "Next.js, TypeScript, Supabase (PostgreSQL RLS), Vercel",
-        "Live multi-school management platform for private schools in Pakistan with an English, Urdu and Roman Urdu AI assistant.",
-    ),
-    (
-        "BuildCalcs - buildcalcs.app",
+        "BuildCalcs - buildcalcs.app (Live public product)",
         "Next.js, TypeScript, Cloudflare Pages and D1, Vitest, Playwright",
-        "48 free home-improvement calculators and 41 guides with ft-in input, metric mode and printable shopping lists; 1,129 unit tests, 147 end-to-end tests, 0 axe violations, mobile Lighthouse 96-100.",
+        f"{BC['calculators']} free DIY calculators and {BC['guides']} guides with ft-in/metric modes and printable shopping lists; {BC['unitTestsFormatted']} unit tests, {BC['e2eTests']} E2E tests, {BC['axeViolations']} axe violations, Mobile Lighthouse Perf {BC['lighthouseMobilePerfRange']} & A11y/BP/SEO {BC['lighthouseMobileOtherScore']} ({BC['lighthouseAuditDate']}).",
     ),
     (
-        "SkyBizz ERP - Desktop and Cloud",
+        "SchoolOS AI - schoolosai.com (Pilot in preparation)",
+        "Next.js, TypeScript, Supabase (PostgreSQL RLS), Vercel",
+        "Multi-school management platform in pilot preparation (public site at schoolosai.com) with PKR challans, biometric attendance, portals, and an English/Urdu/Roman Urdu AI assistant.",
+    ),
+    (
+        "SkyBizz ERP - Desktop and Cloud (Desktop commercial · Cloud in development)",
         "Product Strategy, Requirements, Electron, Next.js, PostgreSQL (RLS)",
-        "SkyBizz Desktop (Windows ERP on sale with a one-time license, in use with multiple businesses) and SkyBizz Cloud (multi-business cloud ERP in development for distributors, wholesalers and retailers).",
+        "SkyBizz Desktop (commercial Windows ERP on sale, in use with multiple businesses) and SkyBizz Cloud (multi-business cloud ERP in active development for distributors, wholesalers and retailers).",
     ),
     (
-        "buildcalcs npm package, Sentiment Analysis and LibTrack",
-        "JavaScript (npm v0.1.1), Python, FastAPI, DistilBERT, SQL",
-        "Zero-dependency JavaScript material estimators on npm, plus a FastAPI DistilBERT classifier and a 3NF library database.",
+        "buildcalcs npm package and Academic Projects",
+        f"JavaScript (npm v{NPM_PKG['version']}), Python, FastAPI, DistilBERT, SQL",
+        f"Standalone zero-dependency JS subset of {NPM_PKG['estimatorCount']} estimators on npm, plus a FastAPI DistilBERT sentiment classifier and a 3NF SQL library database.",
     ),
 ]
 for title, tech, result in projects:

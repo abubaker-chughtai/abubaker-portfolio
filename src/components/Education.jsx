@@ -15,7 +15,7 @@ export default function Education() {
 
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal>
-            <div className="nb-surface divide-y divide-[var(--border-hairline)] rounded-md">
+            <div className="nb-card divide-y divide-[var(--border-hairline)] rounded-md">
               {education.map((item) => (
                 <div
                   key={item.title}
@@ -38,7 +38,7 @@ export default function Education() {
           </Reveal>
 
           <Reveal>
-            <article className="nb-surface flex h-full flex-col justify-between rounded-md p-5">
+            <article className="nb-card flex h-full flex-col justify-between rounded-md p-5">
               <div>
                 <p className="nb-mono text-[var(--text-muted)]">Course Research Paper</p>
                 <h3 className="mt-2 text-[1.125rem] font-medium text-[var(--text-ink)]">

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume — Abubaker Chughtai | Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="One-page resume of Abubaker Chughtai, {{ROLE_TITLE}}: BuildCalcs, SchoolOS AI, SkyBizz Technologies, and UMT BSSE."
+    />
+    <meta name="author" content="Abubaker Chughtai" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F4EF" />
+    <link rel="canonical" href="https://abubakerchughtai.me/resume.html" />
+    <meta property="og:title" content="Resume — Abubaker Chughtai | Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="One-page resume of Abubaker Chughtai, {{ROLE_TITLE}}: BuildCalcs, SchoolOS AI, SkyBizz Technologies, and UMT BSSE."
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://abubakerchughtai.me/resume.html" />
+    <meta property="og:image" content="https://abubakerchughtai.me/og/resume.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abubaker Chughtai — {{ROLE_TITLE}} Resume" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Resume — Abubaker Chughtai | Full-Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="One-page resume of Abubaker Chughtai, {{ROLE_TITLE}}: BuildCalcs, SchoolOS AI, SkyBizz Technologies, and UMT BSSE."
+    />
+    <meta name="twitter:image" content="https://abubakerchughtai.me/og/resume.png" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          const osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const resolved = saved === "dark" || saved === "light" ? saved : osDark ? "dark" : "light";
+          document.documentElement.dataset.theme = resolved;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Newsreader Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 200 800;
+        src: url("/fonts/newsreader-latin.woff2") format("woff2-variations");
+      }
+      @font-face {
+        font-family: "Instrument Sans Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400 700;
+        src: url("/fonts/instrument-sans-latin.woff2") format("woff2-variations");
+      }
+      @font-face {
+        font-family: "JetBrains Mono Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 300 700;
+        src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2-variations");
+      }
+
+      :root,
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg-paper: #F6F4EF;
+        --bg-surface: #FFFFFF;
+        --bg-subtle: #ECE9E1;
+        --text-ink: #141413;
+        --text-secondary: #55534E;
+        --text-muted: #6E6B64;
+        --border-hairline: rgba(20, 20, 19, 0.12);
+        --border-strong: rgba(20, 20, 19, 0.24);
+        --accent: #B53D22;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg-paper: #0E0E0C;
+        --bg-surface: #171715;
+        --bg-subtle: #1F1F1C;
+        --text-ink: #F2F0EA;
+        --text-secondary: #C9C5BC;
+        --text-muted: #9C978C;
+        --border-hairline: rgba(242, 240, 234, 0.12);
+        --border-strong: rgba(242, 240, 234, 0.24);
+        --accent: #E46F50;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: clip;
+        background: var(--bg-paper);
+        color: var(--text-ink);
+        font-family: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      a {
+        color: var(--text-ink);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-underline-offset: 0.2em;
+      }
+      a:hover { color: var(--accent); }
+
+      .toolbar {
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 16px 20px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--text-ink);
+      }
+
+      .btn-primary {
+        background: var(--text-ink);
+        border-color: var(--text-ink);
+        color: var(--bg-paper);
+      }
+
+      .sheet {
+        max-width: 840px;
+        margin: 16px auto 40px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 6px;
+        padding: clamp(20px, 4.5vw, 44px) clamp(18px, 5vw, 48px);
+      }
+
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .photo {
+        width: 80px;
+        height: 96px;
+        object-fit: cover;
+        object-position: center 12%;
+        border-radius: 4px;
+        border: 1px solid var(--border-hairline);
+        flex-shrink: 0;
+      }
+
+      .head-body {
+        flex: 1 1 240px;
+        min-width: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Newsreader Variable", Georgia, serif;
+        font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.35rem);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+      }
+
+      .role-line {
+        margin: 6px 0 8px;
+        color: var(--accent);
+        font-size: 0.9375rem;
+        font-weight: 500;
+      }
+
+      .meta {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        overflow-wrap: break-word;
+      }
+
+      h2 {
+        font-family: "JetBrains Mono Variable", monospace;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border-hairline);
+        padding-bottom: 5px;
+        margin: 22px 0 10px;
+      }
+
+      p, li {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+
+      strong { color: var(--text-ink); font-weight: 600; }
+
+      ul {
+        margin: 5px 0 0;
+        padding-left: 18px;
+      }
+
+      li + li { margin-top: 3px; }
+
+      .job { margin-bottom: 12px; }
+      .job:last-child { margin-bottom: 0; }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 12px;
+      }
+
+      .period {
+        font-family: "JetBrains Mono Variable", monospace;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+      }
+
+      .skills-grid p + p { margin-top: 4px; }
+
+      @page {
+        size: A4;
+        margin: 9mm 12mm;
+      }
+
+      @media print {
+        :root, html[data-theme="dark"], html[data-theme="light"] {
+          --bg-paper: #FFFFFF;
+          --bg-surface: #FFFFFF;
+          --text-ink: #141413;
+          --text-secondary: #33322E;
+          --text-muted: #55534E;
+          --border-hairline: #D8D4CB;
+          --accent: #B53D22;
+        }
+        body {
+          background: #FFFFFF;
+          font-size: 10.5px;
+          line-height: 1.28;
+        }
+        .toolbar { display: none !important; }
+        .sheet {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          max-width: none;
+        }
+        .head { gap: 12px; padding-bottom: 7px; }
+        .photo { width: 50px; height: 60px; }
+        h1 { font-size: 19pt; }
+        .role-line { font-size: 9pt; margin: 2px 0 3px; }
+        .meta { font-size: 8pt; line-height: 1.25; }
+        h2 { font-size: 8pt; margin: 8px 0 3.5px; padding-bottom: 2px; }
+        p, li, .period { font-size: 8.15pt; line-height: 1.27; }
+        .job { margin-bottom: 4.5px; }
+        ul { margin-top: 1.5px; padding-left: 13px; }
+        li + li { margin-top: 1px; }
+        a { text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <a class="btn" href="/">← Back to portfolio</a>
+      <div class="toolbar-actions">
+        <a class="btn" href="/Abubaker-Chughtai-Resume.pdf" download="Abubaker-Chughtai-Resume.pdf">
+          Download PDF
+        </a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          Print / Save PDF
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <article class="sheet">
+        <div class="head">
+          <img
+            class="photo"
+            src="/abubaker-profile.webp"
+            alt="Portrait of Abubaker Chughtai"
+            width="1024"
+            height="1024"
+            decoding="async"
+          />
+          <div class="head-body">
+            <h1>Abubaker Chughtai</h1>
+            <p class="role-line">
+              {{ROLE_TITLE}} · Co-Founder at SchoolOS AI &amp; SkyBizz Technologies
+            </p>
+            <p class="meta">
+              Lahore, Punjab, Pakistan · <a href="tel:+923231011927">0323 1011927</a> ·
+              <a href="mailto:mabubakerchughtai120@gmail.com">mabubakerchughtai120@gmail.com</a> ·
+              <a href="https://www.linkedin.com/in/abubaker-chughtai-a386aa337" target="_blank" rel="noreferrer">LinkedIn</a> ·
+              <a href="https://github.com/abubaker-chughtai" target="_blank" rel="noreferrer">GitHub</a> ·
+              <a href="https://www.npmjs.com/package/buildcalcs" target="_blank" rel="noreferrer">npm</a> ·
+              <a href="https://abubakerchughtai.me/">abubakerchughtai.me</a>
+            </p>
+          </div>
+        </div>
+
+        <h2>Profile</h2>
+        <p>
+          Full-stack engineer and product builder in Lahore building reliable software for real-world workflows. Creator of BuildCalcs
+          ({{BC_CALCULATORS}} free DIY material calculators and {{BC_GUIDES}} guides), Co-Founder &amp; Technical Lead of SchoolOS AI (multi-school SaaS for Pakistan,
+          pilot in preparation), and Co-Founder &amp; Product Lead of SkyBizz Technologies (SkyBizz Desktop commercial Windows ERP and SkyBizz Cloud
+          in development), while completing a BS in Software Engineering at UMT Lahore. Builds with Next.js, TypeScript, Supabase, and PostgreSQL.
+        </p>
+
+        <h2>Technical &amp; Product Skills</h2>
+        <div class="skills-grid">
+          <p><strong>Full-stack:</strong> Next.js, React, TypeScript, Tailwind CSS, Node.js, FastAPI</p>
+          <p><strong>Data &amp; cloud:</strong> Supabase, PostgreSQL, Row-Level Security, Cloudflare Pages &amp; D1, Vercel, SQL</p>
+          <p><strong>Quality &amp; SEO:</strong> Vitest, Playwright, accessibility (WCAG, axe), Lighthouse, technical SEO, structured data</p>
+          <p><strong>Product, AI &amp; languages:</strong> Product strategy, requirements &amp; workflow design, AI assistants (Gemini, Claude), DistilBERT, Python, JavaScript, C++</p>
+        </div>
+
+        <h2>Experience</h2>
+        <div class="job">
+          <div class="row">
+            <strong>Co-Founder &amp; Technical Lead — SchoolOS AI (Lahore)</strong>
+            <span class="period">Aug 2026 — Present</span>
+          </div>
+          <ul>
+            <li>Lead technical architecture, development, automated testing, and deployment for a multi-school platform in Pakistan, working with Co-Founder &amp; Product Lead <a href="https://aazibshahbaz.me" target="_blank" rel="noreferrer">Muhammad Aazib Shahbaz</a>.</li>
+            <li>Built admissions, attendance with fingerprint devices, timetable, class diary, PKR fees and challans, expenses, results, notices, parent/student portals, and an AI assistant in English, Urdu, and Roman Urdu.</li>
+            <li>Configured multi-school PostgreSQL row-level security, role-based access, a Super Admin console, nightly encrypted backups, and error monitoring.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="row">
+            <strong>Co-Founder &amp; Product Lead — SkyBizz Technologies (Lahore)</strong>
+            <span class="period">Aug 2026 — Present</span>
+          </div>
+          <ul>
+            <li>Gathered requirements from trading businesses and designed daily ERP workflows—bills, customer ledger (khata), petty cash, GRN, and rate list—using the names staff already use.</li>
+            <li>Set owner-first business rules (owner-only bill price edits, credit approvals, and cost/profit visibility; full solo-owner operation) and cut unused scope to keep screens focused.</li>
+            <li>Defined the SkyBizz Cloud scope register, online-first pilot, and business-type packs, and verified every SkyBizz Desktop release against real business use with Technical Lead <a href="https://aazibshahbaz.me" target="_blank" rel="noreferrer">Muhammad Aazib Shahbaz</a>.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="row">
+            <strong>Customer Service Sales Representative — Pakistan Law Bot (Pixel PK)</strong>
+            <span class="period">Jan 2026 — Nov 2026</span>
+          </div>
+          <ul>
+            <li>Responded to customer queries, provided product support for Pakistan LawBot, and maintained lead records in CRM and Google Sheets.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="row">
+            <strong>Educational Consultant — Four Partner Schools (Lahore)</strong>
+            <span class="period">Jan 2024 — Present</span>
+          </div>
+          <ul>
+            <li>Manage school registration with the Education Department, BISE Lahore affiliation, and 9th/10th grade admissions across Al Barakah School, Merit In School, Al Munawar Public School, and Unique School &amp; Science Academy.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="row">
+            <strong>Account Manager — Unique Science Academy (Shama Chapter)</strong>
+            <span class="period">Jul 2024 — Dec 2025</span>
+          </div>
+          <ul>
+            <li>Managed academy accounts, day-to-day administrative operations, and organized institutional records.</li>
+          </ul>
+        </div>
+
+        <h2>Selected Projects</h2>
+        <ul>
+          <li><strong>BuildCalcs</strong> (<a href="https://buildcalcs.app" target="_blank" rel="noreferrer">buildcalcs.app</a>, Nov 2026 — Present · {{BC_STATUS}}) — {{BC_CALCULATORS}} free DIY calculators and {{BC_GUIDES}} guides with ft-in/metric modes and printable shopping lists; {{BC_UNIT_TESTS}} unit tests, {{BC_E2E_TESTS}} E2E tests, {{BC_AXE_VIOLATIONS}} axe violations, Mobile Lighthouse Perf {{BC_LH_PERF}} &amp; A11y/BP/SEO {{BC_LH_OTHER}} ({{BC_LH_DATE}}). Next.js, TypeScript, Cloudflare Pages &amp; D1.</li>
+          <li><strong>SchoolOS AI</strong> (<a href="https://www.schoolosai.com" target="_blank" rel="noreferrer">schoolosai.com</a>, Aug 2026 — Present · {{SO_STATUS}}) — Multi-school SaaS in PKR with PostgreSQL RLS policies and an English/Urdu/Roman Urdu AI assistant. Next.js, TypeScript, Supabase, Vercel.</li>
+          <li><strong>SkyBizz ERP</strong> (Aug 2026 — Present · {{SB_STATUS}}) — SkyBizz Desktop (Windows ERP on sale, in use with multiple businesses; Electron, React, TypeScript, SQLite) and SkyBizz Cloud (multi-tenant ERP in active development; Next.js, TypeScript, PostgreSQL RLS).</li>
+          <li><strong>buildcalcs npm package &amp; Academic Projects</strong> — Standalone zero-dependency JS subset of {{NPM_ESTIMATORS}} estimators (<a href="https://www.npmjs.com/package/buildcalcs" target="_blank" rel="noreferrer">v{{NPM_VERSION}} on npm</a>), plus a FastAPI DistilBERT sentiment classifier and a 3NF SQL library database.</li>
+        </ul>
+
+        <h2>Education &amp; Research</h2>
+        <div class="row">
+          <p><strong>BS Software Engineering</strong> — University of Management and Technology (UMT), Lahore</p>
+          <span class="period">Oct 2024 — Present</span>
+        </div>
+        <div class="row" style="margin-top: 4px;">
+          <p><strong>ICS (Physics)</strong> — Crescent Model Higher Secondary School</p>
+          <span class="period">Aug 2022 — Apr 2024</span>
+        </div>
+        <p style="margin-top: 6px;">
+          <strong>Course Research:</strong> Effect of Incomplete Requirements on Software Quality — co-authored with Arbab Rasool (IJSRP double-column template).
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

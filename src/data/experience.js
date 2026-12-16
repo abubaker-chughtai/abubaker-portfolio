@@ -4,7 +4,7 @@ export const experience = [
     company: "SchoolOS AI · Lahore",
     period: "Aug 2026 — Present",
     bullets: [
-      "Co-founded SchoolOS AI, a school management platform for private schools in Pakistan, and lead its technical work across architecture, development, automated testing, and deployment.",
+      "Co-founded SchoolOS AI, a school management platform for private schools in Pakistan now preparing its first school pilot, and lead its technical work across architecture, development, automated testing, and deployment.",
       {
         prefix: "Work across the full product lifecycle with Co-Founder & Product Lead ",
         linkText: "Muhammad Aazib Shahbaz",
@@ -12,7 +12,7 @@ export const experience = [
         suffix: " to ship and verify every release.",
       },
       "Designed and built admissions, attendance with fingerprint devices, timetable, class diary, fees and challans in PKR, expenses, results, notices, and parent and student portals.",
-      "Built the SchoolOS assistant (answering in English, Urdu, and Roman Urdu from school records) and set up multi-school PostgreSQL row-level security, role-based access, a Super Admin console, nightly backups, and error monitoring.",
+      "Built the SchoolOS assistant (answering in English, Urdu, and Roman Urdu from school records) and configured multi-school PostgreSQL Row-Level Security policies, role-based access, a Super Admin console, nightly encrypted backups, and error monitoring.",
     ],
   },
   {

@@ -115,3 +115,23 @@ All fonts are self-hosted in `public/fonts/` as Latin `.woff2` variable files un
    - Native `<dialog closedby="any">` modal (`Ctrl/Cmd + K`), instant client-side filtering over Sections, Case Studies, Copy Email (with live confirmation), Toggle Theme, and Download Resume (`Abubaker-Chughtai-Resume.pdf`). Full `combobox` + `listbox` ARIA pattern and `Esc` / backdrop light-dismiss.
 7. **Contact Section (`ContactForm`):**
    - Two-column notebook layout: direct contact ledger on the left (Email with one-click copy, LinkedIn, GitHub, Phone `0323 1011927`) and the Web3Forms message form on the right (`Name`, `Email`, `Topic` select, `Message` min 20 chars, hidden `botcheck` honeypot, minimum time-on-form spam guard, post-interaction inline errors, and graceful missing-key fallback).
+
+---
+
+## 7. Phase 2 Evolution — Visual Craft, Product Staging & Accessibility Hardening (2026-12-17)
+
+Building on the Engineer's Notebook foundation, Phase 2 refines hierarchy, product presentation, and accessibility compliance without altering verified Phase 1 facts or adding heavy visual noise:
+
+1. **Stage Surfaces, Elevation & WCAG AA Contrast:**
+   - Added `--bg-stage` (`#EAE6DC` light / `#161614` dark), `--shadow-card`, and `--shadow-frame` tokens alongside refined `.nb-card`, `.nb-product-stage`, and `.nb-device-frame` classes so product UI screenshots sit inside recessed browser and mobile frames rather than flat boxes.
+   - Darkened light-theme `--text-muted` from `#6E6B64` to `#5C5952` so mono captions and stage labels over `--bg-stage` comfortably exceed WCAG 2 AA `4.5:1` contrast (measured failing at `4.26:1` prior to adjustment, passing `axe-core` at 0 violations after).
+   - Tightened `--space-section` (`clamp(2.85rem, 5vw, 4.5rem)`) so Selected Work starts closer to the initial viewport while preserving Hero above-the-fold framing.
+2. **Hero Masthead & Product-First Selected Work Cards:**
+   - Hero switches the availability indicator to a borderless live dot line, pairs the editorial `Newsreader` name with a `/` mono role lockup, replaces boxed chips with a hairline-bordered inline verified proof strip, adds `.nb-arrow-shift` cues to unmistakable CTAs, and frames the genuine portrait with `--shadow-frame`.
+   - Flagship cards (`BuildCalcs`, `SchoolOS AI`, `SkyBizz`) prioritize framed interactive screenshots inside `.nb-product-stage`, paired with status pills, one-line outcomes, a structured 3-row `<dl>` verified evidence ledger (`cardEvidence`), and quiet inline dot-separated stack labels.
+3. **Case Study Framing, Responsive TOC & Diagrams:**
+   - Added a 3-column Executive Summary band (Problem, Contribution, Status/Verified Outcome), `.nb-product-stage` & `.nb-device-frame` screenshot containers, numbered Decision/Challenge cards, a 4-cell verified summary strip on BuildCalcs, and dedicated Desktop + Mobile SVGs (`SkyBizz Product Line & Shared Domain Architecture`) on `/work/skybizz/`.
+   - Added native collapsible mobile TOC (`<details class="nb-toc-mobile">`) paired with the desktop sticky `IntersectionObserver` TOC (`aria-current="location"`), plus explicit `aria-current="page"` state on `Navbar` links.
+4. **Reduced Visual Noise & Opt-In Motion (Modern Web Guidance):**
+   - Replaced 30+ bordered pill chips in `Skills` with scannable dot-separated typographic lists grouped by evidence and domain.
+   - Replaced the global `animation-duration: 0.01ms` reduced-motion reset with opt-in spatial transforms and reveals scoped inside `@media (prefers-reduced-motion: no-preference)`, keeping subtle non-spatial state feedback (`color`, `border-color`) intact while respecting `prefers-reduced-motion: reduce`.

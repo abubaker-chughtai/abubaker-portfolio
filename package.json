@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-og.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/generate-resume-html.mjs && node scripts/generate-og.mjs && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "lint": "oxlint",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "@vitejs/plugin-react": "^5.0.2",
     "chrome-launcher": "^1.2.0",
     "lighthouse": "^13.0.0",
+    "oxlint": "^1.98.0",
     "sharp": "^0.34.0",
     "tailwindcss": "^4.1.13",
     "vite": "^7.1.5"

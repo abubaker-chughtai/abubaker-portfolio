@@ -1,10 +1,11 @@
 import { ArrowDownRight, Download, Mail } from "lucide-react";
+import { metrics } from "../data/metrics.js";
 import { profile } from "../data/profile.js";
 import { useRouter } from "../utils/router.js";
 
-const PROOF_CHIPS = [
-  "3 shipped products",
-  "Co-founder of 2 companies",
+const PROOF_ITEMS = [
+  `${metrics.buildcalcs.calculators} calculators live on BuildCalcs`,
+  "Co-founder of SchoolOS AI & SkyBizz",
 ];
 
 export default function Hero() {
@@ -17,13 +18,13 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" className="py-6 sm:py-11 lg:py-13">
+    <section id="top" className="py-5 sm:py-8 lg:py-10">
       <div className="nb-container">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.36fr_0.64fr] lg:gap-12">
+        <div className="grid items-center gap-7 lg:grid-cols-[1.38fr_0.62fr] lg:gap-12">
           <div className="min-w-0">
-            {/* Availability chip + compact mobile portrait */}
+            {/* Inline availability status + compact mobile portrait */}
             <div className="flex items-center justify-between gap-3">
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[0.875rem] leading-snug text-[var(--text-secondary)]">
+              <p className="inline-flex items-center gap-2 text-[0.875rem] leading-snug text-[var(--text-secondary)]">
                 <span
                   data-testid="availability-dot"
                   className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--status-available)]"
@@ -34,42 +35,34 @@ export default function Hero() {
 
               <img
                 src={profile.photoUrl}
-                alt={`${profile.name}, full-stack developer in Lahore`}
+                alt={`${profile.name}, full-stack engineer and product builder in Lahore`}
                 width="1024"
                 height="1024"
                 fetchPriority="high"
                 decoding="async"
-                className="h-12 w-12 shrink-0 rounded-full border border-[var(--border-strong)] object-cover object-[center_12%] lg:hidden"
+                className="h-11 w-11 shrink-0 rounded-full border border-[var(--border-strong)] object-cover object-[center_12%] lg:hidden"
               />
             </div>
 
-            {/* Name above headline + Stronger Hero Hook */}
-            <p className="mt-4 font-editorial text-[1.25rem] font-medium tracking-[-0.015em] text-[var(--text-secondary)] sm:mt-5 sm:text-[1.375rem]">
-              {profile.name}
-            </p>
+            {/* Identity lockup + Approved Hero Headline */}
+            <div className="mt-3.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:mt-4">
+              <span className="font-editorial text-[1.25rem] font-medium tracking-[-0.015em] text-[var(--text-ink)] sm:text-[1.375rem]">
+                {profile.name}
+              </span>
+              <span className="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">
+                /
+              </span>
+              <span className="nb-mono text-[var(--text-muted)]">
+                {metrics.positioning.roleTitle}
+              </span>
+            </div>
 
-            <h1 className="mt-1.5 max-w-[22ch] text-[length:var(--text-h1)] leading-[1.08] tracking-[-0.026em]">
-              I build software that office staff trust without reading a manual.
+            <h1 className="mt-1.5 max-w-[20ch] text-[length:var(--text-h1)] leading-[1.06] tracking-[-0.028em]">
+              {metrics.positioning.heroHeadline}
             </h1>
 
-            <p className="mt-3 max-w-[60ch] text-[1rem] leading-[1.58] text-[var(--text-secondary)] sm:mt-4 sm:text-[1.0625rem]">
-              Co-founder of{" "}
-              <a
-                href="/work/schoolos-ai/"
-                onClick={(e) => handleNav(e, "/work/schoolos-ai/")}
-                className="nb-link font-medium"
-              >
-                SchoolOS AI
-              </a>{" "}
-              and{" "}
-              <a
-                href="/work/skybizz/"
-                onClick={(e) => handleNav(e, "/work/skybizz/")}
-                className="nb-link font-medium"
-              >
-                SkyBizz Technologies
-              </a>
-              . Creator of{" "}
+            <p className="mt-3 max-w-[58ch] text-[1rem] leading-[1.58] text-[var(--text-secondary)] sm:mt-3.5 sm:text-[1.0625rem]">
+              Full-stack engineer and product builder in Lahore. Creator of{" "}
               <a
                 href="/work/buildcalcs/"
                 onClick={(e) => handleNav(e, "/work/buildcalcs/")}
@@ -77,36 +70,60 @@ export default function Hero() {
               >
                 BuildCalcs
               </a>
-              . Full-stack developer and BS Software Engineering student at UMT Lahore.
+              , Co-Founder &amp; Technical Lead at{" "}
+              <a
+                href="/work/schoolos-ai/"
+                onClick={(e) => handleNav(e, "/work/schoolos-ai/")}
+                className="nb-link font-medium"
+              >
+                SchoolOS AI
+              </a>
+              , and Co-Founder &amp; Product Lead at{" "}
+              <a
+                href="/work/skybizz/"
+                onClick={(e) => handleNav(e, "/work/skybizz/")}
+                className="nb-link font-medium"
+              >
+                SkyBizz Technologies
+              </a>
+              .
             </p>
 
-            {/* Proof chips */}
+            {/* Inline Proof Strip (clean hairline rule, zero pill clutter) */}
             <ul
               aria-label="Key milestones"
-              className="mt-4 flex list-none flex-wrap gap-2 p-0 sm:mt-5"
+              className="mt-4 flex list-none flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-[var(--border-hairline)] py-2.5 p-0 sm:mt-4.5"
             >
-              {PROOF_CHIPS.map((chip) => (
+              {PROOF_ITEMS.map((item, idx) => (
                 <li
-                  key={chip}
-                  className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-secondary)]"
+                  key={item}
+                  className="nb-mono flex items-center gap-4 text-[var(--text-secondary)]"
                 >
-                  {chip}
+                  {idx > 0 ? (
+                    <span className="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">
+                      ·
+                    </span>
+                  ) : null}
+                  <span>{item}</span>
                 </li>
               ))}
-              <li className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-muted)] lg:hidden">
-                Lahore, PK · BSSE · UMT
+              <li className="nb-mono flex items-center gap-4 text-[var(--text-muted)] lg:hidden">
+                <span className="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">
+                  ·
+                </span>
+                <span>Lahore, PK · BSSE · UMT</span>
               </li>
             </ul>
 
-            {/* Primary & Secondary Actions + Resume download */}
-            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
+            {/* Unmistakable Primary & Secondary CTAs + Resume */}
+            <div className="mt-4.5 flex flex-wrap items-center gap-3 sm:mt-5">
               <a
                 href="#work"
                 onClick={(e) => handleNav(e, "/#work")}
                 className="nb-btn-primary"
               >
                 <span>See my work</span>
-                <ArrowDownRight size={17} aria-hidden="true" />
+                <ArrowDownRight size={17} className="nb-arrow-shift" aria-hidden="true" />
               </a>
 
               <a
@@ -129,9 +146,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Editorial Portrait Card (Desktop) */}
+          {/* Editorial Portrait Plate (Desktop) */}
           <figure className="m-0 hidden justify-self-end lg:block">
-            <div className="nb-surface w-[16.5rem] rounded-md p-2.5 xl:w-[17.5rem]">
+            <div className="nb-surface w-[15.75rem] rounded-md p-2.5 shadow-[var(--shadow-frame)] xl:w-[16.75rem]">
               <img
                 src={profile.photoUrl}
                 alt={`Portrait of ${profile.name}`}
@@ -139,7 +156,7 @@ export default function Hero() {
                 height="1024"
                 fetchPriority="high"
                 decoding="async"
-                className="aspect-[4/4.6] w-full rounded-sm object-cover object-[center_12%]"
+                className="aspect-[4/4.4] w-full rounded-sm border border-[var(--border-hairline)] object-cover object-[center_12%]"
               />
               <figcaption className="nb-mono mt-2.5 flex items-center justify-between border-t border-[var(--border-hairline)] pt-2 text-[var(--text-muted)]">
                 <span>Lahore, PK</span>

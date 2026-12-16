@@ -27,7 +27,7 @@ export default function NotesPreview() {
         <div className="grid gap-5 md:grid-cols-2">
           {notes.map((note) => (
             <Reveal key={note.slug}>
-              <article className="nb-surface flex h-full flex-col justify-between rounded-md p-5 sm:p-6">
+              <article className="nb-card flex h-full flex-col justify-between rounded-md p-5 sm:p-6">
                 <div>
                   <div className="nb-mono flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)]">
                     <span>
@@ -58,7 +58,7 @@ export default function NotesPreview() {
                     className="nb-link inline-flex min-h-[2.75rem] items-center gap-1.5 text-[0.9375rem] font-medium"
                   >
                     <span>Read note</span>
-                    <ArrowRight size={15} aria-hidden="true" />
+                    <ArrowRight size={15} className="nb-arrow-shift" aria-hidden="true" />
                   </a>
                   <span className="nb-mono text-[var(--text-muted)]">{note.readTime}</span>
                 </div>
@@ -74,7 +74,7 @@ export default function NotesPreview() {
             className="nb-link inline-flex min-h-[2.75rem] items-center gap-1.5 text-[0.9375rem]"
           >
             <span>All engineering notes</span>
-            <ArrowRight size={15} aria-hidden="true" />
+            <ArrowRight size={15} className="nb-arrow-shift" aria-hidden="true" />
           </a>
         </Reveal>
       </div>

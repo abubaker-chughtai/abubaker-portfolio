@@ -1,11 +1,14 @@
+import { metrics } from "../data/metrics.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
+const bc = metrics.buildcalcs;
+
 const NOW_ITEMS = [
-  "Leading technical architecture, security, and release readiness for SchoolOS AI in Lahore.",
-  "Leading product for SkyBizz Desktop (on sale and in use with multiple businesses) and SkyBizz Cloud (in active development).",
-  "Maintaining BuildCalcs (48 free calculators at buildcalcs.app) and the open-source buildcalcs npm package.",
-  "Studying BS Software Engineering at the University of Management and Technology (UMT), Lahore.",
+  `Maintaining BuildCalcs (${bc.calculators} free calculators and ${bc.guides} guides at buildcalcs.app) and the standalone buildcalcs npm package.`,
+  "Leading technical architecture, PostgreSQL RLS safeguards, and pilot readiness for SchoolOS AI in Lahore.",
+  "Leading product for SkyBizz Desktop (commercial Windows ERP in use with multiple businesses) and SkyBizz Cloud (in active development).",
+  "Completing BS Software Engineering at the University of Management and Technology (UMT), Lahore.",
 ];
 
 export default function About() {
@@ -23,7 +26,7 @@ export default function About() {
           <Reveal>
             <div className="max-w-[63ch] space-y-4 text-[1rem] leading-[1.68] text-[var(--text-secondary)]">
               <p className="text-[var(--text-ink)]">
-                I’m a BS Software Engineering student at the University of Management and Technology (UMT) in Lahore and a full-stack developer focused on practical software people rely on every day. I co-founded SchoolOS AI and lead its technical work (architecture, build, testing, and deployment), and I co-founded SkyBizz Technologies with{" "}
+                I’m a full-stack engineer and product builder in Lahore focused on reliable software for real-world workflows. I built BuildCalcs ({bc.calculators} free DIY material calculators and {bc.guides} guides for US homeowners), co-founded SchoolOS AI where I lead technical architecture, testing, and deployment ahead of its first school pilot, and co-founded SkyBizz Technologies with{" "}
                 <a
                   href="https://aazibshahbaz.me"
                   target="_blank"
@@ -32,19 +35,19 @@ export default function About() {
                 >
                   Muhammad Aazib Shahbaz
                 </a>
-                , where I lead product across SkyBizz Desktop and SkyBizz Cloud. I also built BuildCalcs for US homeowners.
+                , where I lead product across SkyBizz Desktop and SkyBizz Cloud. Alongside this work, I am completing a BS in Software Engineering at UMT Lahore.
               </p>
               <p>
                 Before writing multi-tenant schemas or designing ERP workflows, I spent years inside real operations—coordinating BISE Lahore affiliations and 9th/10th grade admissions across four partner schools, managing academy accounts at Unique Science Academy, and supporting customers for Pakistan LawBot.
               </p>
               <p>
-                Sitting beside school accountants, trading counter staff, and support callers taught me a simple habit: software only works when office staff can trust the numbers on the screen without reading a manual. That is why I obsess over clear workflows, PostgreSQL data integrity, automated tests, and fast load times.
+                Sitting beside school accountants, trading counter staff, and support callers taught me a practical habit: software succeeds when staff can rely on the workflow and the numbers on screen without guesswork. That is why I prioritize clear domain terminology, PostgreSQL data integrity, automated tests, and fast load times.
               </p>
             </div>
           </Reveal>
 
           <Reveal>
-            <aside aria-labelledby="now-heading" className="nb-surface rounded-md p-5 sm:p-6">
+            <aside aria-labelledby="now-heading" className="nb-card rounded-md border-l-2 border-l-[var(--accent)] p-5 sm:p-6">
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
                 <h3 id="now-heading" className="font-editorial text-[1.25rem] font-medium">
                   Now

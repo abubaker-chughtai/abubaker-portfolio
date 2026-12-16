@@ -1,13 +1,14 @@
+import { metrics } from "./metrics.js";
+
 export const profile = {
   name: "Abubaker Chughtai",
   firstName: "Abubaker",
   lastName: "Chughtai",
-  title: "Full-Stack Developer · BS Software Engineering @ UMT Lahore",
+  title: metrics.positioning.roleTitle,
   tagline: "Next.js · TypeScript · Supabase · PostgreSQL",
-  pitch:
-    "I build software that office staff trust without reading a manual.",
+  pitch: metrics.positioning.heroHeadline,
   subline:
-    "Co-founder of SchoolOS AI and SkyBizz Technologies. Creator of BuildCalcs. Full-stack developer and BS Software Engineering student at UMT Lahore.",
+    "Full-stack engineer and product builder in Lahore. Creator of BuildCalcs, Co-Founder & Technical Lead at SchoolOS AI, and Co-Founder & Product Lead at SkyBizz Technologies.",
   location: "Lahore, Punjab, Pakistan",
   phone: "0323 1011927",
   phoneHref: "tel:+923231011927",
@@ -21,16 +22,16 @@ export const profile = {
   siteUrl: "https://abubakerchughtai.me/",
   photoUrl: `${import.meta.env.BASE_URL}abubaker-profile.webp`,
   resumeUrl: `${import.meta.env.BASE_URL}Abubaker-Chughtai-Resume.pdf`,
-  bio: "I’m a Software Engineering student at the University of Management and Technology (UMT), Lahore, and a full-stack developer who ships real products. I co-founded SchoolOS AI, a school management platform for private schools in Pakistan, where I lead the technical work (architecture, build, testing, and deployment), and I co-founded SkyBizz Technologies with Muhammad Aazib Shahbaz, where I lead product across SkyBizz Desktop and SkyBizz Cloud. I also built BuildCalcs, a free set of 48 home-improvement calculators and 41 how-to guides for US homeowners. My work covers Next.js, TypeScript, Supabase and PostgreSQL, automated testing, product workflows, technical SEO and AI features.",
+  bio: `I’m a full-stack engineer and product builder in Lahore focused on reliable software for practical business and DIY workflows. I created BuildCalcs, a live public platform of ${metrics.buildcalcs.calculators} free home-improvement calculators and ${metrics.buildcalcs.guides} guides; I co-founded SchoolOS AI, where I lead technical architecture, testing, and deployment ahead of its first school pilot; and I co-founded SkyBizz Technologies with Muhammad Aazib Shahbaz, where I lead product across SkyBizz Desktop and SkyBizz Cloud. Alongside shipping software, I am completing a BS in Software Engineering at the University of Management and Technology (UMT), Lahore.`,
   focus: [
-    "Full-stack products with Next.js, TypeScript and Supabase",
-    "ERP workflow & product design grounded in real business operations",
-    "Tested, fast and accessible web apps",
+    "Reliable full-stack products with Next.js, TypeScript, Supabase, and PostgreSQL",
+    "SaaS architecture and ERP workflow design grounded in real business operations",
+    "Automated testing, accessibility, and fast static/edge web delivery",
   ],
 };
 
 export const stats = [
-  { value: "03", label: "Shipped products" },
+  { value: String(metrics.buildcalcs.calculators), label: "Live calculators on BuildCalcs" },
   { value: "02", label: "Companies co-founded" },
-  { value: "2024", label: "BSSE journey began" },
+  { value: metrics.buildcalcs.unitTestsFormatted, label: "Automated unit tests on BuildCalcs" },
 ];

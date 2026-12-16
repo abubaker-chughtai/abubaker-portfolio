@@ -1,0 +1,45 @@
+{
+  "verifiedDate": "2026-12-16",
+  "verifiedDateLabel": "Dec 16, 2026",
+  "positioning": {
+    "roleTitle": "Full-Stack Engineer & Product Builder",
+    "heroHeadline": "I build reliable software for real-world workflows."
+  },
+  "buildcalcs": {
+    "calculators": 48,
+    "guides": 45,
+    "categoryHubs": 9,
+    "staticPages": 177,
+    "unitTests": 1151,
+    "unitTestsFormatted": "1,151",
+    "unitTestFiles": 85,
+    "e2eTests": 151,
+    "axeViolations": 0,
+    "lighthouseMobilePerfRange": "96–99",
+    "lighthouseMobileOtherScore": 100,
+    "lighthouseAuditDate": "Dec 12, 2026",
+    "lighthouseTestedRoutes": 6,
+    "formulaAuditDate": "Dec 12, 2026",
+    "gscIndexedUrls": 118,
+    "gscSitemapUrls": 123,
+    "gscAuditDate": "Dec 16, 2026",
+    "gscSitemapReadDate": "Dec 15, 2026",
+    "role": "Creator & Full-Stack Developer",
+    "status": "Live public product"
+  },
+  "buildcalcsNpm": {
+    "packageName": "buildcalcs",
+    "version": "0.1.1",
+    "estimatorCount": 8,
+    "role": "Author & Maintainer",
+    "status": "Published on npm (v0.1.1)"
+  },
+  "schoolos": {
+    "role": "Co-Founder & Technical Lead",
+    "status": "Pilot in preparation"
+  },
+  "skybizz": {
+    "role": "Co-Founder & Product Lead",
+    "status": "Desktop commercial · Cloud in development"
+  }
+}
