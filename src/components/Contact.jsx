@@ -7,6 +7,7 @@ import SectionHeader from "./SectionHeader.jsx";
 const TOPICS = [
   "Hiring / internship",
   "Freelance project",
+  "Business partnership",
   "BuildCalcs",
   "SchoolOS AI",
   "SkyBizz",
@@ -16,6 +17,7 @@ const TOPICS = [
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MESSAGE_LENGTH = 20;
 const MIN_FORM_TIME_MS = 800;
+const DUPLICATE_COOLDOWN_MS = 30000;
 
 function getAccessKey() {
   const raw = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "").trim();
@@ -47,6 +49,8 @@ export default function Contact({
 }) {
   const uid = useId();
   const mountedAtRef = useRef(0);
+  const submittingRef = useRef(false);
+  const lastSubmittedRef = useRef({ signature: "", at: 0 });
   const nameRef = useRef(null);
   const emailRef = useRef(null);
   const topicRef = useRef(null);
@@ -85,7 +89,7 @@ export default function Contact({
   const handleChange = (field) => (e) => {
     const val = field === "botcheck" ? e.target.checked : e.target.value;
     setValues((prev) => ({ ...prev, [field]: val }));
-    if (status === "error" || status === "too_fast") {
+    if (status === "error" || status === "too_fast" || status === "duplicate") {
       setStatus("idle");
     }
   };
@@ -130,6 +134,26 @@ export default function Contact({
       return;
     }
 
+    const signature = [
+      values.name.trim().toLowerCase(),
+      values.email.trim().toLowerCase(),
+      values.topic,
+      values.message.trim(),
+    ].join("|");
+
+    if (submittingRef.current) {
+      return;
+    }
+
+    if (
+      lastSubmittedRef.current.signature === signature &&
+      Date.now() - lastSubmittedRef.current.at < DUPLICATE_COOLDOWN_MS
+    ) {
+      setStatus("duplicate");
+      return;
+    }
+
+    submittingRef.current = true;
     setStatus("sending");
 
     try {
@@ -153,6 +177,7 @@ export default function Contact({
 
       const result = await response.json().catch(() => null);
       if (response.ok && result && result.success) {
+        lastSubmittedRef.current = { signature, at: Date.now() };
         setStatus("success");
         setValues({
           name: "",
@@ -168,6 +193,8 @@ export default function Contact({
       }
     } catch {
       setStatus("error");
+    } finally {
+      submittingRef.current = false;
     }
   };
 
@@ -357,6 +384,16 @@ export default function Contact({
                     {profile.email}
                   </a>
                   .
+                </div>
+              ) : null}
+
+              {status === "duplicate" ? (
+                <div
+                  role="status"
+                  data-testid="contact-duplicate"
+                  className="mb-5 rounded border border-[var(--border-strong)] bg-[var(--bg-paper)] p-3.5 text-[0.9375rem] text-[var(--text-ink)]"
+                >
+                  This message was just submitted. Update your note before sending another copy.
                 </div>
               ) : null}
 

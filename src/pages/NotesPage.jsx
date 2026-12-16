@@ -37,7 +37,7 @@ export default function NotesPage() {
             {notes.map((note) => (
               <article
                 key={note.slug}
-                className="nb-surface flex flex-col justify-between rounded-md p-6 sm:p-7"
+                className="nb-card flex flex-col justify-between rounded-md p-6 sm:p-7"
               >
                 <div>
                   <div className="nb-mono flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)]">
@@ -69,7 +69,7 @@ export default function NotesPage() {
                     className="nb-btn-primary !text-[0.9375rem]"
                   >
                     <span>Read note</span>
-                    <ArrowRight size={16} aria-hidden="true" />
+                    <ArrowRight size={16} className="nb-arrow-shift" aria-hidden="true" />
                   </a>
 
                   <a

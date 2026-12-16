@@ -126,6 +126,9 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     expect(bcHtml).toContain(`${BC.e2eTests}`);
     expect(bcHtml).not.toContain("1,116");
     expect(bcHtml).toContain("buildcalcs-diagram-desktop");
+    expect(bcHtml).toContain('"@type":"BreadcrumbList"');
+    expect(bcHtml).toContain('"@type":"SoftwareSourceCode"');
+    expect(bcHtml).toContain("https://github.com/abubaker-chughtai/buildcalcs-js");
 
     const resumeHtml = await (await request.get("/resume.html")).text();
     expect(resumeHtml).toContain(POS.roleTitle.replace(/&/g, "&amp;"));
@@ -158,8 +161,11 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     expect(sbHtml).toContain("no shared production infrastructure");
     expect(sbHtml).toContain("https://aazibshahbaz.me/work/skybizz-desktop");
     expect(sbHtml).toContain("https://aazibshahbaz.me/work/skybizz-cloud");
+    expect(sbHtml).toContain('"@type":"BreadcrumbList"');
+    expect(sbHtml).toContain('href="/images/work/skybizz-desktop-dashboard.avif"');
 
     const notesHtml = await (await request.get("/notes/")).text();
+    expect(notesHtml).toContain('"@type":"BreadcrumbList"');
     expect(notesHtml).toContain("How 1,100+ Tests Keep 48 Calculators Honest");
     expect(notesHtml).toContain("Keeping Every School");
     expect(notesHtml).toContain("/notes/how-tests-keep-48-calculators-honest/");
@@ -171,6 +177,7 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     ]) {
       const aHtml = await (await request.get(articleRoute)).text();
       expect(aHtml).toContain('"@type":"Article"');
+      expect(aHtml).toContain('"@type":"BreadcrumbList"');
       expect(aHtml).toContain('"datePublished":"2026-12-14"');
       expect(aHtml).toContain("Back to notes");
     }
@@ -481,7 +488,9 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await expect(page.getByText(/at least 20 characters/i)).toBeVisible();
 
     let capturedPayload = null;
+    let submitCount = 0;
     await page.route("https://api.web3forms.com/submit", async (route) => {
+      submitCount += 1;
       capturedPayload = JSON.parse(route.request().postData() || "{}");
       await route.fulfill({
         status: 200,
@@ -498,6 +507,19 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await expect(page.getByTestId("contact-success")).toBeVisible();
     expect(capturedPayload.subject).toContain("SkyBizz");
     expect(capturedPayload.subject).toContain("Sara Ahmed");
+    expect(submitCount).toBe(1);
+
+    // Identical rapid resubmission should be blocked locally without another fetch
+    await page.getByLabel("Name", { exact: true }).fill("Sara Ahmed");
+    await page.getByLabel("Email", { exact: true }).fill("sara@example.com");
+    await page.getByLabel("Topic", { exact: true }).selectOption("SkyBizz");
+    await page
+      .getByLabel("Message", { exact: true })
+      .fill("Hello Abubaker, we would like a demo of SkyBizz Desktop for our distribution office.");
+    await page.getByRole("button", { name: /Send message/i }).click();
+
+    await expect(page.getByTestId("contact-duplicate")).toBeVisible();
+    expect(submitCount).toBe(1);
 
     await page.unroute("https://api.web3forms.com/submit");
     await page.route("https://api.web3forms.com/submit", async (route) => {

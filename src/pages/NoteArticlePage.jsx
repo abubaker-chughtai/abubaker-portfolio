@@ -82,7 +82,7 @@ export default function NoteArticlePage({ slug }) {
             ))}
 
             <footer className="border-t border-[var(--border-hairline)] pt-8">
-              <div className="nb-surface flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
+              <div className="nb-card flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
                   <p className="nb-mono text-[var(--text-muted)]">Related case study</p>
                   <p className="mt-1 font-editorial text-[1.2rem] text-[var(--text-ink)]">
@@ -95,7 +95,7 @@ export default function NoteArticlePage({ slug }) {
                   className="nb-btn-secondary shrink-0"
                 >
                   <span>{note.relatedStudy.label}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <ArrowRight size={16} className="nb-arrow-shift" aria-hidden="true" />
                 </a>
               </div>
 
