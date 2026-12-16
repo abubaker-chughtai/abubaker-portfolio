@@ -79,3 +79,13 @@ Tracking checklist for the "Engineer's Notebook" redesign of [abubakerchughtai.m
   - `npm run test:e2e`: **32/32 passed** (8 widths `320–1920px`, `axe-core` `0` violations across all 9 routes in light & dark modes + open Command Menu + open ImageLightBox, collapsible mobile TOC, SkyBizz separate-codebases SVG, and 1-page A4 `resume.html` print check)
   - Fresh Lighthouse 13 (`node .cache/scripts/run-phase3-lighthouse.mjs`) across `/`, `/work/buildcalcs/`, `/work/schoolos-ai/`, and `/work/skybizz/`: **100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO, 0 CLS** on both Mobile (`LCP 0.76s–0.77s`, `TBT 28ms–46ms`) and Desktop (`LCP 0.21s–0.50s`, `TBT 0ms`)
   - Captured and visually inspected Phase 3 light & dark screenshots (`docs/screenshots/phase3-*.png`, `.cache/screenshots/phase3-dark/`) at `375px` and `1366px`
+- [x] Recorded local Git checkpoint commit `fd1bc41` (`fd1bc41aebd4e182360dff91d07eeb4cf4e05e1e`, message: `feat: complete portfolio phase 3 proof-first flagship case studies`) excluding local QA screenshots
+
+## Phase 4 — Interactive Product Demonstrations (2026-12-17)
+- [x] Created pure BuildCalcs formula module `src/utils/slabDemoFormula.js` verified against `D:\Projects\Tool Website\src\lib\formulas\concrete-slab.ts` (`20×10 ft @ 4 in @ 10% waste` = `2.72 cu yd`, `123 × 80 lb` bags; `10×10 ft @ 4 in @ 0% waste` = `1.23 cu yd`, `56 × 80 lb` bags) + built `tests/slabDemoFormula.test.mjs` (`"test:unit"` in `package.json`) with **5/5** passing unit tests
+- [x] Built `src/components/ConcreteSlabDemo.jsx` (imperial/metric toggle, presets, inline boundary validation, live polite tabular readout, link to `buildcalcs.app`), `src/components/SkyBizzWorkflowDemo.jsx` (4-step synthetic-data GRN→Weighted Cost→Sale→Khata stepper with Cash vs Approved Credit toggle), and `src/components/SchoolOSWorkflowDemo.jsx` (5-role PostgreSQL RLS & permitted workspace boundary explorer with zero simulated AI output or live student records), wired cleanly into `CaseStudyPage.jsx`
+- [x] Verified full quality gates after final edits:
+  - `npm run test:unit`: **5/5 passed**
+  - `npx oxlint --deny-warnings`: `0 warnings, 0 errors` (42 files, 104 rules)
+  - `npm run build`: succeeded (`vite v7.3.6`, `1704` modules; `dist/assets/index-DkG_h6FD.js` = `380.66 kB` / `108.15 kB` gzip; `dist/assets/index-iViC1Hd_.css` = `40.36 kB` / `8.15 kB` gzip)
+  - `npm run test:e2e`: **33/33 passed** (`39.7s`) including interactive demo behavior, input validation, `axe-core` `0` violations across all 9 routes in light & dark themes, and `0` horizontal overflow across 320–1920px

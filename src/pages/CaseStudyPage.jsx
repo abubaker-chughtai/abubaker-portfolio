@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Mail, Maximize2 } from "lucide-react";
 import ArchitectureDiagram from "../components/ArchitectureDiagram.jsx";
+import ConcreteSlabDemo from "../components/ConcreteSlabDemo.jsx";
 import Contact from "../components/Contact.jsx";
 import ImageLightbox from "../components/ImageLightbox.jsx";
+import SchoolOSWorkflowDemo from "../components/SchoolOSWorkflowDemo.jsx";
+import SkyBizzWorkflowDemo from "../components/SkyBizzWorkflowDemo.jsx";
 import { caseStudies, caseStudyList } from "../data/caseStudies.js";
 import { metrics } from "../data/metrics.js";
 import { useRouter } from "../utils/router.js";
@@ -526,41 +529,14 @@ export default function CaseStudyPage({ slug }) {
                 </div>
               ) : null}
 
-              {/* SkyBizz Illustrative Sample Workflow */}
-              {study.sampleWalkthrough ? (
-                <div id="walkthrough" className="nb-card mt-6 rounded-md p-5 sm:p-6">
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-                    <span className="nb-mono text-[var(--text-ink)]">
-                      Purchase (GRN) → Stock updated at weighted cost → Sale (Bill) → Khata balance
-                    </span>
-                    <span className="nb-mono rounded border border-[var(--border-strong)] bg-[var(--bg-paper)] px-2.5 py-0.5 text-[var(--text-ink)]">
-                      Sample data
-                    </span>
-                  </div>
+              {/* BuildCalcs Interactive Slab Demo */}
+              {study.slug === "buildcalcs" ? <ConcreteSlabDemo /> : null}
 
-                  <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
-                    {study.sampleWalkthrough.map((item) => (
-                      <li
-                        key={item.step}
-                        className="flex min-w-0 flex-col justify-between rounded border border-[var(--border-hairline)] bg-[var(--bg-paper)] p-4"
-                      >
-                        <div>
-                          <p className="nb-mono text-[var(--accent)]">{item.step}</p>
-                          <h3 className="mt-1.5 text-[1.0625rem] font-medium text-[var(--text-ink)]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
-                            {item.detail}
-                          </p>
-                        </div>
-                        <p className="nb-mono mt-3 border-t border-[var(--border-hairline)] pt-2 text-[var(--text-muted)]">
-                          {item.sampleNote}
-                        </p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : null}
+              {/* SchoolOS AI Explanatory Role & RLS Boundary Model */}
+              {study.slug === "schoolos-ai" ? <SchoolOSWorkflowDemo /> : null}
+
+              {/* SkyBizz Interactive Synthetic-Data Workflow */}
+              {study.slug === "skybizz" ? <SkyBizzWorkflowDemo /> : null}
             </section>
 
             {/* 4. Problem & User Context */}

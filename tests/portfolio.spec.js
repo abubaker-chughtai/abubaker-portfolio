@@ -519,6 +519,54 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await expect(page.getByTestId("contact-error")).toBeVisible();
   });
 
+  test("Interactive product demonstrations behave accurately, validate inputs, and stay accessible", async ({
+    page,
+  }) => {
+    // 1. BuildCalcs Concrete Slab interactive demo
+    await page.goto("/work/buildcalcs/", { waitUntil: "networkidle" });
+    await expect(page.locator("html.js-ready")).toBeAttached();
+    const slabOutput = page.getByTestId("slab-demo-output");
+    await expect(slabOutput).toContainText("2.72 cu yd");
+    await expect(slabOutput).toContainText("123 bags");
+    await expect(slabOutput).toContainText("163 bags");
+
+    await page.getByRole("button", { name: "10 × 10 ft Pad" }).click();
+    await expect(slabOutput).toContainText("1.23 cu yd");
+    await expect(slabOutput).toContainText("56 bags");
+
+    await page.getByRole("button", { name: "Meters / cm" }).click();
+    await expect(page.getByLabel("Length (m)")).toBeVisible();
+    await page.getByLabel("Length (m)").fill("0");
+    await expect(page.getByRole("alert")).toContainText("Enter a length between");
+
+    // 2. SkyBizz interactive synthetic-data workflow stepper
+    await page.goto("/work/skybizz/", { waitUntil: "networkidle" });
+    await expect(page.locator("html.js-ready")).toBeAttached();
+    const sbDemo = page.getByTestId("skybizz-workflow-demo");
+    await expect(sbDemo).toContainText("Synthetic Sample Data Only");
+    const sbState = page.getByTestId("skybizz-demo-state");
+    await expect(sbState).toContainText("10 -> 20 cartons");
+
+    await sbDemo.getByRole("button", { name: /Next step/i }).click();
+    await expect(sbState).toContainText("Rs. 1,100 / carton");
+    await sbDemo.getByRole("button", { name: /Next step/i }).click();
+    await sbDemo.getByRole("button", { name: /Next step/i }).click();
+    await expect(sbState).toContainText("Rs. 11,500 (+Rs. 7,500)");
+
+    await sbDemo.getByRole("button", { name: "Cash Sale" }).click();
+    await expect(sbState).toContainText("Rs. 4,000 (Settled in cash)");
+
+    // 3. SchoolOS AI explanatory RLS boundary explorer
+    await page.goto("/work/schoolos-ai/", { waitUntil: "networkidle" });
+    await expect(page.locator("html.js-ready")).toBeAttached();
+    const soDemo = page.getByTestId("schoolos-workflow-demo");
+    await expect(soDemo).toContainText("No live school data");
+    await soDemo.getByRole("button", { name: "Accountant" }).click();
+    await expect(page.getByTestId("schoolos-demo-output")).toContainText("PKR fee challans");
+    await soDemo.getByRole("button", { name: "Parent" }).click();
+    await expect(page.getByTestId("schoolos-demo-output")).toContainText("guardian_student link");
+  });
+
   test("Flagship case studies render collapsible mobile TOC, SkyBizz architecture diagram, and accessible image lightbox", async ({
     page,
   }) => {
