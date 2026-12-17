@@ -176,3 +176,11 @@ Building on the Engineer's Notebook foundation, Phase 2 refines hierarchy, produ
    - Expanded `Hero.jsx` desktop portrait to `w-[20rem] xl:w-[22rem] 2xl:w-[23rem]` (`320px–368px` wide, `352px` at `1366px`) paired with a 3-column hairline milestone ledger (`48`, `1,164`, `2`) and unmistakable Oxblood primary CTAs while fitting cleanly above the fold (`1366×768`, `1280×800`, and `375×812`).
    - Removed nested card boxes, macOS traffic-light chrome bars, and drop shadows across `Projects.jsx`, `NotesPreview.jsx`, `Skills.jsx`, `Education.jsx`, and `CaseStudyPage.jsx` in favor of open hairline-ruled spreads and calm linen product mats (`--bg-stage`).
    - Synchronized `scripts/resume.template.html`, `scripts/generate_resume.py`, `public/Abubaker-Chughtai-Resume.pdf` (1 exact A4 page), and clipped Oxblood-spined `public/og/*.png` assets.
+
+---
+
+## 11. Warm Charcoal & Ivory Monochromatic Refinement (2026-12-17)
+
+- Replaced all burgundy (`#70343B` / `#5A282E`) and dark pink (`#D98A93` / `#E5A2AA`) accents across `src/index.css`, `public/favicon.svg`, `scripts/resume.template.html`, `scripts/generate_resume.py`, `scripts/generate-og.mjs`, regenerated `public/og/*.png`, `public/resume.html`, and `public/Abubaker-Chughtai-Resume.pdf`.
+- **Light Theme:** Warm Charcoal `#24211E` accent and primary CTA fill (`14.21:1` on Ivory `#F5F1E8`, `15.24:1` on Vellum `#FCF9F3`) paired with `#FCF9F3` Ivory button text, `#4B453E` / `#3B3631` hover states, `#7E7062` link underline resting state, `#C8B8A6` neutral dividers, and preserved `#15803D` availability indicator dot.
+- **Dark Theme:** Warm Ivory `#F3EDE2` accent and primary CTA fill (`15.74:1` on Espresso `#171412`, `14.52:1` on Surface `#201C19`) paired with `#171412` Charcoal button text, `#D6CCBD` / `#E3DACB` hover states, and preserved `#22C55E` availability indicator dot.

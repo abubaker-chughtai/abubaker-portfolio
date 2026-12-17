@@ -80,8 +80,8 @@
         --text-muted: #5E564E;
         --border-hairline: rgba(126, 112, 98, 0.28);
         --border-strong: #7E7062;
-        --accent: #70343B;
-        --btn-primary-bg: #70343B;
+        --accent: #24211E;
+        --btn-primary-bg: #24211E;
         --btn-primary-text: #FCF9F3;
       }
 
@@ -95,8 +95,8 @@
         --text-muted: #A89C8F;
         --border-hairline: rgba(200, 184, 166, 0.20);
         --border-strong: #8E7F70;
-        --accent: #D98A93;
-        --btn-primary-bg: #D98A93;
+        --accent: #F3EDE2;
+        --btn-primary-bg: #F3EDE2;
         --btn-primary-text: #171412;
       }
 
@@ -122,10 +122,13 @@
       a {
         color: var(--text-ink);
         text-decoration: underline;
-        text-decoration-color: var(--accent);
+        text-decoration-color: var(--border-strong);
         text-underline-offset: 0.2em;
       }
-      a:hover { color: var(--accent); }
+      a:hover {
+        color: var(--text-secondary);
+        text-decoration-color: var(--accent);
+      }
 
       .toolbar {
         max-width: 840px;
@@ -285,7 +288,7 @@
           --text-secondary: #544D46;
           --text-muted: #5E564E;
           --border-hairline: #C8B8A6;
-          --accent: #70343B;
+          --accent: #24211E;
         }
         body {
           background: #FFFFFF;

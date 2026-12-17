@@ -50,13 +50,13 @@
 }
 
 /* ==========================================================================
-   Design Tokens — Ivory & Oxblood Editorial System
+   Design Tokens — Warm Charcoal & Ivory Monochromatic System
    ========================================================================== */
 :root,
 html[data-theme="light"] {
   color-scheme: light dark;
 
-  /* Surface & Ink Tokens (Ivory & Oxblood) */
+  /* Surface & Ink Tokens (Ivory & Warm Charcoal) */
   --bg-paper: #F5F1E8;
   --bg-surface: #FCF9F3;
   --bg-subtle: #EBE4D6;
@@ -73,12 +73,12 @@ html[data-theme="light"] {
   --shadow-card: none;
   --shadow-frame: 0 1px 2px rgba(36, 33, 30, 0.06);
 
-  /* Signature Accent (Oxblood — 8.30:1 on Ivory paper, 8.91:1 on Vellum surface) */
-  --accent: #70343B;
-  --accent-hover: #5A282E;
-  --accent-tint: rgba(112, 52, 59, 0.08);
-  --btn-primary-bg: #70343B;
-  --btn-primary-hover: #5A282E;
+  /* Monochromatic Accent (Warm Charcoal — 14.21:1 on Ivory paper, 15.24:1 on Vellum surface) */
+  --accent: #24211E;
+  --accent-hover: #4B453E;
+  --accent-tint: rgba(36, 33, 30, 0.08);
+  --btn-primary-bg: #24211E;
+  --btn-primary-hover: #3B3631;
   --btn-primary-text: #FCF9F3;
   --status-available: #15803D;
 
@@ -130,11 +130,11 @@ html[data-theme="dark"] {
   --border-strong: #8E7F70;
   --shadow-card: none;
   --shadow-frame: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --accent: #D98A93;
-  --accent-hover: #E5A2AA;
-  --accent-tint: rgba(217, 138, 147, 0.14);
-  --btn-primary-bg: #D98A93;
-  --btn-primary-hover: #E5A2AA;
+  --accent: #F3EDE2;
+  --accent-hover: #D6CCBD;
+  --accent-tint: rgba(243, 237, 226, 0.11);
+  --btn-primary-bg: #F3EDE2;
+  --btn-primary-hover: #E3DACB;
   --btn-primary-text: #171412;
   --status-available: #22C55E;
 }
@@ -155,11 +155,11 @@ html[data-theme="dark"] {
     --border-strong: #8E7F70;
     --shadow-card: none;
     --shadow-frame: 0 1px 3px rgba(0, 0, 0, 0.35);
-    --accent: #D98A93;
-    --accent-hover: #E5A2AA;
-    --accent-tint: rgba(217, 138, 147, 0.14);
-    --btn-primary-bg: #D98A93;
-    --btn-primary-hover: #E5A2AA;
+    --accent: #F3EDE2;
+    --accent-hover: #D6CCBD;
+    --accent-tint: rgba(243, 237, 226, 0.11);
+    --btn-primary-bg: #F3EDE2;
+    --btn-primary-hover: #E3DACB;
     --btn-primary-text: #171412;
     --status-available: #22C55E;
   }
@@ -338,14 +338,15 @@ textarea {
 .nb-link {
   color: var(--text-ink);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--border-strong);
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1.5px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
 .nb-link:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent);
 }
 
 /* Native Mobile Disclosure TOC */

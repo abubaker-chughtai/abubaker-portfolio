@@ -46,11 +46,11 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight, inc
   </defs>
   <rect width="1200" height="630" fill="#F5F1E8" />
   <rect x="40" y="40" width="1120" height="550" rx="6" fill="#FCF9F3" stroke="#C8B8A6" stroke-width="1.5" />
-  <rect x="40" y="40" width="8" height="550" fill="#70343B" clip-path="url(#card-clip)" />
+  <rect x="40" y="40" width="8" height="550" fill="#24211E" clip-path="url(#card-clip)" />
 
   <!-- Top Editorial Masthead -->
-  <circle cx="94" cy="108" r="5.5" fill="#70343B" />
-  <text x="112" y="114" fill="#70343B" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="600" letter-spacing="0.8">${escapeXml(
+  <circle cx="94" cy="108" r="5.5" fill="#24211E" />
+  <text x="112" y="114" fill="#24211E" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="600" letter-spacing="0.8">${escapeXml(
     kicker,
   )}</text>
   <text x="1116" y="114" text-anchor="end" fill="#5E564E" font-family="Consolas, 'Courier New', monospace" font-size="17">abubakerchughtai.me</text>
