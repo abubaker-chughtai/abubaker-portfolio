@@ -20,17 +20,20 @@ function escapeXml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight }) {
+function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight, includePortrait }) {
   const titleSvg = titleLines
     .map(
       (line, idx) =>
-        `<text x="84" y="${238 + idx * 70}" fill="#141413" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="600" letter-spacing="-1.1">${escapeXml(
+        `<text x="84" y="${238 + idx * 70}" fill="#141413" font-family="Georgia, 'Times New Roman', serif" font-size="${
+          includePortrait ? 52 : 56
+        }" font-weight="600" letter-spacing="-1.1">${escapeXml(
           line,
         )}</text>`,
     )
     .join("\n");
 
   const subY = 238 + titleLines.length * 70 + 22;
+  const subFontSize = includePortrait ? 21 : 24;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F6F4EF" />
@@ -48,7 +51,7 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight }) {
   ${titleSvg}
 
   <!-- Subtitle -->
-  <text x="84" y="${subY}" fill="#55534E" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="400">${escapeXml(
+  <text x="84" y="${subY}" fill="#55534E" font-family="'Segoe UI', Arial, sans-serif" font-size="${subFontSize}" font-weight="400">${escapeXml(
     subtitle,
   )}</text>
 
@@ -71,6 +74,7 @@ const cards = [
     subtitle: METRICS.positioning.heroHeadline,
     footerLeft: "BUILDCALCS · SCHOOLOS AI · SKYBIZZ",
     footerRight: "LAHORE, PAKISTAN",
+    includePortrait: true,
   },
   {
     file: "work-buildcalcs.png",
@@ -124,15 +128,35 @@ const cards = [
     file: "resume.png",
     kicker: "CURRICULUM VITAE · ONE-PAGE RESUME",
     titleLines: ["Abubaker Chughtai", "Full-Stack Engineer"],
-    subtitle: "Full-Stack Engineer & Product Builder · BuildCalcs, SchoolOS AI & SkyBizz.",
+    subtitle: "BuildCalcs, SchoolOS AI & SkyBizz · Lahore, PK",
     footerLeft: "BS SOFTWARE ENGINEERING @ UMT LAHORE",
     footerRight: "abubakerchughtai.me/resume.html",
+    includePortrait: true,
   },
 ];
+
+const portraitPath = path.resolve(__dirname, "../public/abubaker-profile.jpg");
+const portraitW = 224;
+const portraitH = 280;
+const roundedMask = Buffer.from(
+  `<svg width="${portraitW}" height="${portraitH}" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="${portraitW}" height="${portraitH}" rx="8" ry="8" fill="#fff" />
+  </svg>`,
+);
+const portraitBuffer = await sharp(portraitPath)
+  .rotate()
+  .resize(portraitW, portraitH, { fit: "cover", position: "attention" })
+  .composite([{ input: roundedMask, blend: "dest-in" }])
+  .png()
+  .toBuffer();
 
 for (const card of cards) {
   const svg = buildOgSvg(card);
   const outPath = path.join(OUT_DIR, card.file);
-  await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(outPath);
+  const base = sharp(Buffer.from(svg));
+  if (card.includePortrait) {
+    base.composite([{ input: portraitBuffer, left: 892, top: 184 }]);
+  }
+  await base.png({ compressionLevel: 9 }).toFile(outPath);
   console.log(`Generated OG image: public/og/${card.file}`);
 }

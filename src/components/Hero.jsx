@@ -33,15 +33,18 @@ export default function Hero() {
                 <span>Taking on freelance builds · Open to engineering roles</span>
               </p>
 
-              <img
-                src={profile.photoUrl}
-                alt={`${profile.name}, full-stack engineer and product builder in Lahore`}
-                width="1024"
-                height="1024"
-                fetchPriority="high"
-                decoding="async"
-                className="h-11 w-11 shrink-0 rounded-full border border-[var(--border-strong)] object-cover object-[center_12%] lg:hidden"
-              />
+              <picture className="shrink-0 lg:hidden">
+                <source srcSet={profile.photoAvifUrl} type="image/avif" />
+                <img
+                  src={profile.photoUrl}
+                  alt={`${profile.name}, full-stack engineer and product builder in Lahore`}
+                  width={profile.photoWidth}
+                  height={profile.photoHeight}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-12 w-12 shrink-0 rounded-md border border-[var(--border-strong)] object-cover object-[50%_18%]"
+                />
+              </picture>
             </div>
 
             {/* Identity lockup + Approved Hero Headline */}
@@ -148,16 +151,19 @@ export default function Hero() {
 
           {/* Editorial Portrait Plate (Desktop) */}
           <figure className="m-0 hidden justify-self-end lg:block">
-            <div className="nb-surface w-[15.75rem] rounded-md p-2.5 shadow-[var(--shadow-frame)] xl:w-[16.75rem]">
-              <img
-                src={profile.photoUrl}
-                alt={`Portrait of ${profile.name}`}
-                width="1024"
-                height="1024"
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-[4/4.4] w-full rounded-sm border border-[var(--border-hairline)] object-cover object-[center_12%]"
-              />
+            <div className="nb-surface w-[15rem] rounded-lg p-2.5 shadow-[var(--shadow-frame)] xl:w-[16rem]">
+              <picture className="block">
+                <source srcSet={profile.photoAvifUrl} type="image/avif" />
+                <img
+                  src={profile.photoUrl}
+                  alt={`Portrait of ${profile.name}`}
+                  width={profile.photoWidth}
+                  height={profile.photoHeight}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[4/5] w-full rounded-md border border-[var(--border-hairline)] object-cover object-[50%_14%]"
+                />
+              </picture>
               <figcaption className="nb-mono mt-2.5 flex items-center justify-between border-t border-[var(--border-hairline)] pt-2 text-[var(--text-muted)]">
                 <span>Lahore, PK</span>
                 <span>BSSE · UMT</span>

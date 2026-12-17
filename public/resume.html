@@ -183,10 +183,10 @@
 
       .photo {
         width: 80px;
-        height: 96px;
+        height: 100px;
         object-fit: cover;
-        object-position: center 12%;
-        border-radius: 4px;
+        object-position: 50% 14%;
+        border-radius: 6px;
         border: 1px solid var(--border-hairline);
         flex-shrink: 0;
       }
@@ -324,14 +324,17 @@
     <main>
       <article class="sheet">
         <div class="head">
-          <img
-            class="photo"
-            src="/abubaker-profile.webp"
-            alt="Portrait of Abubaker Chughtai"
-            width="1024"
-            height="1024"
-            decoding="async"
-          />
+          <picture style="flex-shrink: 0;">
+            <source srcset="/abubaker-profile.avif" type="image/avif" />
+            <img
+              class="photo"
+              src="/abubaker-profile.webp"
+              alt="Portrait of Abubaker Chughtai"
+              width="819"
+              height="1024"
+              decoding="async"
+            />
+          </picture>
           <div class="head-body">
             <h1>Abubaker Chughtai</h1>
             <p class="role-line">

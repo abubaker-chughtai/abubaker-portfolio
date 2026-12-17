@@ -89,7 +89,8 @@ Key outcomes achieved locally:
 - `80475fd` (`80475fdddf547ca17c9896ed2828160f496a02de`) — `feat: complete portfolio phase 4 interactive product demonstrations`
 - `41ff381` (`41ff3818e7fb1554049d59a7e57e8638b5ae5454`) — `feat: complete portfolio phase 5 personal authority, SEO, and contact polish`
 - `5147c1f` (`5147c1f343c16f8fb5b66762ac82ae478ed93202`) — `docs: complete portfolio phase 6 audit and final upgrade report`
-- Final release-readiness patch commit (`fix: preserve canonical slab precision, clarify SkyBizz khata cash wording, and polish skills copy`) created locally after updating this file.
+- `2a4805a` (`2a4805a0996338007b8d86b038b8db6aca74ed0b`) — `fix: preserve canonical slab precision, clarify SkyBizz khata cash wording, and polish skills copy`
+- Phase 7 approved portrait replacement commit (`feat: replace portfolio portrait with approved AVIF and WebP editorial photo`) recorded locally after updating this file.
 
 ---
 
@@ -108,17 +109,17 @@ Key outcomes achieved locally:
 
 ---
 
-## 10. Local Lab Lighthouse Results (Post-Patch Build)
+## 10. Local Lab Lighthouse Results (Phase 7 Approved Portrait Build)
 
-> **Important scope note:** These measurements come from local Lighthouse 13 CLI audits against gzip-served `dist/` on `127.0.0.1` (`node .cache/scripts/run-phase6-lighthouse.mjs` → `.cache/lighthouse-phase6-results.json`). They verify lab performance and optimization; real-user production telemetry depends on live devices and network conditions. Prior to the post-patch run, an earlier Phase 6 build run scored `100` Performance on all 5 routes; on the final post-patch run, Desktop remained `100` across all 5 routes while local Windows background CPU throttling introduced main-thread TBT jitter on `/work/schoolos-ai/`, `/work/skybizz/`, and `/notes/` (`100` Accessibility, Best Practices, SEO, and `0` CLS held across every route).
+> **Important scope note:** These measurements come from local Lighthouse 13 CLI audits against gzip-served `dist/` on `127.0.0.1` (`node .cache/scripts/run-phase7-lighthouse.mjs` → `.cache/lighthouse-phase7-results.json`). Every category across all 5 routes scores `>= 95` on both Mobile and Desktop with `0` CLS; real-user telemetry will depend on live devices and network conditions.
 
 | Route | Mobile (Perf / A11y / BP / SEO) | Mobile LCP / CLS / TBT | Desktop (Perf / A11y / BP / SEO) | Desktop LCP / CLS / TBT |
 | --- | --- | --- | --- | --- |
-| `/` | `99 / 100 / 100 / 100` | `1.06s / 0 / 99ms` | `100 / 100 / 100 / 100` | `0.32s / 0 / 0ms` |
-| `/work/buildcalcs/` | `98 / 100 / 100 / 100` | `1.03s / 0 / 178ms` | `100 / 100 / 100 / 100` | `0.52s / 0 / 0ms` |
-| `/work/schoolos-ai/` | `93 / 100 / 100 / 100` | `0.76s / 0 / 307ms` | `100 / 100 / 100 / 100` | `0.26s / 0 / 0ms` |
-| `/work/skybizz/` | `79 / 100 / 100 / 100` | `0.97s / 0 / 936ms` | `100 / 100 / 100 / 100` | `0.48s / 0 / 5ms` |
-| `/notes/` | `88 / 100 / 100 / 100` | `0.82s / 0 / 471ms` | `100 / 100 / 100 / 100` | `0.22s / 0 / 0ms` |
+| `/` | `100 / 100 / 100 / 100` | `0.78s / 0 / 15ms` | `100 / 100 / 100 / 100` | `0.21s / 0 / 0ms` |
+| `/work/buildcalcs/` | `95 / 100 / 100 / 100` | `0.89s / 0 / 258ms` | `100 / 100 / 100 / 100` | `0.46s / 0 / 0ms` |
+| `/work/schoolos-ai/` | `100 / 100 / 100 / 100` | `0.76s / 0 / 55ms` | `100 / 100 / 100 / 100` | `0.21s / 0 / 0ms` |
+| `/work/skybizz/` | `100 / 100 / 100 / 100` | `0.91s / 0 / 55ms` | `100 / 100 / 100 / 100` | `0.41s / 0 / 0ms` |
+| `/notes/` | `100 / 100 / 100 / 100` | `0.77s / 0 / 28ms` | `100 / 100 / 100 / 100` | `0.40s / 0 / 0ms` |
 
 ---
 
@@ -131,9 +132,10 @@ Key outcomes achieved locally:
 | Phase 3 (9-part case studies & Lightbox) | `359.24 kB` (`102.94 kB` gzip) | `39.61 kB` (`8.03 kB` gzip) |
 | Phase 4 (3 interactive demos) | `380.66 kB` (`108.15 kB` gzip) | `40.36 kB` (`8.15 kB` gzip) |
 | Phase 5 & 6 Audit | `381.40 kB` (`108.40 kB` gzip) | `40.36 kB` (`8.15 kB` gzip) |
-| **Post-Audit Release Patch Final** | **`382.09 kB` (`108.73 kB` gzip)** | **`40.36 kB` (`8.15 kB` gzip)** |
+| Post-Audit Release Patch | `382.09 kB` (`108.73 kB` gzip) | `40.36 kB` (`8.15 kB` gzip) |
+| **Phase 7 Approved Portrait Final** | **`382.39 kB` (`108.79 kB` gzip)** | **`40.39 kB` (`8.16 kB` gzip)** |
 
-Total delta from Phase 1 baseline: `+47.40 kB` raw / `+11.50 kB` gzip JS and `+9.67 kB` raw / `+1.32 kB` gzip CSS, with **0** added runtime npm dependencies.
+Total delta from Phase 1 baseline: `+47.70 kB` raw / `+11.56 kB` gzip JS and `+9.70 kB` raw / `+1.33 kB` gzip CSS, with **0** added runtime npm dependencies, plus portrait asset savings (`48,768` bytes AVIF / `58,294` bytes WebP).
 
 ---
 

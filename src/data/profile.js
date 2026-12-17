@@ -20,7 +20,10 @@ export const profile = {
   cofounderName: "Muhammad Aazib Shahbaz",
   cofounderUrl: "https://aazibshahbaz.me",
   siteUrl: "https://abubakerchughtai.me/",
+  photoAvifUrl: `${import.meta.env.BASE_URL}abubaker-profile.avif`,
   photoUrl: `${import.meta.env.BASE_URL}abubaker-profile.webp`,
+  photoWidth: 819,
+  photoHeight: 1024,
   resumeUrl: `${import.meta.env.BASE_URL}Abubaker-Chughtai-Resume.pdf`,
   bio: `I’m a full-stack engineer and product builder in Lahore focused on reliable software for practical business and DIY workflows. I created BuildCalcs, a live public platform of ${metrics.buildcalcs.calculators} free home-improvement calculators and ${metrics.buildcalcs.guides} guides; I co-founded SchoolOS AI, where I lead technical architecture, testing, and deployment ahead of its first school pilot; and I co-founded SkyBizz Technologies with Muhammad Aazib Shahbaz, where I lead product across SkyBizz Desktop and SkyBizz Cloud. Alongside shipping software, I am completing a BS in Software Engineering at the University of Management and Technology (UMT), Lahore.`,
   focus: [

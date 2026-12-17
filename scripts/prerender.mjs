@@ -71,7 +71,7 @@ const ROUTES = [
       ogType: "website",
       ogImage: "https://abubakerchughtai.me/og/home.png",
       ogAlt: "Abubaker Chughtai — Full-Stack Engineer & Product Builder",
-      preloadImage: { href: "/abubaker-profile.webp", type: "image/webp" },
+      preloadImage: { href: "/abubaker-profile.avif", type: "image/avif" },
       jsonLd: {
         "@context": "https://schema.org",
         "@graph": [
@@ -105,7 +105,7 @@ const ROUTES = [
             image: {
               "@type": "ImageObject",
               url: "https://abubakerchughtai.me/abubaker-profile.webp",
-              width: 1024,
+              width: 819,
               height: 1024,
             },
             jobTitle:
