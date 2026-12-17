@@ -90,7 +90,7 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
     const googleVerifications = homeHtml.match(/name="google-site-verification"/g) || [];
     expect(googleVerifications.length).toBe(3);
     expect(homeHtml).toContain("Taking on freelance builds · Open to engineering roles");
-    expect(homeHtml).toContain(POS.heroHeadline);
+    expect(homeHtml.replace(/<[^>]+>/g, "")).toContain(POS.heroHeadline);
     expect(homeHtml).toContain(POS.roleTitle.replace(/&/g, "&amp;"));
     expect(homeHtml).not.toContain("&amp;amp;");
 
@@ -267,11 +267,12 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
 
 test.describe("Hero, Work Order & Responsive Widths", () => {
   for (const [w, h] of [
+    [1536, 640],
     [1366, 768],
     [1280, 800],
     [375, 812],
   ]) {
-    test(`Hero elements fit above the fold at ${w}x${h} without 'internship' in hero`, async ({
+    test(`Hero elements fit above the fold at ${w}x${h} without 'internship' in hero or broken 'real-world'`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: w, height: h });
@@ -282,6 +283,13 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
 
       const contactText = await page.locator("section#contact").innerText();
       expect(contactText.toLowerCase()).toContain("internships");
+
+      const nonBreakingRects = await page.locator("section#top h1 span").evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length;
+      });
+      expect(nonBreakingRects, `'real-world' stays unbroken at ${w}x${h}`).toBe(1);
 
       for (const locator of [
         page.getByRole("heading", {
@@ -297,6 +305,15 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
         const box = await locator.boundingBox();
         expect(box, "element has bounding box").toBeTruthy();
         expect(box.y + box.height, `element bottom <= ${h}px at ${w}x${h}`).toBeLessThanOrEqual(h);
+      }
+
+      if (w >= 1024) {
+        const portrait = page.locator("section#top figure img");
+        await expect(portrait).toBeVisible();
+        const pBox = await portrait.boundingBox();
+        expect(pBox.width, `desktop portrait width 320-380px at ${w}x${h}`).toBeGreaterThanOrEqual(320);
+        expect(pBox.width, `desktop portrait width 320-380px at ${w}x${h}`).toBeLessThanOrEqual(380);
+        expect(pBox.y + pBox.height, `portrait fits above fold at ${w}x${h}`).toBeLessThanOrEqual(h);
       }
     });
   }

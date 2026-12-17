@@ -20,6 +20,20 @@ const MILESTONES = [
   },
 ];
 
+const NON_BREAKING_TERM = "real-world";
+
+function renderHeroHeadline(headline) {
+  const parts = headline.split(NON_BREAKING_TERM);
+  if (parts.length !== 2) return headline;
+  return (
+    <>
+      {parts[0]}
+      <span className="whitespace-nowrap">{NON_BREAKING_TERM}</span>
+      {parts[1]}
+    </>
+  );
+}
+
 export default function Hero() {
   const { navigate } = useRouter();
 
@@ -30,7 +44,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" className="py-5 sm:py-7 lg:py-8">
+    <section id="top" className="nb-hero-section py-5 sm:py-7 lg:py-8">
       <div className="nb-container">
         <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 xl:gap-16">
           <div className="min-w-0">
@@ -73,11 +87,11 @@ export default function Hero() {
               </span>
             </div>
 
-            <h1 className="mt-2 max-w-[18ch] text-[length:var(--text-hero)] leading-[1.03] tracking-[-0.03em]">
-              {metrics.positioning.heroHeadline}
+            <h1 className="nb-hero-title mt-2 max-w-[22ch] text-[length:var(--text-hero)] leading-[1.03] tracking-[-0.03em] sm:max-w-[24ch]">
+              {renderHeroHeadline(metrics.positioning.heroHeadline)}
             </h1>
 
-            <p className="mt-3.5 max-w-[56ch] text-[length:var(--text-lead)] leading-[1.56] text-[var(--text-secondary)] sm:mt-4">
+            <p className="nb-hero-lead mt-3.5 max-w-[56ch] text-[length:var(--text-lead)] leading-[1.56] text-[var(--text-secondary)] sm:mt-4">
               Full-stack engineer and product builder in Lahore. Creator of{" "}
               <a
                 href="/work/buildcalcs/"
@@ -108,7 +122,7 @@ export default function Hero() {
             {/* Verified Engineering Milestones Ledger */}
             <ul
               aria-label="Key milestones"
-              className="mt-4.5 grid list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)] p-0 sm:mt-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+              className="nb-hero-milestones mt-4.5 grid list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)] p-0 sm:mt-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
             >
               {MILESTONES.map((item, idx) => (
                 <li
@@ -128,7 +142,7 @@ export default function Hero() {
             </ul>
 
             {/* Unmistakable Calls to Action */}
-            <div className="mt-4.5 flex flex-wrap items-center gap-3 sm:mt-5.5">
+            <div className="nb-hero-actions mt-4.5 flex flex-wrap items-center gap-3 sm:mt-5.5">
               <a
                 href="#work"
                 onClick={(e) => handleNav(e, "/#work")}
@@ -160,7 +174,7 @@ export default function Hero() {
 
           {/* Unadorned Editorial Portrait (320-368px desktop width, zero AI edits) */}
           <figure className="m-0 hidden justify-self-end lg:block">
-            <div className="w-[20rem] xl:w-[22rem] 2xl:w-[23rem]">
+            <div className="nb-hero-portrait w-[20rem] xl:w-[22rem] 2xl:w-[23rem]">
               <picture className="block">
                 <source srcSet={profile.photoAvifUrl} type="image/avif" />
                 <img

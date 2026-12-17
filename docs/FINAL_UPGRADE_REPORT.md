@@ -216,4 +216,10 @@ Once you finish reviewing the local build (`npm run preview`) and Git history (`
     - Mobile `/notes/`: `100 / 100 / 100 / 100` (`LCP 0.77s`, `TBT 14ms`)
     - Desktop (all 5 routes): `100 / 100 / 100 / 100` (`LCP 0.37s–0.50s`, `TBT 0ms`)
   - **Visual QA Captures (local `.cache/screenshots/`):** Before (`phase8-before/{light,dark}/`) and after (`phase8-after/{light,dark}/`) PNGs at `1366px` and `375px` visually inspected cleanly.
+- **Responsive Hero Polish (post-`ff82be1`):** Added `whitespace-nowrap` around `"real-world"`, widened Hero `<h1>` measure (`max-w-[22ch] sm:max-w-[24ch]`), and added `@media (min-width: 1024px) and (max-height: 740px)` rules in `src/index.css`. Re-verified:
+  - `1536×640` (light & dark): `2` H1 lines (`57.7px`), unbroken `"real-world"`, CTA bottom `548px` (down from `669px`), `320px` wide portrait (`captionBottom: 534px`).
+  - `1366×768`: CTA bottom `656px`, `352px` wide portrait (`captionBottom: 616px`), unbroken `"real-world"`.
+  - `1280×800`: `2` H1 lines, CTA bottom `587px`, `352px` wide portrait (`captionBottom: 582px`), unbroken `"real-world"`.
+  - `375×812`: CTA bottom `713px`, resume link `769px`, unbroken `"real-world"`.
+  - Post-polish gates: `7/7` unit tests, `0` Oxlint warnings/errors, Vite build (`385.07 kB` / `109.53 kB` gzip JS; `42.75 kB` / `8.63 kB` gzip CSS), **34/34** Playwright + `axe-core` tests (`1.3m`), and visual QA captures in `.cache/screenshots/phase8-polish/`.
 - **Limitations:** Not pushed to GitHub or deployed to Vercel; ReportLab is not installed in the active Python environment so `public/Abubaker-Chughtai-Resume.pdf` was rendered via Chromium (`page.pdf`) while keeping `scripts/generate_resume.py` color tokens synchronized; before/after screenshots remain local in gitignored `.cache/screenshots/`.
