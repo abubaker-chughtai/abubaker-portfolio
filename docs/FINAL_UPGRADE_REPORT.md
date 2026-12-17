@@ -1,7 +1,7 @@
 # Final Portfolio Upgrade Report — Morning Review
 
 **Project:** Abubaker Chughtai Personal Portfolio ([abubakerchughtai.me](https://abubakerchughtai.me/))
-**Repository:** `D:\Projects\abubaker-portfolio` (`main` branch, local commits only — **not pushed, not deployed**)
+**Repository:** `D:\Projects\abubaker-portfolio` (`main` branch, **deployed live to `https://abubakerchughtai.me/` at code commit `68d83cb`**; rollback reference: `32e470a`)
 **Report Date:** December 17, 2026
 
 ---
@@ -90,7 +90,13 @@ Key outcomes achieved locally:
 - `41ff381` (`41ff3818e7fb1554049d59a7e57e8638b5ae5454`) — `feat: complete portfolio phase 5 personal authority, SEO, and contact polish`
 - `5147c1f` (`5147c1f343c16f8fb5b66762ac82ae478ed93202`) — `docs: complete portfolio phase 6 audit and final upgrade report`
 - `2a4805a` (`2a4805a0996338007b8d86b038b8db6aca74ed0b`) — `fix: preserve canonical slab precision, clarify SkyBizz khata cash wording, and polish skills copy`
-- Phase 7 approved portrait replacement commit (`feat: replace portfolio portrait with approved AVIF and WebP editorial photo`) recorded locally after updating this file.
+- `416e5d8` (`416e5d8d379710fc80b76f33140c1ee0394decf2`) — `feat: replace portfolio portrait with approved AVIF and WebP editorial photo`
+- `ff82be1` (`ff82be17e9e9f6be9bda990a407b01796398b30c`) — `feat: elevate portfolio visual identity with ivory and oxblood editorial design`
+- `49e63c4` (`49e63c4d28c1c7ea4e69089e3cdcc7bb4acb2e6e`) — `fix: keep hero CTAs above the fold at 1536x640 and prevent real-world line split`
+- `0092629` (`0092629948c8f023f033f544207b17b8f1a5534f`) — `style: switch accent palette to warm charcoal and ivory monochrome`
+- `b53811b` (`b53811ba7542de51b701e300f652005205cff332`) — `feat: refine homepage hero into full-viewport editorial masthead`
+- **`68d83cb`** (`68d83cbcc36f33a98eb7f0717cd4230247a9a5df`) — `style: restore subtle terracotta accent for inline links and hover states` (**deployed production code commit**)
+- **Rollback Reference (Previous Live Commit):** `32e470a` (`32e470a1c9ebf7046638866315c912099776e1b1`, `Mon, 14 Dec 2026 20:18:40 GMT`, previous live `ETag: "c3649a05c65cb4c26899d4474e3420a6"`)
 
 ---
 
@@ -224,4 +230,30 @@ Once you finish reviewing the local build (`npm run preview`) and Git history (`
   - Post-polish gates: `7/7` unit tests, `0` Oxlint warnings/errors, Vite build (`385.07 kB` / `109.53 kB` gzip JS; `42.75 kB` / `8.63 kB` gzip CSS), **34/34** Playwright + `axe-core` tests (`1.3m`), and visual QA captures in `.cache/screenshots/phase8-polish/`. Committed locally at `49e63c4`.
 - **Warm Charcoal & Ivory Monochromatic Palette Refinement (post-`49e63c4`):** Replaced all burgundy (`#70343B`) and dark pink (`#D98A93`) accents across `src/index.css`, `public/favicon.svg`, `scripts/resume.template.html`, `scripts/generate_resume.py`, `scripts/generate-og.mjs`, `public/resume.html`, `public/Abubaker-Chughtai-Resume.pdf` (`969,584` bytes, `1` page), and all 8 `public/og/*.png` cards with `#24211E` Charcoal (`#FCF9F3` button text) in light mode and `#F3EDE2` Ivory (`#171412` button text) in dark mode, retaining green status indicators (`#15803D` / `#22C55E`) and zero remaining burgundy/pink codes. Verified via `7/7` unit tests, `0` Oxlint warnings/errors, `npm run build` (`dist/assets/index-CGo-omdU.js` `385.07 kB` / `109.53 kB` gzip; `dist/assets/index-DCFd4iNQ.css` `42.85 kB` / `8.65 kB` gzip), **34/34** Playwright + `axe-core` tests (`1.8m`), and visual QA captures in `.cache/screenshots/phase8-monochrome/`. Committed locally at `0092629`.
 - **Full-Viewport Editorial Masthead & Tablet Header Fix (post-`0092629`):** Updated `.nb-hero-section` (`min-height: calc(100svh - var(--nav-height))`, flex centering, breakpoint spacing + height-aware `1536×640` rules) in `src/index.css` and `src/components/Hero.jsx`, placing `Selected Work` cleanly below the initial fold on `1920×1080`, `1536×640`, `1366×768`, `1280×800`, `768×1024`, and `375×812` while expanding naturally at `320×568`; moved `Navbar.jsx` 6-link desktop navigation threshold from `md:flex` to `lg:flex` so `768px` tablet keeps all controls (`Contact` right edge `739px`) visible. Verified via `7/7` unit tests, `0` Oxlint warnings/errors, Vite build (`dist/assets/index-DPq-9EwN.js` `385.15 kB` / `109.54 kB` gzip; `dist/assets/index-B-Qzif3F.css` `43.31 kB` / `8.75 kB` gzip), **37/37** Playwright + `axe-core` tests (`1.7m`), fresh `/` Lighthouse 13 (`Mobile 99/100/100/100 LCP 1.03s CLS 0 TBT 102ms`; `Desktop 100/100/100/100 LCP 0.39s CLS 0 TBT 0ms`), and `.cache/screenshots/phase8-masthead/*.png` captures.
-- **Limitations:** Not pushed to GitHub or deployed to Vercel; ReportLab is not installed in the active Python environment so `public/Abubaker-Chughtai-Resume.pdf` was rendered via Chromium (`page.pdf`) while keeping `scripts/generate_resume.py` color tokens synchronized; before/after screenshots remain local in gitignored `.cache/screenshots/`.
+- **Limitations (Superseded by Section 18 for Live Deployment):** ReportLab is not installed in the active Python environment so `public/Abubaker-Chughtai-Resume.pdf` was rendered via Chromium (`page.pdf`) while keeping `scripts/generate_resume.py` color tokens synchronized; before/after screenshots remain local in gitignored `.cache/screenshots/`.
+
+---
+
+## 18. Final Production Release & Live Verification (`https://abubakerchughtai.me/`)
+
+- **Final Terracotta Link Accent Refinement (`68d83cb`):** Restored `--link-accent: #B53D22` (light; `5.10:1` on `#F5F1E8`, `5.47:1` on `#FCF9F3`) and `--link-accent: #E46F50` (dark; `5.84:1` on `#171412`, `5.39:1` on `#201C19`) strictly for `.nb-link` inline underlines, linked titles, TOC hovers, and resume inline links (`src/index.css`, `Projects.jsx`, `NotesPreview.jsx`, `NotesPage.jsx`, `CaseStudyPage.jsx`, `scripts/resume.template.html`, `scripts/generate_resume.py`), keeping primary buttons and display typography Warm Charcoal / Ivory monochrome and green status dots untouched.
+- **Pre-Deployment Gates & Bundle (`68d83cb`):** `7/7` unit tests (`127.6ms`), `0` Oxlint warnings/errors (`42` files, `104` rules), Vite production bundle `dist/assets/index-DgV2DZRM.js` = `385.17 kB` (`109.55 kB` gzip) and `dist/assets/index-3UpLdXmn.css` = `43.44 kB` (`8.79 kB` gzip), **37/37** Playwright + `axe-core` tests (`1.2m`), and 1-page A4 `public/Abubaker-Chughtai-Resume.pdf` (`969,584` bytes).
+- **Deployment & Rollback Reference:** Pushed `main` to `origin/main` (`32e470a..68d83cb`), triggering automatic GitHub-to-Vercel deployment to `https://abubakerchughtai.me/` (`Last-Modified: Thu, 17 Dec 2026 17:36:22 GMT`, `ETag: "b81536a0822f470034c8741286790ebd"`). To roll back, promote the previous deployment from `Mon, 14 Dec 2026 20:18:40 GMT` in the Vercel Dashboard or revert/reset `main` to `32e470a1c9ebf7046638866315c912099776e1b1`.
+- **Live Domain Functional, Visual & Accessibility Checks (`.cache/production-verification.json`, `2026-12-17T17:41:56.672Z`):**
+  - **Routes, Redirects & SEO:** All `17` routes/assets (`/`, 3 case studies, `/notes/`, 2 articles, `/resume.html`, `/Abubaker-Chughtai-Resume.pdf`, `/sitemap.xml`, `/robots.txt`, 6 `/og/*.png` cards) returned `200`; all `7` legacy aliases (`/resume`, `/resume/`, `/og-image.jpg`, `/work/buildcalcs`, `/work/schoolos-ai`, `/work/skybizz`, `/notes`) returned `301`; unknown route returned `404` with `noindex`; `/` verified `3` GSC tags, canonical URL, JSON-LD, and `1`-page PDF (`969,584` bytes).
+  - **Live Colors, Portrait, Viewports & Demos:** Light (`rgb(245, 241, 232)` bg, `rgb(36, 33, 30)` primary button, `rgb(181, 61, 34)` link underline, `rgb(21, 128, 61)` dot) and Dark (`rgb(23, 20, 18)` bg, `rgb(243, 237, 226)` primary button, `rgb(228, 111, 80)` link underline, `rgb(34, 197, 94)` dot) verified; `abubaker-profile.avif` rendered at `320×400` (`819×1024` natural); `0` overflow, visible above-fold CTAs, and `Selected Work` below the fold across `1536×640`, `1366×768`, `768×1024`, and `375×812`; all `3` interactive demos (`buildcalcsOk`, `skybizzOk`, `schoolosOk`) verified live; `0` `axe-core` violations on `/` in light and dark modes.
+- **Live Contact Form Verification (`https://abubakerchughtai.me/#contact`):**
+  - Visible `browser` subagent verified `#contact` renders in light mode with terracotta `.nb-link` underline, charcoal primary controls, active `VITE_WEB3FORMS_ACCESS_KEY` (`Send message` enabled), and `0` page-load console errors.
+  - Direct `OPTIONS https://api.web3forms.com/submit` check with a standard Chrome User-Agent returned `200 OK` and `access-control-allow-origin: *`, whereas automated browser submission halted on Web3Forms' Cloudflare bot mitigation (`BOT_CHECK_DETECTED` / `403 Cf-Mitigated: challenge`; not bypassed). **Owner action:** send one quick test message from a normal desktop browser at `https://abubakerchughtai.me/#contact` to confirm inbox delivery.
+- **Live Lighthouse 13 Results (`.cache/lighthouse-production-results.json`):**
+  - *Scope note:* Measured live over HTTPS from the local test machine; Desktop scores reflect live cross-network CDN latency (`1.38s–1.72s` cold FCP vs Lighthouse Desktop's strict `1.2s` FCP/LCP threshold) with `0ms` TBT across every Desktop route. A cold-cache Mobile `/` `CLS` of `0.1753` measured `CLS: 0` on repeat live run `task-1518`.
+
+| Route | Mobile (Perf / A11y / BP / SEO) | Mobile LCP / CLS / TBT | Desktop (Perf / A11y / BP / SEO) | Desktop LCP / CLS / TBT |
+| --- | --- | --- | --- | --- |
+| `/` | `92 / 100 / 100 / 100` | `1.46s / 0.1753* / 19ms` | `94 / 100 / 100 / 100` | `0.95s / 0.0531 / 0ms` |
+| `/work/buildcalcs/` | `89 / 100 / 100 / 100` | `1.76s / 0 / 392ms` | `80 / 100 / 100 / 100` | `1.75s / 0.0129 / 0ms` |
+| `/work/schoolos-ai/` | `98 / 100 / 100 / 100` | `1.83s / 0 / 28ms` | `89 / 100 / 100 / 100` | `1.46s / 0 / 0ms` |
+| `/work/skybizz/` | `99 / 100 / 100 / 100` | `1.69s / 0.0003 / 4ms` | `89 / 100 / 100 / 100` | `1.51s / 0 / 0ms` |
+| `/notes/` | `100 / 100 / 100 / 100` | `1.25s / 0.0066 / 42ms` | `81 / 100 / 100 / 100` | `1.47s / 0 / 0ms` |
+
+*\*Repeat live Mobile `/` diagnostic run (`task-1518`) measured `CLS: 0`.*
