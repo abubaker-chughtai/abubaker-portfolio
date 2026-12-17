@@ -83,6 +83,7 @@
         --accent: #24211E;
         --btn-primary-bg: #24211E;
         --btn-primary-text: #FCF9F3;
+        --link-accent: #B53D22;
       }
 
       html[data-theme="dark"] {
@@ -98,6 +99,7 @@
         --accent: #F3EDE2;
         --btn-primary-bg: #F3EDE2;
         --btn-primary-text: #171412;
+        --link-accent: #E46F50;
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -122,12 +124,12 @@
       a {
         color: var(--text-ink);
         text-decoration: underline;
-        text-decoration-color: var(--border-strong);
+        text-decoration-color: var(--link-accent);
         text-underline-offset: 0.2em;
       }
-      a:hover {
-        color: var(--text-secondary);
-        text-decoration-color: var(--accent);
+      a:not(.btn):hover {
+        color: var(--link-accent);
+        text-decoration-color: var(--link-accent);
       }
 
       .toolbar {
@@ -289,6 +291,7 @@
           --text-muted: #5E564E;
           --border-hairline: #C8B8A6;
           --accent: #24211E;
+          --link-accent: #B53D22;
         }
         body {
           background: #FFFFFF;

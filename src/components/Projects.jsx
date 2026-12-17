@@ -102,7 +102,7 @@ export default function Projects() {
                           <a
                             href={study.route}
                             onClick={(e) => handleInternalNav(e, study.route)}
-                            className="text-[var(--text-ink)] no-underline transition-colors hover:text-[var(--accent)]"
+                            className="text-[var(--text-ink)] no-underline transition-colors hover:text-[var(--link-accent)]"
                           >
                             {displayTitle}
                           </a>

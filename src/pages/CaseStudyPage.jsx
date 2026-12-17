@@ -312,7 +312,7 @@ export default function CaseStudyPage({ slug }) {
                       className={`-ml-px inline-flex min-h-[2.5rem] items-center border-l-2 pl-3.5 text-[0.9375rem] no-underline transition-colors ${
                         isActive
                           ? "border-[var(--accent)] font-medium text-[var(--text-ink)]"
-                          : "border-transparent text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                          : "border-transparent text-[var(--text-secondary)] hover:text-[var(--link-accent)]"
                       }`}
                     >
                       {item.label}
@@ -335,7 +335,7 @@ export default function CaseStudyPage({ slug }) {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className="flex min-h-[2.75rem] items-center px-4 text-[0.9375rem] text-[var(--text-secondary)] no-underline hover:text-[var(--accent)]"
+                      className="flex min-h-[2.75rem] items-center px-4 text-[0.9375rem] text-[var(--text-secondary)] no-underline hover:text-[var(--link-accent)]"
                     >
                       {item.label}
                     </a>

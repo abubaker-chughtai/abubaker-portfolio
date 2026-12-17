@@ -80,6 +80,7 @@ html[data-theme="light"] {
   --btn-primary-bg: #24211E;
   --btn-primary-hover: #3B3631;
   --btn-primary-text: #FCF9F3;
+  --link-accent: #B53D22;
   --status-available: #15803D;
 
   /* Typography Families */
@@ -137,6 +138,7 @@ html[data-theme="dark"] {
   --btn-primary-bg: #F3EDE2;
   --btn-primary-hover: #E3DACB;
   --btn-primary-text: #171412;
+  --link-accent: #E46F50;
   --status-available: #22C55E;
 }
 
@@ -162,6 +164,7 @@ html[data-theme="dark"] {
     --btn-primary-bg: #F3EDE2;
     --btn-primary-hover: #E3DACB;
     --btn-primary-text: #171412;
+    --link-accent: #E46F50;
     --status-available: #22C55E;
   }
 }
@@ -169,6 +172,7 @@ html[data-theme="dark"] {
 @media (forced-colors: active) {
   :root {
     --accent: LinkText;
+    --link-accent: LinkText;
     --border-hairline: CanvasText;
     --border-neutral: CanvasText;
     --border-strong: CanvasText;
@@ -339,15 +343,15 @@ textarea {
 .nb-link {
   color: var(--text-ink);
   text-decoration: underline;
-  text-decoration-color: var(--border-strong);
+  text-decoration-color: var(--link-accent);
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1.5px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
 .nb-link:hover {
-  color: var(--accent-hover);
-  text-decoration-color: var(--accent);
+  color: var(--link-accent);
+  text-decoration-color: var(--link-accent);
 }
 
 /* Native Mobile Disclosure TOC */

@@ -166,10 +166,10 @@ header_left = [
 header_right = Paragraph(
     "Lahore, Punjab, Pakistan<br/>"
     "0323 1011927 | mabubakerchughtai120@gmail.com<br/>"
-    "<link href='https://www.linkedin.com/in/abubaker-chughtai-a386aa337' color='#24211E'>LinkedIn</link> | "
-    "<link href='https://github.com/abubaker-chughtai' color='#24211E'>GitHub</link> | "
-    "<link href='https://www.npmjs.com/package/buildcalcs' color='#24211E'>npm</link> | "
-    "<link href='https://abubakerchughtai.me/' color='#24211E'>abubakerchughtai.me</link>",
+    "<link href='https://www.linkedin.com/in/abubaker-chughtai-a386aa337' color='#B53D22'>LinkedIn</link> | "
+    "<link href='https://github.com/abubaker-chughtai' color='#B53D22'>GitHub</link> | "
+    "<link href='https://www.npmjs.com/package/buildcalcs' color='#B53D22'>npm</link> | "
+    "<link href='https://abubakerchughtai.me/' color='#B53D22'>abubakerchughtai.me</link>",
     styles["Contact"],
 )
 header = Table([[header_left, header_right]], colWidths=[108 * mm, 74 * mm])
@@ -217,7 +217,7 @@ experience = [
         "SchoolOS AI - Lahore",
         "Aug 2026 - Present",
         [
-            "Lead technical architecture, development, automated testing and deployment for a multi-school platform in Pakistan (pilot in preparation), working with Co-Founder & Product Lead <link href='https://aazibshahbaz.me' color='#24211E'>Muhammad Aazib Shahbaz</link>.",
+            "Lead technical architecture, development, automated testing and deployment for a multi-school platform in Pakistan (pilot in preparation), working with Co-Founder & Product Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
             "Built admissions, attendance with fingerprint devices, timetable, diary, PKR fees and challans, results, parent/student portals, and an AI assistant in English, Urdu and Roman Urdu.",
             "Configured multi-school PostgreSQL row-level security policies, role-based access, Super Admin console, nightly encrypted backups and error monitoring.",
         ],
@@ -229,7 +229,7 @@ experience = [
         [
             "Gathered requirements from trading businesses and designed daily ERP workflows—bills, customer ledger (khata), petty cash, GRN and rate list—using the names staff already use.",
             "Set owner-first business rules (owner-only bill price edits, credit approvals, cost and profit visibility; solo-owner operation) and cut unused scope to keep screens simple.",
-            "Defined the SkyBizz Cloud scope register, online-first pilot and business-type packs, and verified each Desktop release against real business use with Technical Lead <link href='https://aazibshahbaz.me' color='#24211E'>Muhammad Aazib Shahbaz</link>.",
+            "Defined the SkyBizz Cloud scope register, online-first pilot and business-type packs, and verified each Desktop release against real business use with Technical Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
         ],
     ),
     (

@@ -53,7 +53,7 @@ export default function NotesPage() {
                     <a
                       href={note.route}
                       onClick={(e) => handleNav(e, note.route)}
-                      className="text-[var(--text-ink)] no-underline transition-colors hover:text-[var(--accent)]"
+                      className="text-[var(--text-ink)] no-underline transition-colors hover:text-[var(--link-accent)]"
                     >
                       {note.title}
                     </a>
