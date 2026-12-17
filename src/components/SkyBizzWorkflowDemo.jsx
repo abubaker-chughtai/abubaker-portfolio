@@ -60,7 +60,7 @@ export default function SkyBizzWorkflowDemo() {
   return (
     <div
       id="walkthrough"
-      className="nb-card mt-6 rounded-md p-5 sm:p-6"
+      className="mt-6 rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-5 sm:p-7"
       data-testid="skybizz-workflow-demo"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
@@ -132,7 +132,7 @@ export default function SkyBizzWorkflowDemo() {
             onClick={() => setPaymentMode("credit")}
             className={`min-h-[2.75rem] cursor-pointer rounded px-3 nb-mono transition-colors ${
               paymentMode === "credit"
-                ? "bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
+                ? "bg-[var(--btn-primary-bg)] font-medium text-[var(--btn-primary-text)]"
                 : "text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
             }`}
           >
@@ -144,7 +144,7 @@ export default function SkyBizzWorkflowDemo() {
             onClick={() => setPaymentMode("cash")}
             className={`min-h-[2.75rem] cursor-pointer rounded px-3 nb-mono transition-colors ${
               paymentMode === "cash"
-                ? "bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
+                ? "bg-[var(--btn-primary-bg)] font-medium text-[var(--btn-primary-text)]"
                 : "text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
             }`}
           >

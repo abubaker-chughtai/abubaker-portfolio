@@ -25,18 +25,18 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
   const contactHref = isHome ? "/#contact" : "#contact";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-paper)]/92 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-neutral)] bg-[var(--bg-paper)]">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      <div className="nb-container flex min-h-[3.75rem] items-center justify-between gap-2 py-1.5">
+      <div className="nb-container flex min-h-[4rem] items-center justify-between gap-2 py-1.5">
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, "/", false)}
-          className="inline-flex min-h-[2.75rem] items-center gap-2 text-[var(--text-ink)] no-underline"
+          className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[var(--text-ink)] no-underline"
         >
-          <span className="font-editorial text-[1.125rem] font-medium tracking-[-0.02em] sm:text-[1.25rem]">
+          <span className="font-editorial text-[1.1875rem] font-medium tracking-[-0.02em] sm:text-[1.3125rem]">
             <span className="hidden min-[380px]:inline">{profile.name}</span>
             <span className="min-[380px]:hidden">A. Chughtai</span>
           </span>
@@ -53,10 +53,10 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href, item.staticDoc)}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-[2.75rem] items-center rounded-md px-3 text-[0.9375rem] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-ink)] ${
+                className={`inline-flex min-h-[2.75rem] items-center rounded px-3 text-[0.9375rem] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-ink)] ${
                   isActive
-                    ? "font-medium text-[var(--text-ink)]"
-                    : "text-[var(--text-secondary)]"
+                    ? "font-medium text-[var(--accent)] underline decoration-[var(--accent)] decoration-[1.5px] underline-offset-[0.38em]"
+                    : "text-[var(--text-secondary)] no-underline"
                 }`}
               >
                 {item.label}
@@ -106,7 +106,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
               }
               navigate("/#contact");
             }}
-            className="nb-btn-primary !px-3 sm:!px-4 !text-[0.9375rem]"
+            className="nb-btn-primary !px-3.5 sm:!px-4.5 !text-[0.9375rem]"
           >
             Contact
           </a>

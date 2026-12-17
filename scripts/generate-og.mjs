@@ -24,7 +24,7 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight, inc
   const titleSvg = titleLines
     .map(
       (line, idx) =>
-        `<text x="84" y="${238 + idx * 70}" fill="#141413" font-family="Georgia, 'Times New Roman', serif" font-size="${
+        `<text x="84" y="${238 + idx * 70}" fill="#24211E" font-family="Georgia, 'Times New Roman', serif" font-size="${
           includePortrait ? 52 : 56
         }" font-weight="600" letter-spacing="-1.1">${escapeXml(
           line,
@@ -34,33 +34,44 @@ function buildOgSvg({ kicker, titleLines, subtitle, footerLeft, footerRight, inc
 
   const subY = 238 + titleLines.length * 70 + 22;
   const subFontSize = includePortrait ? 21 : 24;
+  const portraitBorder = includePortrait
+    ? `<rect x="890" y="182" width="228" height="284" rx="8" fill="none" stroke="#C8B8A6" stroke-width="2" />`
+    : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#F6F4EF" />
-  <rect x="40" y="40" width="1120" height="550" rx="8" fill="#FFFFFF" stroke="#141413" stroke-opacity="0.12" stroke-width="1.5" />
+  <defs>
+    <clipPath id="card-clip">
+      <rect x="40" y="40" width="1120" height="550" rx="6" />
+    </clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#F5F1E8" />
+  <rect x="40" y="40" width="1120" height="550" rx="6" fill="#FCF9F3" stroke="#C8B8A6" stroke-width="1.5" />
+  <rect x="40" y="40" width="8" height="550" fill="#70343B" clip-path="url(#card-clip)" />
 
-  <!-- Top Notebook Masthead -->
-  <circle cx="94" cy="108" r="6" fill="#B53D22" />
-  <text x="114" y="114" fill="#B53D22" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="600" letter-spacing="0.8">${escapeXml(
+  <!-- Top Editorial Masthead -->
+  <circle cx="94" cy="108" r="5.5" fill="#70343B" />
+  <text x="112" y="114" fill="#70343B" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="600" letter-spacing="0.8">${escapeXml(
     kicker,
   )}</text>
-  <text x="1116" y="114" text-anchor="end" fill="#6E6B64" font-family="Consolas, 'Courier New', monospace" font-size="17">abubakerchughtai.me</text>
-  <line x1="84" y1="146" x2="1116" y2="146" stroke="#141413" stroke-opacity="0.10" stroke-width="1" />
+  <text x="1116" y="114" text-anchor="end" fill="#5E564E" font-family="Consolas, 'Courier New', monospace" font-size="17">abubakerchughtai.me</text>
+  <line x1="84" y1="146" x2="1116" y2="146" stroke="#C8B8A6" stroke-width="1.2" />
 
   <!-- Editorial Headline -->
   ${titleSvg}
 
   <!-- Subtitle -->
-  <text x="84" y="${subY}" fill="#55534E" font-family="'Segoe UI', Arial, sans-serif" font-size="${subFontSize}" font-weight="400">${escapeXml(
+  <text x="84" y="${subY}" fill="#544D46" font-family="'Segoe UI', Arial, sans-serif" font-size="${subFontSize}" font-weight="400">${escapeXml(
     subtitle,
   )}</text>
 
+  ${portraitBorder}
+
   <!-- Bottom Metadata Bar -->
-  <line x1="84" y1="496" x2="1116" y2="496" stroke="#141413" stroke-opacity="0.10" stroke-width="1" />
-  <text x="84" y="540" fill="#141413" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="600">${escapeXml(
+  <line x1="84" y1="496" x2="1116" y2="496" stroke="#C8B8A6" stroke-width="1.2" />
+  <text x="84" y="540" fill="#24211E" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="600">${escapeXml(
     footerLeft,
   )}</text>
-  <text x="1116" y="540" text-anchor="end" fill="#6E6B64" font-family="Consolas, 'Courier New', monospace" font-size="18">${escapeXml(
+  <text x="1116" y="540" text-anchor="end" fill="#5E564E" font-family="Consolas, 'Courier New', monospace" font-size="18">${escapeXml(
     footerRight,
   )}</text>
 </svg>`;

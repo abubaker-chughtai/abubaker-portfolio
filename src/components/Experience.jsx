@@ -13,11 +13,11 @@ export default function Experience() {
           />
         </Reveal>
 
-        <ol className="m-0 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0">
+        <ol className="m-0 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)] p-0">
           {experience.map((job) => (
-            <li key={`${job.role}-${job.company}`} className="py-5 sm:py-7">
+            <li key={`${job.role}-${job.company}`} className="py-7 sm:py-9">
               <Reveal>
-                <div className="grid gap-3 md:grid-cols-[13.5rem_1fr] md:gap-8">
+                <div className="grid gap-3 md:grid-cols-[15rem_1fr] md:gap-12">
                   <div className="nb-mono tracking-[0.01em] text-[var(--text-muted)] md:pt-1">
                     {job.period}
                   </div>
@@ -26,11 +26,11 @@ export default function Experience() {
                     <h3 className="text-[length:var(--text-h3)] font-medium text-[var(--text-ink)]">
                       {job.role}
                     </h3>
-                    <p className="mt-1 text-[0.9375rem] font-medium text-[var(--text-secondary)]">
+                    <p className="mt-1 text-[0.96875rem] font-medium text-[var(--accent)]">
                       {job.company}
                     </p>
 
-                    <ul className="mt-3.5 max-w-[65ch] space-y-2 pl-4 text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
+                    <ul className="mt-3.5 max-w-[65ch] space-y-2.5 pl-4 text-[1rem] leading-[1.64] text-[var(--text-secondary)]">
                       {job.bullets.map((bullet, idx) =>
                         typeof bullet === "string" ? (
                           <li key={bullet}>{bullet}</li>

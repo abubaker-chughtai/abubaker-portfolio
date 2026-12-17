@@ -22,10 +22,10 @@ export default function About() {
           />
         </Reveal>
 
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start lg:gap-12">
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-start lg:gap-14">
           <Reveal>
-            <div className="max-w-[63ch] space-y-4 text-[1rem] leading-[1.68] text-[var(--text-secondary)]">
-              <p className="text-[var(--text-ink)]">
+            <div className="max-w-[63ch] space-y-5 text-[1rem] leading-[1.7] text-[var(--text-secondary)]">
+              <p className="font-editorial text-[1.15rem] leading-[1.58] text-[var(--text-ink)] sm:text-[1.25rem]">
                 I’m a full-stack engineer and product builder in Lahore focused on reliable software for real-world workflows. I built BuildCalcs ({bc.calculators} free DIY material calculators and {bc.guides} guides for US homeowners), co-founded SchoolOS AI where I lead technical architecture, testing, and deployment ahead of its first school pilot, and co-founded SkyBizz Technologies with{" "}
                 <a
                   href="https://aazibshahbaz.me"
@@ -47,15 +47,18 @@ export default function About() {
           </Reveal>
 
           <Reveal>
-            <aside aria-labelledby="now-heading" className="nb-card rounded-md border-l-2 border-l-[var(--accent)] p-5 sm:p-6">
+            <aside
+              aria-labelledby="now-heading"
+              className="rounded-[4px] border border-[var(--border-hairline)] border-t-2 border-t-[var(--accent)] bg-[var(--bg-surface)] p-6"
+            >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
-                <h3 id="now-heading" className="font-editorial text-[1.25rem] font-medium">
+                <h3 id="now-heading" className="font-editorial text-[1.35rem] font-medium">
                   Now
                 </h3>
                 <span className="nb-mono text-[var(--text-muted)]">Lahore · 2026</span>
               </div>
 
-              <ul className="mt-4 list-none space-y-3 p-0 text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
+              <ul className="mt-4 list-none space-y-3.5 p-0 text-[0.9375rem] leading-[1.58] text-[var(--text-secondary)]">
                 {NOW_ITEMS.map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <span

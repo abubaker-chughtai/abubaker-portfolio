@@ -13,19 +13,19 @@ export default function Education() {
           />
         </Reveal>
 
-        <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-14">
           <Reveal>
-            <div className="nb-card divide-y divide-[var(--border-hairline)] rounded-md">
+            <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)]">
               {education.map((item) => (
                 <div
                   key={item.title}
-                  className="flex flex-col justify-between gap-1 p-5 sm:flex-row sm:items-baseline sm:gap-4"
+                  className="flex flex-col justify-between gap-1.5 py-5 sm:flex-row sm:items-baseline sm:gap-6 sm:py-6"
                 >
                   <div>
-                    <h3 className="text-[1.125rem] font-medium text-[var(--text-ink)]">
+                    <h3 className="text-[1.2rem] font-medium text-[var(--text-ink)]">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[0.9375rem] text-[var(--text-secondary)]">
+                    <p className="mt-1 text-[0.96875rem] text-[var(--text-secondary)]">
                       {item.school}
                     </p>
                   </div>
@@ -38,17 +38,15 @@ export default function Education() {
           </Reveal>
 
           <Reveal>
-            <article className="nb-card flex h-full flex-col justify-between rounded-md p-5">
-              <div>
-                <p className="nb-mono text-[var(--text-muted)]">Course Research Paper</p>
-                <h3 className="mt-2 text-[1.125rem] font-medium text-[var(--text-ink)]">
-                  {research.title}
-                </h3>
-                <p className="mt-2 text-[0.9375rem] leading-[1.58] text-[var(--text-secondary)]">
-                  {research.note}
-                </p>
-              </div>
-              <p className="nb-mono mt-4 border-t border-[var(--border-hairline)] pt-3 text-[var(--text-muted)]">
+            <article className="border-l-2 border-l-[var(--accent)] pl-6">
+              <p className="nb-mono text-[var(--accent)]">Course Research Paper</p>
+              <h3 className="mt-2 text-[1.25rem] font-medium leading-[1.3] text-[var(--text-ink)]">
+                {research.title}
+              </h3>
+              <p className="mt-2.5 text-[0.96875rem] leading-[1.6] text-[var(--text-secondary)]">
+                {research.note}
+              </p>
+              <p className="nb-mono mt-4 text-[var(--text-muted)]">
                 {research.authors}
               </p>
             </article>

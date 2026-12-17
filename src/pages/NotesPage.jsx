@@ -33,15 +33,17 @@ export default function NotesPage() {
             Technical notes on formula integrity across BuildCalcs and multi-school database isolation in SchoolOS AI.
           </p>
 
-          <div className="mt-9 grid gap-6 md:grid-cols-2">
-            {notes.map((note) => (
+          <div className="mt-10 grid border-y border-[var(--border-neutral)] divide-y divide-[var(--border-hairline)] md:grid-cols-2 md:divide-x md:divide-y-0">
+            {notes.map((note, idx) => (
               <article
                 key={note.slug}
-                className="nb-card flex flex-col justify-between rounded-md p-6 sm:p-7"
+                className={`flex flex-col justify-between py-7 md:py-9 ${
+                  idx === 0 ? "md:pr-9 lg:pr-12" : "md:pl-9 lg:pl-12"
+                }`}
               >
                 <div>
                   <div className="nb-mono flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)]">
-                    <span>
+                    <span className="text-[var(--accent)]">
                       Note {note.index} · {note.relatedStudy.name}
                     </span>
                     <time dateTime={note.published}>{note.publishedLabel}</time>

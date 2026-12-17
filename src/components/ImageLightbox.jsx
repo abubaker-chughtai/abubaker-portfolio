@@ -44,7 +44,7 @@ export default function ImageLightbox({ shot, onClose }) {
                 {shot.windowLabel || "Product screenshot"}
               </span>
               {shot.badge ? (
-                <span className="nb-mono rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[var(--text-muted)]">
+                <span className="nb-mono rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] px-2 py-0.5 text-[var(--text-muted)]">
                   {shot.badge}
                 </span>
               ) : null}

@@ -14,7 +14,7 @@ export default function NotFoundPage() {
     <div className="nb-page-enter">
       <section className="py-14 sm:py-20">
         <div className="nb-container">
-          <div className="nb-surface max-w-[44rem] rounded-md p-6 sm:p-10">
+          <div className="max-w-[44rem] rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-6 sm:p-10">
             <p className="nb-mono text-[var(--accent)]">404 · Not Found</p>
 
             <h1 className="mt-2.5 text-[length:var(--text-h1)] leading-[1.08] tracking-[-0.024em]">

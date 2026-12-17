@@ -15,7 +15,7 @@ function DotGridPattern({ id }) {
 export default function ArchitectureDiagram({ type }) {
   if (type === "buildcalcs") {
     return (
-      <figure className="nb-card m-0 rounded-md p-4 sm:p-6">
+      <figure className="m-0 rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-4 sm:p-6">
         {/* Desktop SVG */}
         <svg
           role="img"
@@ -110,7 +110,7 @@ export default function ArchitectureDiagram({ type }) {
 
   if (type === "skybizz") {
     return (
-      <figure className="nb-card m-0 rounded-md p-4 sm:p-6">
+      <figure className="m-0 rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-4 sm:p-6">
         {/* Desktop SVG */}
         <svg
           role="img"
@@ -204,7 +204,7 @@ export default function ArchitectureDiagram({ type }) {
   }
 
   return (
-    <figure className="nb-card m-0 rounded-md p-4 sm:p-6">
+    <figure className="m-0 rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-4 sm:p-6">
       {/* Desktop SVG */}
       <svg
         role="img"

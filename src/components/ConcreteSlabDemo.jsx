@@ -56,7 +56,7 @@ export default function ConcreteSlabDemo() {
   return (
     <div
       id="interactive-slab-demo"
-      className="nb-card mt-6 rounded-md p-5 sm:p-6"
+      className="mt-6 rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-5 sm:p-7"
       data-testid="buildcalcs-interactive-demo"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
@@ -97,7 +97,7 @@ export default function ConcreteSlabDemo() {
             onClick={() => handleUnitChange("imperial")}
             className={`min-h-[2.75rem] cursor-pointer rounded px-3 nb-mono transition-colors ${
               slabState.unitSystem === "imperial"
-                ? "bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
+                ? "bg-[var(--btn-primary-bg)] font-medium text-[var(--btn-primary-text)]"
                 : "bg-transparent text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
             }`}
           >
@@ -109,7 +109,7 @@ export default function ConcreteSlabDemo() {
             onClick={() => handleUnitChange("metric")}
             className={`min-h-[2.75rem] cursor-pointer rounded px-3 nb-mono transition-colors ${
               slabState.unitSystem === "metric"
-                ? "bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
+                ? "bg-[var(--btn-primary-bg)] font-medium text-[var(--btn-primary-text)]"
                 : "bg-transparent text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
             }`}
           >
@@ -213,8 +213,8 @@ export default function ConcreteSlabDemo() {
                 onClick={() => setSlabState((prev) => ({ ...prev, wastePercent: pct }))}
                 className={`min-h-[2.875rem] cursor-pointer rounded border px-2 nb-mono transition-colors ${
                   slabState.wastePercent === pct
-                    ? "border-[var(--text-ink)] bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
-                    : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
+                    ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] font-medium text-[var(--btn-primary-text)]"
+                    : "border-[var(--border-strong)] bg-[var(--bg-paper)] text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
                 {pct}%

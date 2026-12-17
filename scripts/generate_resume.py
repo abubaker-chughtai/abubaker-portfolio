@@ -26,12 +26,12 @@ BC = METRICS["buildcalcs"]
 NPM_PKG = METRICS["buildcalcsNpm"]
 POS = METRICS["positioning"]
 
-# "Engineer's Notebook" palette tokens
-INK = colors.HexColor("#141413")
-SECONDARY = colors.HexColor("#55534E")
-MUTED = colors.HexColor("#6E6B64")
-ACCENT = colors.HexColor("#B53D22")
-LINE = colors.HexColor("#D8D4CB")
+# Ivory & Oxblood palette tokens
+INK = colors.HexColor("#24211E")
+SECONDARY = colors.HexColor("#544D46")
+MUTED = colors.HexColor("#5E564E")
+ACCENT = colors.HexColor("#70343B")
+LINE = colors.HexColor("#C8B8A6")
 
 styles = getSampleStyleSheet()
 styles.add(
@@ -138,7 +138,7 @@ def section(title):
 
 
 def role_row(title, org, dates):
-    left = Paragraph(f"{title}<br/><font color='#55534E'>{org}</font>", styles["Job"])
+    left = Paragraph(f"{title}<br/><font color='#544D46'>{org}</font>", styles["Job"])
     right = Paragraph(dates, styles["Meta"])
     table = Table([[left, right]], colWidths=[142 * mm, 40 * mm])
     table.setStyle(
@@ -166,10 +166,10 @@ header_left = [
 header_right = Paragraph(
     "Lahore, Punjab, Pakistan<br/>"
     "0323 1011927 | mabubakerchughtai120@gmail.com<br/>"
-    "<link href='https://www.linkedin.com/in/abubaker-chughtai-a386aa337' color='#B53D22'>LinkedIn</link> | "
-    "<link href='https://github.com/abubaker-chughtai' color='#B53D22'>GitHub</link> | "
-    "<link href='https://www.npmjs.com/package/buildcalcs' color='#B53D22'>npm</link> | "
-    "<link href='https://abubakerchughtai.me/' color='#B53D22'>abubakerchughtai.me</link>",
+    "<link href='https://www.linkedin.com/in/abubaker-chughtai-a386aa337' color='#70343B'>LinkedIn</link> | "
+    "<link href='https://github.com/abubaker-chughtai' color='#70343B'>GitHub</link> | "
+    "<link href='https://www.npmjs.com/package/buildcalcs' color='#70343B'>npm</link> | "
+    "<link href='https://abubakerchughtai.me/' color='#70343B'>abubakerchughtai.me</link>",
     styles["Contact"],
 )
 header = Table([[header_left, header_right]], colWidths=[108 * mm, 74 * mm])
@@ -217,7 +217,7 @@ experience = [
         "SchoolOS AI - Lahore",
         "Aug 2026 - Present",
         [
-            "Lead technical architecture, development, automated testing and deployment for a multi-school platform in Pakistan (pilot in preparation), working with Co-Founder & Product Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
+            "Lead technical architecture, development, automated testing and deployment for a multi-school platform in Pakistan (pilot in preparation), working with Co-Founder & Product Lead <link href='https://aazibshahbaz.me' color='#70343B'>Muhammad Aazib Shahbaz</link>.",
             "Built admissions, attendance with fingerprint devices, timetable, diary, PKR fees and challans, results, parent/student portals, and an AI assistant in English, Urdu and Roman Urdu.",
             "Configured multi-school PostgreSQL row-level security policies, role-based access, Super Admin console, nightly encrypted backups and error monitoring.",
         ],
@@ -229,7 +229,7 @@ experience = [
         [
             "Gathered requirements from trading businesses and designed daily ERP workflows—bills, customer ledger (khata), petty cash, GRN and rate list—using the names staff already use.",
             "Set owner-first business rules (owner-only bill price edits, credit approvals, cost and profit visibility; solo-owner operation) and cut unused scope to keep screens simple.",
-            "Defined the SkyBizz Cloud scope register, online-first pilot and business-type packs, and verified each Desktop release against real business use with Technical Lead <link href='https://aazibshahbaz.me' color='#B53D22'>Muhammad Aazib Shahbaz</link>.",
+            "Defined the SkyBizz Cloud scope register, online-first pilot and business-type packs, and verified each Desktop release against real business use with Technical Lead <link href='https://aazibshahbaz.me' color='#70343B'>Muhammad Aazib Shahbaz</link>.",
         ],
     ),
     (
@@ -297,14 +297,14 @@ education = Table(
     [
         [
             Paragraph(
-                "<b>BS Software Engineering</b> — <font color='#55534E'>University of Management and Technology (UMT), Lahore</font>",
+                "<b>BS Software Engineering</b> — <font color='#544D46'>University of Management and Technology (UMT), Lahore</font>",
                 styles["Body"],
             ),
             Paragraph("Oct 2024 - Present", styles["Meta"]),
         ],
         [
             Paragraph(
-                "<b>ICS (Physics)</b> — <font color='#55534E'>Crescent Model Higher Secondary School</font>",
+                "<b>ICS (Physics)</b> — <font color='#544D46'>Crescent Model Higher Secondary School</font>",
                 styles["Body"],
             ),
             Paragraph("Aug 2022 - Apr 2024", styles["Meta"]),

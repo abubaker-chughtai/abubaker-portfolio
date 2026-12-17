@@ -195,3 +195,25 @@ Once you finish reviewing the local build (`npm run preview`) and Git history (`
    npx vercel --prod
    ```
 6. Smoke-test `https://abubakerchughtai.me/`, `/work/buildcalcs/`, `/work/schoolos-ai/`, `/work/skybizz/`, `/notes/`, `/resume.html`, `/Abubaker-Chughtai-Resume.pdf`, and send one live test message via the contact form.
+
+---
+
+## 17. Phase 8 Addendum — Ivory & Oxblood Editorial Portfolio Elevation (2026-12-17)
+
+- **Visual Identity & Dark Theme:** Migrated light mode to Ivory (`#F5F1E8`), Vellum (`#FCF9F3`), Charcoal ink (`#24211E`, `14.21:1` on paper), Oxblood accent (`#70343B`, `8.30:1` on paper / `8.91:1` on surface & primary CTAs), and Sandstone neutral rules (`#C8B8A6`); paired with warm espresso dark mode (`#171412` canvas, `#201C19` surface, `#F3EDE2` ink, `#D98A93` muted rose-oxblood accent at `6.99:1` on paper). Preserved `#15803D` / `#22C55E` availability dot contrast and added `accent-color` + `@media (forced-colors: active)` support.
+- **Editorial Layout & Product Prominence:** Widened `--container-max` to `78rem` (`1248px`), enlarged the desktop portrait (`Hero.jsx`) to `320px–368px` (`w-[20rem] xl:w-[22rem] 2xl:w-[23rem]`) without altering the original photograph, surfaced a 3-column milestone ledger (`48`, `1,164`, `2`), removed glassmorphism in `Navbar.jsx`, and converted `Projects.jsx`, `NotesPreview.jsx`, `Skills.jsx`, `Education.jsx`, and `CaseStudyPage.jsx` from bordered card boxes and chrome dots into unboxed hairline spreads and single-layer linen stages.
+- **Resume & OG Synchronization:** Updated `scripts/resume.template.html`, `scripts/generate_resume.py`, clipped Oxblood-spined `scripts/generate-og.mjs` cards (`public/og/*.png`), `public/favicon.svg`, and `public/Abubaker-Chughtai-Resume.pdf` (`969,608` bytes, 1 A4 page).
+- **Phase 8 Verification Gates (All Passed After Final Edits):**
+  - `npm run test:unit`: **7/7** passed (`100.9ms`).
+  - `npx oxlint --deny-warnings`: **0 warnings, 0 errors** (`42` files, `104` rules, `33ms`).
+  - `npm run build`: `dist/assets/index-B5F3s3cN.js` `384.79 kB` (`109.41 kB` gzip); `dist/assets/index-CJZ1wLpT.css` `42.30 kB` (`8.50 kB` gzip).
+  - `npm run test:e2e`: **33/33** passed (`42.9s`, `0` horizontal overflow across `320–1920px`, `0` `axe-core` violations across all 9 routes in light & dark, Hero above-the-fold across `1366×768`, `1280×800`, and `375×812`, 1-page A4 resume print check).
+  - **Lighthouse 13 (`.cache/lighthouse-phase8-results.json`, `0` CLS across all routes):**
+    - Mobile `/`: `100 / 100 / 100 / 100` (`LCP 0.76s`, `TBT 64ms`)
+    - Mobile `/work/buildcalcs/`: `99 / 100 / 100 / 100` (`LCP 0.81s`, `TBT 134ms`)
+    - Mobile `/work/schoolos-ai/`: `100 / 100 / 100 / 100` (`LCP 0.76s`, `TBT 37ms`)
+    - Mobile `/work/skybizz/`: `100 / 100 / 100 / 100` (`LCP 0.91s`, `TBT 5ms`)
+    - Mobile `/notes/`: `100 / 100 / 100 / 100` (`LCP 0.77s`, `TBT 14ms`)
+    - Desktop (all 5 routes): `100 / 100 / 100 / 100` (`LCP 0.37s–0.50s`, `TBT 0ms`)
+  - **Visual QA Captures (local `.cache/screenshots/`):** Before (`phase8-before/{light,dark}/`) and after (`phase8-after/{light,dark}/`) PNGs at `1366px` and `375px` visually inspected cleanly.
+- **Limitations:** Not pushed to GitHub or deployed to Vercel; ReportLab is not installed in the active Python environment so `public/Abubaker-Chughtai-Resume.pdf` was rendered via Chromium (`page.pdf`) while keeping `scripts/generate_resume.py` color tokens synchronized; before/after screenshots remain local in gitignored `.cache/screenshots/`.

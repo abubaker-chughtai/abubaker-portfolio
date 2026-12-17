@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "portfolio-theme";
-const LIGHT_BG = "#F6F4EF";
-const DARK_BG = "#0E0E0C";
+const LIGHT_BG = "#F5F1E8";
+const DARK_BG = "#171412";
 
 export function applyThemeToDom(theme, isExplicitOverride = true) {
   if (typeof document === "undefined") return;

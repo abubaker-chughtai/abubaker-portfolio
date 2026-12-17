@@ -162,3 +162,17 @@ Building on the Engineer's Notebook foundation, Phase 2 refines hierarchy, produ
    - Extended `scripts/prerender.mjs` with `BreadcrumbList` schemas across all flagship case studies and engineering notes, added a `SoftwareSourceCode` node on `/work/buildcalcs/` linking to `buildcalcs` on npm and GitHub, preloaded `/images/work/skybizz-desktop-dashboard.avif` on `/work/skybizz/`, and updated `public/sitemap.xml` (`2026-12-17`).
 3. **Contact Conversion Guardrails:**
    - Expanded `Contact.jsx` topics to include `Business partnership` alongside hiring, freelance, and product options, and added an in-flight submit lock plus a 30-second duplicate-submission guard (`data-testid="contact-duplicate"`).
+
+---
+
+## 10. Phase 8 Evolution — Ivory & Oxblood Editorial Elevation (2026-12-17)
+
+1. **Ivory & Oxblood Palette & Warm Dark Mode (`src/index.css`, `index.html`, `src/utils/theme.js`, `public/favicon.svg`):**
+   - Light theme uses Ivory `#F5F1E8` canvas, `#FCF9F3` vellum surface, `#EBE4D6` subtle hover fill, `#E6DDCE` stage mat, `#24211E` Charcoal primary ink (`14.21:1` on paper, `15.24:1` on surface), `#544D46` secondary ink (`7.37:1`), `#5E564E` muted ink (`6.39:1`), `#70343B` Oxblood signature accent (`8.30:1` on paper, `8.91:1` on surface), `#C8B8A6` Sandstone neutral rules, `#7E7062` strong borders (`4.56:1` on surface), and `#FCF9F3` text on `#70343B` primary buttons (`8.91:1`).
+   - Dark theme uses `#171412` warm espresso canvas, `#201C19` surface, `#2A2420` subtle fill, `#12100E` stage mat, `#F3EDE2` primary ink (`15.74:1`), `#CEC4B7` secondary ink (`10.66:1`), `#A89C8F` muted ink (`6.83:1`), `#D98A93` muted rose-oxblood accent (`6.99:1` on paper, `6.45:1` on surface), and `#8E7F70` strong borders (`4.73:1` on paper).
+   - Preserves green availability status dot (`#15803D` light / `#22C55E` dark), adds `accent-color: var(--accent)` and `@media (forced-colors: active)` support.
+2. **Wider Broadsheet Layout, Hero Portrait & Unboxed Showcase:**
+   - Widened `--container-max` from `72rem` (`1152px`) to `78rem` (`1248px`) with restrained vertical rhythm (`--space-section: clamp(3.5rem, 6vw, 5.5rem)`).
+   - Expanded `Hero.jsx` desktop portrait to `w-[20rem] xl:w-[22rem] 2xl:w-[23rem]` (`320px–368px` wide, `352px` at `1366px`) paired with a 3-column hairline milestone ledger (`48`, `1,164`, `2`) and unmistakable Oxblood primary CTAs while fitting cleanly above the fold (`1366×768`, `1280×800`, and `375×812`).
+   - Removed nested card boxes, macOS traffic-light chrome bars, and drop shadows across `Projects.jsx`, `NotesPreview.jsx`, `Skills.jsx`, `Education.jsx`, and `CaseStudyPage.jsx` in favor of open hairline-ruled spreads and calm linen product mats (`--bg-stage`).
+   - Synchronized `scripts/resume.template.html`, `scripts/generate_resume.py`, `public/Abubaker-Chughtai-Resume.pdf` (1 exact A4 page), and clipped Oxblood-spined `public/og/*.png` assets.

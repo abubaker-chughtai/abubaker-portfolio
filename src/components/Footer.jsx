@@ -12,9 +12,9 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[var(--border-hairline)] py-8">
+    <footer className="border-t border-[var(--border-neutral)] py-9">
       <div className="nb-container flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {FOOTER_LINKS.map((link) => (
             <a
               key={link.label}
@@ -28,7 +28,7 @@ export default function Footer() {
           ))}
         </nav>
 
-        <p className="text-[0.875rem] text-[var(--text-muted)]">
+        <p className="nb-mono text-[var(--text-muted)]">
           © {CURRENT_YEAR} {profile.name} · Lahore, Pakistan
         </p>
       </div>

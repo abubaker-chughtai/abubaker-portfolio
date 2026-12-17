@@ -12,7 +12,7 @@
     <meta name="author" content="Abubaker Chughtai" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F6F4EF" />
+    <meta name="theme-color" content="#F5F1E8" />
     <link rel="canonical" href="https://abubakerchughtai.me/resume.html" />
     <meta property="og:title" content="Resume — Abubaker Chughtai | Full-Stack Engineer" />
     <meta
@@ -72,28 +72,32 @@
       :root,
       html[data-theme="light"] {
         color-scheme: light;
-        --bg-paper: #F6F4EF;
-        --bg-surface: #FFFFFF;
-        --bg-subtle: #ECE9E1;
-        --text-ink: #141413;
-        --text-secondary: #55534E;
-        --text-muted: #6E6B64;
-        --border-hairline: rgba(20, 20, 19, 0.12);
-        --border-strong: rgba(20, 20, 19, 0.24);
-        --accent: #B53D22;
+        --bg-paper: #F5F1E8;
+        --bg-surface: #FCF9F3;
+        --bg-subtle: #EBE4D6;
+        --text-ink: #24211E;
+        --text-secondary: #544D46;
+        --text-muted: #5E564E;
+        --border-hairline: rgba(126, 112, 98, 0.28);
+        --border-strong: #7E7062;
+        --accent: #70343B;
+        --btn-primary-bg: #70343B;
+        --btn-primary-text: #FCF9F3;
       }
 
       html[data-theme="dark"] {
         color-scheme: dark;
-        --bg-paper: #0E0E0C;
-        --bg-surface: #171715;
-        --bg-subtle: #1F1F1C;
-        --text-ink: #F2F0EA;
-        --text-secondary: #C9C5BC;
-        --text-muted: #9C978C;
-        --border-hairline: rgba(242, 240, 234, 0.12);
-        --border-strong: rgba(242, 240, 234, 0.24);
-        --accent: #E46F50;
+        --bg-paper: #171412;
+        --bg-surface: #201C19;
+        --bg-subtle: #2A2420;
+        --text-ink: #F3EDE2;
+        --text-secondary: #CEC4B7;
+        --text-muted: #A89C8F;
+        --border-hairline: rgba(200, 184, 166, 0.20);
+        --border-strong: #8E7F70;
+        --accent: #D98A93;
+        --btn-primary-bg: #D98A93;
+        --btn-primary-text: #171412;
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -158,9 +162,9 @@
       }
 
       .btn-primary {
-        background: var(--text-ink);
-        border-color: var(--text-ink);
-        color: var(--bg-paper);
+        background: var(--btn-primary-bg);
+        border-color: var(--btn-primary-bg);
+        color: var(--btn-primary-text);
       }
 
       .sheet {
@@ -168,7 +172,8 @@
         margin: 16px auto 40px;
         background: var(--bg-surface);
         border: 1px solid var(--border-hairline);
-        border-radius: 6px;
+        border-top: 3px solid var(--accent);
+        border-radius: 4px;
         padding: clamp(20px, 4.5vw, 44px) clamp(18px, 5vw, 48px);
       }
 
@@ -276,11 +281,11 @@
         :root, html[data-theme="dark"], html[data-theme="light"] {
           --bg-paper: #FFFFFF;
           --bg-surface: #FFFFFF;
-          --text-ink: #141413;
-          --text-secondary: #33322E;
-          --text-muted: #55534E;
-          --border-hairline: #D8D4CB;
-          --accent: #B53D22;
+          --text-ink: #24211E;
+          --text-secondary: #544D46;
+          --text-muted: #5E564E;
+          --border-hairline: #C8B8A6;
+          --accent: #70343B;
         }
         body {
           background: #FFFFFF;
@@ -292,6 +297,7 @@
           margin: 0;
           padding: 0;
           border: 0;
+          border-top: 0;
           max-width: none;
         }
         .head { gap: 12px; padding-bottom: 7px; }

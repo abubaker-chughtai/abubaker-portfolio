@@ -33,15 +33,7 @@ function ProductFrame({
   const frameLabel = shot.windowLabel || windowLabel;
   return (
     <figure className="m-0 min-w-0">
-      <div className="nb-product-stage">
-        <div className="nb-product-stage-bar" aria-hidden="true">
-          <span className="nb-product-stage-dots">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className="nb-mono truncate text-[var(--text-muted)]">{frameLabel}</span>
-        </div>
+      <div className="overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[var(--shadow-frame)]">
         <picture className="block bg-[var(--bg-surface)]">
           <source srcSet={shot.avif} type="image/avif" />
           <img
@@ -148,10 +140,15 @@ export default function CaseStudyPage({ slug }) {
             <span>All selected work</span>
           </a>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <span className="nb-mono text-[var(--accent)]">Case Study {study.index}</span>
-            <span className="nb-mono inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[var(--text-ink)]">
-              <span className={`inline-block h-1.5 w-1.5 rounded-full ${statusDotClass}`} aria-hidden="true" />
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <span className="nb-mono uppercase tracking-[0.06em] text-[var(--accent)]">
+              Case Study {study.index}
+            </span>
+            <span className="text-[var(--border-strong)]" aria-hidden="true">
+              /
+            </span>
+            <span className="nb-mono inline-flex items-center gap-2 text-[var(--text-ink)]">
+              <span className={`inline-block h-2 w-2 rounded-full ${statusDotClass}`} aria-hidden="true" />
               <span>{study.status}</span>
             </span>
           </div>
@@ -165,7 +162,7 @@ export default function CaseStudyPage({ slug }) {
           </p>
 
           {/* Overview Spec Ledger */}
-          <dl className="nb-card mt-6 grid gap-5 rounded-md p-5 sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
+          <dl className="mt-7 grid gap-5 border-y border-[var(--border-neutral)] py-5 sm:grid-cols-2 lg:grid-cols-4 sm:py-6">
             <div className="min-w-0">
               <dt className="nb-mono text-[var(--text-muted)]">Role</dt>
               <dd className="m-0 mt-1 text-[0.9375rem] font-medium text-[var(--text-ink)]">
@@ -268,7 +265,7 @@ export default function CaseStudyPage({ slug }) {
 
           {/* Hiring-Manager Executive Summary Band */}
           {study.executiveSummary?.length ? (
-            <dl className="nb-surface mt-4 grid gap-4 rounded-md p-5 md:grid-cols-3 md:divide-x md:divide-[var(--border-hairline)] sm:p-6">
+            <dl className="mt-5 grid gap-5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:grid-cols-3 md:divide-x md:divide-[var(--border-hairline)] sm:p-6">
               {study.executiveSummary.map((item, idx) => (
                 <div key={item.label} className={idx > 0 ? "md:pl-5" : ""}>
                   <dt className="nb-mono text-[var(--accent)]">{item.label}</dt>
@@ -282,7 +279,7 @@ export default function CaseStudyPage({ slug }) {
 
           {/* Prominent Hero Product Capture */}
           {study.screenshots?.hero ? (
-            <div className="mt-6 rounded-md bg-[var(--bg-stage)] p-3 sm:p-5">
+            <div className="mt-7 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-stage)] p-3 sm:p-5">
               <ProductFrame
                 windowLabel={study.windowLabel || study.name}
                 shot={study.screenshots.hero}
@@ -296,8 +293,8 @@ export default function CaseStudyPage({ slug }) {
       </section>
 
       {/* Main Case Study Body + Responsive TOC */}
-      <div className="border-t border-[var(--border-hairline)] py-9 sm:py-12">
-        <div className="nb-container grid gap-10 lg:grid-cols-[14.5rem_1fr] lg:items-start lg:gap-14">
+      <div className="border-t border-[var(--border-neutral)] py-10 sm:py-14">
+        <div className="nb-container grid gap-10 lg:grid-cols-[15rem_1fr] lg:items-start lg:gap-16">
           {/* Desktop Sticky TOC Rail */}
           <nav
             aria-label="Case study sections"
@@ -357,7 +354,7 @@ export default function CaseStudyPage({ slug }) {
               </h2>
 
               {study.slug === "buildcalcs" ? (
-                <dl className="nb-card mt-5 grid grid-cols-2 divide-x divide-y divide-[var(--border-hairline)] rounded-md sm:grid-cols-4 sm:divide-y-0">
+                <dl className="mt-5 grid grid-cols-2 divide-x divide-y divide-[var(--border-hairline)] rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] sm:grid-cols-4 sm:divide-y-0">
                   <div className="p-4">
                     <dt className="nb-mono text-[var(--text-muted)]">Calculators</dt>
                     <dd className="m-0 mt-1 font-editorial text-[1.75rem] font-medium leading-none text-[var(--text-ink)]">
@@ -401,7 +398,7 @@ export default function CaseStudyPage({ slug }) {
               {study.products ? (
                 <div className="mt-6 grid gap-5 md:grid-cols-2">
                   {study.products.map((product) => (
-                    <div key={product.name} className="nb-card flex min-w-0 flex-col justify-between rounded-md p-5 sm:p-6">
+                    <div key={product.name} className="flex min-w-0 flex-col justify-between rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-5 sm:p-6">
                       <div>
                         <p className="nb-mono text-[var(--accent)]">{product.badge}</p>
                         <h3 className="mt-1.5 text-[length:var(--text-h3)] font-medium text-[var(--text-ink)]">
@@ -442,7 +439,7 @@ export default function CaseStudyPage({ slug }) {
                   </h2>
                 </div>
                 {study.demoBadge ? (
-                  <span className="nb-mono rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[var(--text-ink)]">
+                  <span className="nb-mono rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[var(--text-ink)]">
                     {study.demoBadge}
                   </span>
                 ) : null}
@@ -456,7 +453,7 @@ export default function CaseStudyPage({ slug }) {
 
               {/* BuildCalcs & SchoolOS AI Detail + Mobile Device Showcase */}
               {study.screenshots?.detail && study.screenshots?.mobile ? (
-                <div className="mt-6 grid gap-6 rounded-md bg-[var(--bg-stage)] p-3.5 sm:p-5 md:grid-cols-[1.45fr_0.55fr] md:items-start">
+                <div className="mt-6 grid gap-6 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-stage)] p-3.5 sm:p-5 md:grid-cols-[1.45fr_0.55fr] md:items-start">
                   <ProductFrame
                     windowLabel={study.windowLabel || study.name}
                     shot={study.screenshots.detail}
@@ -501,7 +498,7 @@ export default function CaseStudyPage({ slug }) {
 
               {/* BuildCalcs Worked-Example Diagram Capture */}
               {study.screenshots?.diagram ? (
-                <div className="mt-5 rounded-md bg-[var(--bg-stage)] p-3.5 sm:p-5">
+                <div className="mt-5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-stage)] p-3.5 sm:p-5">
                   <ProductFrame
                     windowLabel={`${study.windowLabel || study.name} · worked diagram`}
                     shot={study.screenshots.diagram}
@@ -512,7 +509,7 @@ export default function CaseStudyPage({ slug }) {
 
               {/* SkyBizz Enlargeable Desktop v1.0.3 Gallery */}
               {study.screenshots?.gallery?.length ? (
-                <div className="mt-6 grid gap-5 rounded-md bg-[var(--bg-stage)] p-3.5 sm:grid-cols-2 sm:p-5">
+                <div className="mt-6 grid gap-5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-stage)] p-3.5 sm:grid-cols-2 sm:p-5">
                   {study.screenshots.gallery.map((shot, idx) => (
                     <div
                       key={shot.webp}
@@ -592,7 +589,7 @@ export default function CaseStudyPage({ slug }) {
                 }`}
               >
                 {study.decisions.map((decision, idx) => (
-                  <div key={decision.title} className="nb-card rounded-md p-5 sm:p-6">
+                  <div key={decision.title} className="rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-5 sm:p-6">
                     <p className="nb-mono text-[var(--accent)]">
                       Decision {String(idx + 1).padStart(2, "0")}
                     </p>
@@ -635,7 +632,7 @@ export default function CaseStudyPage({ slug }) {
                 </h2>
                 <div className="mt-5 space-y-5">
                   {study.challenges.map((ch, idx) => (
-                    <div key={ch.title} className="nb-card rounded-md p-5 sm:p-6">
+                    <div key={ch.title} className="rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-5 sm:p-6">
                       <p className="nb-mono text-[var(--accent)]">
                         Challenge {String(idx + 1).padStart(2, "0")}
                       </p>
@@ -676,20 +673,20 @@ export default function CaseStudyPage({ slug }) {
               </h2>
 
               {study.reflection ? (
-                <dl className="nb-card mt-5 divide-y divide-[var(--border-hairline)] rounded-md">
-                  <div className="p-5 sm:p-6">
+                <dl className="mt-5 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)]">
+                  <div className="py-5 sm:py-6">
                     <dt className="nb-mono text-[var(--accent)]">Lessons learned</dt>
                     <dd className="m-0 mt-1.5 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
                       {study.reflection.lessons}
                     </dd>
                   </div>
-                  <div className="p-5 sm:p-6">
+                  <div className="py-5 sm:py-6">
                     <dt className="nb-mono text-[var(--text-muted)]">Current limitations</dt>
                     <dd className="m-0 mt-1.5 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
                       {study.reflection.limitations}
                     </dd>
                   </div>
-                  <div className="p-5 sm:p-6">
+                  <div className="py-5 sm:py-6">
                     <dt className="nb-mono text-[var(--text-muted)]">Next steps</dt>
                     <dd className="m-0 mt-1.5 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-ink)]">
                       {study.reflection.nextSteps}
@@ -699,7 +696,7 @@ export default function CaseStudyPage({ slug }) {
               ) : null}
 
               {study.relatedNote ? (
-                <div className="nb-card mt-7 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
+                <div className="mt-7 flex flex-col justify-between gap-4 rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-5 sm:flex-row sm:items-center sm:p-6">
                   <div>
                     <p className="nb-mono text-[var(--accent)]">Related engineering note</p>
                     <p className="mt-1 font-editorial text-[1.15rem] text-[var(--text-ink)]">
@@ -718,7 +715,7 @@ export default function CaseStudyPage({ slug }) {
               ) : null}
 
               {/* Next Case Study Navigation */}
-              <div className="nb-card mt-5 flex flex-col justify-between gap-4 rounded-md p-5 sm:flex-row sm:items-center sm:p-6">
+              <div className="mt-5 flex flex-col justify-between gap-4 rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
                   <p className="nb-mono text-[var(--text-muted)]">Next case study</p>
                   <p className="mt-1 font-editorial text-[1.25rem] text-[var(--text-ink)]">

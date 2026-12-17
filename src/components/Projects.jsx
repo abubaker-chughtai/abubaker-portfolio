@@ -5,7 +5,7 @@ import { useRouter } from "../utils/router.js";
 import Reveal from "./Reveal.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
-function StatusBadge({ status, tone }) {
+function StatusLabel({ status, tone }) {
   const dotClass =
     tone === "live"
       ? "bg-[var(--status-available)]"
@@ -14,8 +14,8 @@ function StatusBadge({ status, tone }) {
         : "bg-[var(--text-ink)]";
 
   return (
-    <span className="nb-mono inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[var(--text-ink)]">
-      <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${dotClass}`} aria-hidden="true" />
+    <span className="nb-mono inline-flex items-center gap-2 text-[var(--text-ink)]">
+      <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${dotClass}`} aria-hidden="true" />
       <span>{status}</span>
     </span>
   );
@@ -44,34 +44,24 @@ export default function Projects() {
           />
         </Reveal>
 
-        {/* Flagship Product Cards: 1. BuildCalcs, 2. SchoolOS AI, 3. SkyBizz */}
-        <div className="space-y-8 sm:space-y-10">
+        {/* Flagship Editorial Spreads: 1. BuildCalcs, 2. SchoolOS AI, 3. SkyBizz */}
+        <div className="space-y-12 sm:space-y-16 lg:space-y-20">
           {caseStudyList.map((study) => {
             const displayTitle = study.cardTitle || study.headline;
             const previewShot = study.cardScreenshot || study.screenshots?.hero;
             return (
               <Reveal key={study.slug}>
-                <article className="nb-card group overflow-hidden rounded-md">
-                  <div className="grid lg:grid-cols-[1.28fr_0.72fr] lg:items-stretch">
-                    {/* Visual Product Stage */}
+                <article className="group border-t border-[var(--border-neutral)] pt-8 sm:pt-11">
+                  <div className="grid gap-7 lg:grid-cols-[1.45fr_0.95fr] lg:items-start lg:gap-12">
+                    {/* Prominent Unboxed Product Stage */}
                     {previewShot ? (
-                      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-stage)] p-2.5 sm:p-3.5 lg:flex lg:items-center lg:border-r lg:border-b-0">
+                      <div className="min-w-0">
                         <a
                           href={study.route}
                           onClick={(e) => handleInternalNav(e, study.route)}
-                          className="nb-product-stage block w-full no-underline"
+                          className="block rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-stage)] p-3 no-underline transition-colors hover:border-[var(--border-strong)] sm:p-4"
                         >
-                          <div className="nb-product-stage-bar" aria-hidden="true">
-                            <span className="nb-product-stage-dots">
-                              <span />
-                              <span />
-                              <span />
-                            </span>
-                            <span className="nb-mono truncate text-[var(--text-muted)]">
-                              {study.windowLabel || study.name}
-                            </span>
-                          </div>
-                          <div className="overflow-hidden bg-[var(--bg-surface)]">
+                          <div className="overflow-hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[var(--shadow-frame)]">
                             <picture className="block w-full">
                               <source srcSet={previewShot.avif} type="image/avif" />
                               <img
@@ -85,21 +75,30 @@ export default function Projects() {
                               />
                             </picture>
                           </div>
+                          <div className="mt-2.5 flex items-center justify-between gap-3 px-0.5">
+                            <span className="nb-mono truncate text-[var(--text-muted)]">
+                              {study.windowLabel || study.name}
+                            </span>
+                            <span className="nb-mono inline-flex shrink-0 items-center gap-1 text-[var(--accent)]">
+                              <span>Inspect case study</span>
+                              <ArrowRight size={14} className="nb-arrow-shift" aria-hidden="true" />
+                            </span>
+                          </div>
                         </a>
                       </div>
                     ) : null}
 
                     {/* Editorial Product Specification Column */}
-                    <div className="flex flex-col justify-between p-5 sm:p-6">
+                    <div className="flex min-w-0 flex-col justify-between">
                       <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="nb-mono text-[var(--text-muted)]">
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+                          <span className="nb-mono text-[var(--accent)]">
                             {study.index} · {study.role}
                           </span>
-                          <StatusBadge status={study.status} tone={study.statusTone} />
+                          <StatusLabel status={study.status} tone={study.statusTone} />
                         </div>
 
-                        <h3 className="mt-2.5 text-[length:var(--text-h3)] font-medium tracking-[-0.015em]">
+                        <h3 className="mt-3 text-[clamp(1.45rem,1.15rem+0.95vw,1.9rem)] font-medium leading-[1.18] tracking-[-0.018em]">
                           <a
                             href={study.route}
                             onClick={(e) => handleInternalNav(e, study.route)}
@@ -109,17 +108,17 @@ export default function Projects() {
                           </a>
                         </h3>
 
-                        <p className="mt-2 text-[0.96875rem] leading-[1.58] text-[var(--text-secondary)]">
+                        <p className="mt-3 text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
                           {study.outcomeOneLiner}
                         </p>
 
                         {/* Curated 3-row Verified Evidence Ledger */}
                         {study.cardEvidence?.length ? (
-                          <dl className="mt-3.5 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                          <dl className="mt-5 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
                             {study.cardEvidence.map((row) => (
                               <div
                                 key={row.label}
-                                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-1.5"
+                                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2"
                               >
                                 <dt className="nb-mono text-[var(--text-muted)]">{row.label}</dt>
                                 <dd className="m-0 text-[0.9375rem] font-medium text-[var(--text-ink)] sm:text-right">
@@ -131,12 +130,12 @@ export default function Projects() {
                         ) : null}
 
                         {/* Quiet Secondary Stack Summary */}
-                        <p className="nb-mono mt-3 text-[var(--text-muted)]">
+                        <p className="nb-mono mt-4 text-[var(--text-muted)]">
                           {study.stack.slice(0, 4).join(" · ")}
                         </p>
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
+                      <div className="mt-6 flex flex-wrap items-center gap-3">
                         <a
                           href={study.route}
                           onClick={(e) => handleInternalNav(e, study.route)}
@@ -175,20 +174,22 @@ export default function Projects() {
           })}
         </div>
 
-        {/* 4. Open-Source npm Package */}
+        {/* 4. Open-Source npm Package (Ruled Editorial Band) */}
         {npmProject ? (
-          <Reveal className="mt-8 sm:mt-10">
-            <article className="nb-card rounded-md p-5 sm:p-7">
-              <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <Reveal className="mt-12 sm:mt-16">
+            <article className="border-y border-[var(--border-neutral)] py-8 sm:py-9">
+              <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
                 <div>
-                  <div className="nb-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-muted)]">
+                  <div className="nb-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--accent)]">
                     <span>04 · Author &amp; Maintainer</span>
-                    <span>{npmProject.note || "Published on npm"}</span>
+                    <span className="text-[var(--text-muted)]">
+                      {npmProject.note || "Published on npm"}
+                    </span>
                   </div>
-                  <h3 className="mt-2 text-[length:var(--text-h3)] font-medium">
+                  <h3 className="mt-2.5 text-[length:var(--text-h3)] font-medium">
                     {npmProject.title}
                   </h3>
-                  <p className="mt-2 max-w-[65ch] text-[1rem] leading-[1.6] text-[var(--text-secondary)]">
+                  <p className="mt-2.5 max-w-[65ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
                     {npmProject.outcome}
                   </p>
                   <p className="nb-mono mt-3 text-[var(--text-muted)]">
@@ -224,31 +225,31 @@ export default function Projects() {
         ) : null}
 
         {/* 5. Compact "Other work" list (Course Projects) */}
-        <Reveal className="mt-10 sm:mt-12">
-          <div className="border-t border-[var(--border-hairline)] pt-7">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[1.125rem] font-medium text-[var(--text-ink)]">
+        <Reveal className="mt-12 sm:mt-14">
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
+              <h3 className="text-[1.25rem] font-medium text-[var(--text-ink)]">
                 Other work
               </h3>
               <span className="nb-mono text-[var(--text-muted)]">05 · Academic coursework · UMT</span>
             </div>
 
-            <ul className="mt-4 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0">
+            <ul className="m-0 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)] p-0">
               {courseProjects.map((project) => (
                 <li
                   key={project.id}
-                  className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+                  className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
                 >
                   <div>
-                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                      <span className="font-medium text-[var(--text-ink)]">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="text-[1.0625rem] font-medium text-[var(--text-ink)]">
                         {project.title}
                       </span>
-                      <span className="nb-mono text-[var(--text-muted)]">
+                      <span className="nb-mono text-[var(--accent)]">
                         {project.category}
                       </span>
                     </div>
-                    <p className="mt-1 max-w-[68ch] text-[0.9375rem] leading-[1.55] text-[var(--text-secondary)]">
+                    <p className="mt-1.5 max-w-[68ch] text-[0.96875rem] leading-[1.58] text-[var(--text-secondary)]">
                       {project.oneLiner}
                     </p>
                   </div>
@@ -257,7 +258,7 @@ export default function Projects() {
                     <span className="nb-mono text-[var(--text-muted)]">
                       {project.tech.join(" · ")}
                     </span>
-                    <span className="nb-mono text-[var(--text-secondary)]">
+                    <span className="nb-mono text-[var(--text-ink)]">
                       {project.year}
                     </span>
                   </div>

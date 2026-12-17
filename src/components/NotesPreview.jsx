@@ -24,19 +24,23 @@ export default function NotesPreview() {
           />
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {notes.map((note) => (
+        <div className="grid border-y border-[var(--border-neutral)] divide-y divide-[var(--border-hairline)] md:grid-cols-2 md:divide-x md:divide-y-0">
+          {notes.map((note, idx) => (
             <Reveal key={note.slug}>
-              <article className="nb-card flex h-full flex-col justify-between rounded-md p-5 sm:p-6">
+              <article
+                className={`flex h-full flex-col justify-between py-7 md:py-8 ${
+                  idx === 0 ? "md:pr-9 lg:pr-12" : "md:pl-9 lg:pl-12"
+                }`}
+              >
                 <div>
                   <div className="nb-mono flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)]">
-                    <span>
+                    <span className="text-[var(--accent)]">
                       Note {note.index} · {note.relatedStudy.name}
                     </span>
                     <time dateTime={note.published}>{note.publishedLabel}</time>
                   </div>
 
-                  <h3 className="mt-2.5 text-[1.25rem] font-medium leading-[1.3] text-[var(--text-ink)]">
+                  <h3 className="mt-3 text-[length:var(--text-h3)] font-medium leading-[1.24] text-[var(--text-ink)]">
                     <a
                       href={note.route}
                       onClick={(e) => handleNav(e, note.route)}
@@ -46,12 +50,12 @@ export default function NotesPreview() {
                     </a>
                   </h3>
 
-                  <p className="mt-2.5 max-w-[60ch] text-[0.96875rem] leading-[1.6] text-[var(--text-secondary)]">
+                  <p className="mt-3 max-w-[58ch] text-[1rem] leading-[1.62] text-[var(--text-secondary)]">
                     {note.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-1">
                   <a
                     href={note.route}
                     onClick={(e) => handleNav(e, note.route)}

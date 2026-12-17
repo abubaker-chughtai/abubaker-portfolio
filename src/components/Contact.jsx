@@ -231,8 +231,8 @@ export default function Contact({
         <div className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12">
           {/* Direct Channels Ledger */}
           <Reveal>
-            <div className="nb-card divide-y divide-[var(--border-hairline)] rounded-md">
-              <div className="p-5">
+            <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)]">
+              <div className="py-5">
                 <p className="nb-mono text-[var(--text-muted)]">Direct Email</p>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                   <a
@@ -253,7 +253,7 @@ export default function Contact({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-4 p-5">
+              <div className="flex items-center justify-between gap-4 py-5">
                 <div>
                   <p className="nb-mono text-[var(--text-muted)]">LinkedIn</p>
                   <p className="mt-1 text-[0.9375rem] text-[var(--text-secondary)]">
@@ -272,7 +272,7 @@ export default function Contact({
                 </a>
               </div>
 
-              <div className="flex items-center justify-between gap-4 p-5">
+              <div className="flex items-center justify-between gap-4 py-5">
                 <div>
                   <p className="nb-mono text-[var(--text-muted)]">Phone (Lahore, PK)</p>
                   <p className="mt-1 text-[0.9375rem] text-[var(--text-secondary)]">
@@ -289,7 +289,7 @@ export default function Contact({
                 </a>
               </div>
 
-              <div className="flex items-center justify-between gap-4 p-5">
+              <div className="flex items-center justify-between gap-4 py-5">
                 <div>
                   <p className="nb-mono text-[var(--text-muted)]">GitHub</p>
                   <p className="mt-1 text-[0.9375rem] text-[var(--text-secondary)]">
@@ -315,7 +315,7 @@ export default function Contact({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="nb-card rounded-md p-5 sm:p-7"
+              className="rounded-[4px] border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-6 sm:p-8"
             >
               {isKeyMissing ? (
                 <div

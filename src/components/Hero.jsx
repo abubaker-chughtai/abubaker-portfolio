@@ -3,9 +3,21 @@ import { metrics } from "../data/metrics.js";
 import { profile } from "../data/profile.js";
 import { useRouter } from "../utils/router.js";
 
-const PROOF_ITEMS = [
-  `${metrics.buildcalcs.calculators} calculators live on BuildCalcs`,
-  "Co-founder of SchoolOS AI & SkyBizz",
+const bc = metrics.buildcalcs;
+
+const MILESTONES = [
+  {
+    figure: String(bc.calculators),
+    detail: `Live calculators & ${bc.guides} guides on BuildCalcs`,
+  },
+  {
+    figure: bc.unitTestsFormatted,
+    detail: `Passing unit tests & ${bc.e2eTests} E2E checks`,
+  },
+  {
+    figure: "2",
+    detail: "Co-founded ventures: SchoolOS AI & SkyBizz",
+  },
 ];
 
 export default function Hero() {
@@ -18,12 +30,12 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" className="py-5 sm:py-8 lg:py-10">
+    <section id="top" className="py-5 sm:py-7 lg:py-8">
       <div className="nb-container">
-        <div className="grid items-center gap-7 lg:grid-cols-[1.38fr_0.62fr] lg:gap-12">
+        <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 xl:gap-16">
           <div className="min-w-0">
-            {/* Inline availability status + compact mobile portrait */}
-            <div className="flex items-center justify-between gap-3">
+            {/* Availability status + crisp mobile editorial thumbnail */}
+            <div className="flex items-center justify-between gap-4">
               <p className="inline-flex items-center gap-2 text-[0.875rem] leading-snug text-[var(--text-secondary)]">
                 <span
                   data-testid="availability-dot"
@@ -42,29 +54,30 @@ export default function Hero() {
                   height={profile.photoHeight}
                   fetchPriority="high"
                   decoding="async"
-                  className="h-12 w-12 shrink-0 rounded-md border border-[var(--border-strong)] object-cover object-[50%_18%]"
+                  className="h-14 w-14 shrink-0 rounded-[4px] border border-[var(--border-neutral)] object-cover object-[50%_16%]"
                 />
               </picture>
             </div>
 
-            {/* Identity lockup + Approved Hero Headline */}
-            <div className="mt-3.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:mt-4">
-              <span className="font-editorial text-[1.25rem] font-medium tracking-[-0.015em] text-[var(--text-ink)] sm:text-[1.375rem]">
+            {/* Identity Lockup + Commanding Editorial Headline */}
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-4">
+              <span className="font-editorial text-[1.25rem] font-medium tracking-[-0.015em] text-[var(--text-ink)] sm:text-[1.4rem]">
                 {profile.name}
               </span>
-              <span className="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">
-                /
-              </span>
-              <span className="nb-mono text-[var(--text-muted)]">
+              <span
+                className="hidden h-px w-6 bg-[var(--accent)] sm:inline-block"
+                aria-hidden="true"
+              />
+              <span className="nb-mono text-[var(--accent)]">
                 {metrics.positioning.roleTitle}
               </span>
             </div>
 
-            <h1 className="mt-1.5 max-w-[20ch] text-[length:var(--text-h1)] leading-[1.06] tracking-[-0.028em]">
+            <h1 className="mt-2 max-w-[18ch] text-[length:var(--text-hero)] leading-[1.03] tracking-[-0.03em]">
               {metrics.positioning.heroHeadline}
             </h1>
 
-            <p className="mt-3 max-w-[58ch] text-[1rem] leading-[1.58] text-[var(--text-secondary)] sm:mt-3.5 sm:text-[1.0625rem]">
+            <p className="mt-3.5 max-w-[56ch] text-[length:var(--text-lead)] leading-[1.56] text-[var(--text-secondary)] sm:mt-4">
               Full-stack engineer and product builder in Lahore. Creator of{" "}
               <a
                 href="/work/buildcalcs/"
@@ -92,34 +105,30 @@ export default function Hero() {
               .
             </p>
 
-            {/* Inline Proof Strip (clean hairline rule, zero pill clutter) */}
+            {/* Verified Engineering Milestones Ledger */}
             <ul
               aria-label="Key milestones"
-              className="mt-4 flex list-none flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-[var(--border-hairline)] py-2.5 p-0 sm:mt-4.5"
+              className="mt-4.5 grid list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-neutral)] p-0 sm:mt-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
             >
-              {PROOF_ITEMS.map((item, idx) => (
+              {MILESTONES.map((item, idx) => (
                 <li
-                  key={item}
-                  className="nb-mono flex items-center gap-4 text-[var(--text-secondary)]"
+                  key={item.detail}
+                  className={`flex items-baseline gap-3 py-2 sm:flex-col sm:gap-1 sm:py-3 ${
+                    idx === 0 ? "sm:pr-4" : idx === 1 ? "sm:px-4" : "sm:pl-4"
+                  }`}
                 >
-                  {idx > 0 ? (
-                    <span className="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">
-                      ·
-                    </span>
-                  ) : null}
-                  <span>{item}</span>
+                  <span className="font-editorial shrink-0 text-[1.25rem] font-medium leading-none tracking-[-0.02em] text-[var(--text-ink)] sm:text-[1.6rem]">
+                    {item.figure}
+                  </span>
+                  <span className="text-[0.875rem] leading-[1.35] text-[var(--text-secondary)]">
+                    {item.detail}
+                  </span>
                 </li>
               ))}
-              <li className="nb-mono flex items-center gap-4 text-[var(--text-muted)] lg:hidden">
-                <span className="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">
-                  ·
-                </span>
-                <span>Lahore, PK · BSSE · UMT</span>
-              </li>
             </ul>
 
-            {/* Unmistakable Primary & Secondary CTAs + Resume */}
-            <div className="mt-4.5 flex flex-wrap items-center gap-3 sm:mt-5">
+            {/* Unmistakable Calls to Action */}
+            <div className="mt-4.5 flex flex-wrap items-center gap-3 sm:mt-5.5">
               <a
                 href="#work"
                 onClick={(e) => handleNav(e, "/#work")}
@@ -149,9 +158,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Editorial Portrait Plate (Desktop) */}
+          {/* Unadorned Editorial Portrait (320-368px desktop width, zero AI edits) */}
           <figure className="m-0 hidden justify-self-end lg:block">
-            <div className="nb-surface w-[15rem] rounded-lg p-2.5 shadow-[var(--shadow-frame)] xl:w-[16rem]">
+            <div className="w-[20rem] xl:w-[22rem] 2xl:w-[23rem]">
               <picture className="block">
                 <source srcSet={profile.photoAvifUrl} type="image/avif" />
                 <img
@@ -161,7 +170,7 @@ export default function Hero() {
                   height={profile.photoHeight}
                   fetchPriority="high"
                   decoding="async"
-                  className="aspect-[4/5] w-full rounded-md border border-[var(--border-hairline)] object-cover object-[50%_14%]"
+                  className="aspect-[4/5] w-full rounded-[6px] border border-[var(--border-neutral)] object-cover object-[50%_14%]"
                 />
               </picture>
               <figcaption className="nb-mono mt-2.5 flex items-center justify-between border-t border-[var(--border-hairline)] pt-2 text-[var(--text-muted)]">
