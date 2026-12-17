@@ -44,7 +44,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" className="nb-hero-section py-5 sm:py-7 lg:py-8">
+    <section id="top" className="nb-hero-section">
       <div className="nb-container">
         <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 xl:gap-16">
           <div className="min-w-0">

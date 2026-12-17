@@ -34,7 +34,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, "/", false)}
-          className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[var(--text-ink)] no-underline"
+          className="inline-flex min-h-[2.75rem] shrink-0 items-center gap-2.5 whitespace-nowrap text-[var(--text-ink)] no-underline"
         >
           <span className="font-editorial text-[1.1875rem] font-medium tracking-[-0.02em] sm:text-[1.3125rem]">
             <span className="hidden min-[380px]:inline">{profile.name}</span>
@@ -42,7 +42,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {NAV_LINKS.map((item) => {
             const isActive =
               path === item.href ||
@@ -53,7 +53,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href, item.staticDoc)}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-[2.75rem] items-center rounded px-3 text-[0.9375rem] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-ink)] ${
+                className={`inline-flex min-h-[2.75rem] items-center whitespace-nowrap rounded px-2.5 text-[0.9375rem] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-ink)] xl:px-3 ${
                   isActive
                     ? "font-medium text-[var(--accent)] underline decoration-[var(--accent)] decoration-[1.5px] underline-offset-[0.38em]"
                     : "text-[var(--text-secondary)] no-underline"
@@ -65,7 +65,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={onOpenCommandMenu}
@@ -74,7 +74,10 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandMenu }) {
             className="nb-icon-btn"
           >
             <Search size={16} aria-hidden="true" />
-            <span className="nb-mono hidden text-[var(--text-muted)] sm:inline" aria-hidden="true">
+            <span
+              className="nb-mono hidden whitespace-nowrap text-[var(--text-muted)] sm:inline"
+              aria-hidden="true"
+            >
               Ctrl K
             </span>
           </button>

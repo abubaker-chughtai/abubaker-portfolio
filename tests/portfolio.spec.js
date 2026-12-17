@@ -267,12 +267,14 @@ test.describe("Portfolio Prerendering, Roles, SEO & Assets", () => {
 
 test.describe("Hero, Work Order & Responsive Widths", () => {
   for (const [w, h] of [
+    [1920, 1080],
     [1536, 640],
     [1366, 768],
     [1280, 800],
+    [768, 1024],
     [375, 812],
   ]) {
-    test(`Hero elements fit above the fold at ${w}x${h} without 'internship' in hero or broken 'real-world'`, async ({
+    test(`Hero masthead fills viewport and fits above the fold at ${w}x${h} without 'internship' or broken 'real-world'`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: w, height: h });
@@ -307,6 +309,11 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
         expect(box.y + box.height, `element bottom <= ${h}px at ${w}x${h}`).toBeLessThanOrEqual(h);
       }
 
+      const headerContact = page.locator("header").getByRole("link", { name: "Contact" });
+      await expect(headerContact).toBeVisible();
+      const hcBox = await headerContact.boundingBox();
+      expect(hcBox.x + hcBox.width, `header Contact button stays inside ${w}px width`).toBeLessThanOrEqual(w);
+
       if (w >= 1024) {
         const portrait = page.locator("section#top figure img");
         await expect(portrait).toBeVisible();
@@ -315,8 +322,35 @@ test.describe("Hero, Work Order & Responsive Widths", () => {
         expect(pBox.width, `desktop portrait width 320-380px at ${w}x${h}`).toBeLessThanOrEqual(380);
         expect(pBox.y + pBox.height, `portrait fits above fold at ${w}x${h}`).toBeLessThanOrEqual(h);
       }
+
+      const workBox = await page.locator("section#work").boundingBox();
+      expect(workBox, "Selected Work section has bounding box").toBeTruthy();
+      expect(workBox.y, `Selected Work starts after ${h}px fold at ${w}x${h}`).toBeGreaterThanOrEqual(
+        h - 1,
+      );
     });
   }
+
+  test("compact mobile viewport (320x568) lets Hero expand naturally without clipping CTAs or horizontal overflow", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+
+    const heroBox = await page.locator("section#top").boundingBox();
+    expect(heroBox.height).toBeGreaterThan(568 - 65);
+
+    for (const ctaName of [/See my work/i, /Contact me/i, /Download resume/i]) {
+      const link = page.getByRole("link", { name: ctaName });
+      await link.scrollIntoViewIfNeeded();
+      await expect(link).toBeVisible();
+    }
+  });
 
   test("Selected Work cards, compact Other work list, Engineering notes block, and product images render cleanly", async ({
     page,

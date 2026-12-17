@@ -109,6 +109,7 @@ html[data-theme="light"] {
   --space-section: clamp(3.5rem, 6vw, 5.5rem);
   --container-max: 78rem;
   --gutter: clamp(1.25rem, 3.8vw, 3.25rem);
+  --nav-height: calc(4rem + 1px);
 }
 
 html[data-theme="light"] {
@@ -637,10 +638,32 @@ dialog.nb-lightbox::backdrop {
   }
 }
 
+/* Full-viewport Editorial Masthead (expands naturally on short mobile screens without clipping) */
+.nb-hero-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+  padding-block: 1.25rem 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .nb-hero-section {
+    padding-block: 1.75rem 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nb-hero-section {
+    padding-block: clamp(1.75rem, 3.5vh, 2.75rem) clamp(2.5rem, 6vh, 4.25rem);
+  }
+}
+
 /* Height-aware desktop Hero calibration for shorter laptop viewports (e.g. 1536x640) */
 @media (min-width: 1024px) and (max-height: 740px) {
   .nb-hero-section {
-    padding-block: clamp(1rem, 2.4vh, 1.5rem);
+    padding-block: clamp(0.85rem, 2vh, 1.25rem) clamp(1.1rem, 2.8vh, 1.6rem);
   }
 
   .nb-hero-title {
