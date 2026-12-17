@@ -10,7 +10,7 @@ export default function Skills() {
           <SectionHeader
             index="05 — Stack & Capabilities"
             title="Technical stack and product capabilities."
-            copy="Grouped by where they are used across live products, SaaS architecture, and ERP workflows—no arbitrary percentages or progress bars."
+            copy="Grouped by where they are used across live products, SaaS architecture, and ERP workflows."
           />
         </Reveal>
 

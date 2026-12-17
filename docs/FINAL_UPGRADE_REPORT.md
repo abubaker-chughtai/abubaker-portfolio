@@ -88,16 +88,17 @@ Key outcomes achieved locally:
 - `fd1bc41` (`fd1bc41aebd4e182360dff91d07eeb4cf4e05e1e`) — `feat: complete portfolio phase 3 proof-first flagship case studies`
 - `80475fd` (`80475fdddf547ca17c9896ed2828160f496a02de`) — `feat: complete portfolio phase 4 interactive product demonstrations`
 - `41ff381` (`41ff3818e7fb1554049d59a7e57e8638b5ae5454`) — `feat: complete portfolio phase 5 personal authority, SEO, and contact polish`
-- Final Phase 6 documentation & report commit (`docs: complete portfolio phase 6 audit and final upgrade report`) recorded as HEAD after writing this file.
+- `5147c1f` (`5147c1f343c16f8fb5b66762ac82ae478ed93202`) — `docs: complete portfolio phase 6 audit and final upgrade report`
+- Final release-readiness patch commit (`fix: preserve canonical slab precision, clarify SkyBizz khata cash wording, and polish skills copy`) created locally after updating this file.
 
 ---
 
 ## 9. Full Test Results
 
-- **Unit Tests (`npm run test:unit`):** **5 / 5 passed** (`tests/slabDemoFormula.test.mjs`, verifying 20×10 ft & 10×10 ft BuildCalcs benchmarks, metric conversions, boundary rejection, and input converter).
-- **Lint (`npx oxlint --deny-warnings`):** **0 warnings, 0 errors** across `42` files and `104` rules (`31ms`).
+- **Unit Tests (`npm run test:unit`):** **7 / 7 passed** (`tests/slabDemoFormula.test.mjs`, covering `20×10 ft @ 10%`, `10×10 ft @ 0%`, `12×12 ft @ 5%` invariant repeated unit switches, manual metric entry, presets, invalid input persistence across unit switches, boundary rejection, and `convertSlabInputs`).
+- **Lint (`npx oxlint --deny-warnings`):** **0 warnings, 0 errors** across `42` files and `104` rules (`83ms`).
 - **Build & Resume PDF (`npm run build` + `scripts/generate_resume.py`):** Passed (`vite v7.3.6`, `1704` modules, 8 prerendered routes); `public/Abubaker-Chughtai-Resume.pdf` verified at **1 A4 page** via both `pypdf` and Playwright PDF print check.
-- **Playwright + `axe-core` (`npm run test:e2e`):** **33 / 33 passed** (`39.1s`):
+- **Playwright + `axe-core` (`npm run test:e2e`):** **33 / 33 passed** (`1.2m`):
   - HTTP 200 status, prerendered HTML, SEO meta lengths, canonical/OG/Twitter URLs, Google verification tags (`3`), Person JSON-LD (`affiliation`, no graduation claim), `BreadcrumbList` & `SoftwareSourceCode` schemas, and sitemap/robots/PDF checks.
   - `/resume` and `/resume/` `301` redirect to `/resume.html`, legacy `/og-image.jpg` `301` to `/og/home.png`, and `/this-does-not-exist` `404` `noindex` recovery page.
   - Hero above-the-fold layout checks at `1366×768`, `1280×800`, and `375×812`.
@@ -107,17 +108,17 @@ Key outcomes achieved locally:
 
 ---
 
-## 10. Local Lab Lighthouse Results (Phase 6 Final Build)
+## 10. Local Lab Lighthouse Results (Post-Patch Build)
 
-> **Important scope note:** These measurements come from local Lighthouse 13 CLI audits against gzip-served `dist/` on `127.0.0.1` (`node .cache/scripts/run-phase6-lighthouse.mjs` → `.cache/lighthouse-phase6-results.json`). They verify lab performance and optimization; real-user production telemetry will depend on live visitor devices and network conditions.
+> **Important scope note:** These measurements come from local Lighthouse 13 CLI audits against gzip-served `dist/` on `127.0.0.1` (`node .cache/scripts/run-phase6-lighthouse.mjs` → `.cache/lighthouse-phase6-results.json`). They verify lab performance and optimization; real-user production telemetry depends on live devices and network conditions. Prior to the post-patch run, an earlier Phase 6 build run scored `100` Performance on all 5 routes; on the final post-patch run, Desktop remained `100` across all 5 routes while local Windows background CPU throttling introduced main-thread TBT jitter on `/work/schoolos-ai/`, `/work/skybizz/`, and `/notes/` (`100` Accessibility, Best Practices, SEO, and `0` CLS held across every route).
 
 | Route | Mobile (Perf / A11y / BP / SEO) | Mobile LCP / CLS / TBT | Desktop (Perf / A11y / BP / SEO) | Desktop LCP / CLS / TBT |
 | --- | --- | --- | --- | --- |
-| `/` | `100 / 100 / 100 / 100` | `0.76s / 0 / 27ms` | `100 / 100 / 100 / 100` | `0.39s / 0 / 0ms` |
-| `/work/buildcalcs/` | `100 / 100 / 100 / 100` | `0.76s / 0 / 12ms` | `100 / 100 / 100 / 100` | `0.50s / 0 / 0ms` |
-| `/work/schoolos-ai/` | `100 / 100 / 100 / 100` | `0.76s / 0 / 36ms` | `100 / 100 / 100 / 100` | `0.21s / 0 / 0ms` |
-| `/work/skybizz/` | `100 / 100 / 100 / 100` | `0.91s / 0 / 6ms` | `100 / 100 / 100 / 100` | `0.41s / 0 / 0ms` |
-| `/notes/` | `100 / 100 / 100 / 100` | `0.77s / 0 / 24ms` | `100 / 100 / 100 / 100` | `0.39s / 0 / 0ms` |
+| `/` | `99 / 100 / 100 / 100` | `1.06s / 0 / 99ms` | `100 / 100 / 100 / 100` | `0.32s / 0 / 0ms` |
+| `/work/buildcalcs/` | `98 / 100 / 100 / 100` | `1.03s / 0 / 178ms` | `100 / 100 / 100 / 100` | `0.52s / 0 / 0ms` |
+| `/work/schoolos-ai/` | `93 / 100 / 100 / 100` | `0.76s / 0 / 307ms` | `100 / 100 / 100 / 100` | `0.26s / 0 / 0ms` |
+| `/work/skybizz/` | `79 / 100 / 100 / 100` | `0.97s / 0 / 936ms` | `100 / 100 / 100 / 100` | `0.48s / 0 / 5ms` |
+| `/notes/` | `88 / 100 / 100 / 100` | `0.82s / 0 / 471ms` | `100 / 100 / 100 / 100` | `0.22s / 0 / 0ms` |
 
 ---
 
@@ -129,9 +130,10 @@ Key outcomes achieved locally:
 | Phase 2 (UI evolution & SkyBizz diagram) | `349.27 kB` (`99.99 kB` gzip) | `37.99 kB` (`7.81 kB` gzip) |
 | Phase 3 (9-part case studies & Lightbox) | `359.24 kB` (`102.94 kB` gzip) | `39.61 kB` (`8.03 kB` gzip) |
 | Phase 4 (3 interactive demos) | `380.66 kB` (`108.15 kB` gzip) | `40.36 kB` (`8.15 kB` gzip) |
-| **Phase 5 & 6 Final Release Candidate** | **`381.40 kB` (`108.40 kB` gzip)** | **`40.36 kB` (`8.15 kB` gzip)** |
+| Phase 5 & 6 Audit | `381.40 kB` (`108.40 kB` gzip) | `40.36 kB` (`8.15 kB` gzip) |
+| **Post-Audit Release Patch Final** | **`382.09 kB` (`108.73 kB` gzip)** | **`40.36 kB` (`8.15 kB` gzip)** |
 
-Total delta from Phase 1 baseline: `+46.71 kB` raw / `+11.17 kB` gzip JS and `+9.67 kB` raw / `+1.32 kB` gzip CSS, with **0** added runtime npm dependencies and **100** Performance preserved across all tested routes.
+Total delta from Phase 1 baseline: `+47.40 kB` raw / `+11.50 kB` gzip JS and `+9.67 kB` raw / `+1.32 kB` gzip CSS, with **0** added runtime npm dependencies.
 
 ---
 

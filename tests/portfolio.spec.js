@@ -556,10 +556,34 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await expect(slabOutput).toContainText("1.23 cu yd");
     await expect(slabOutput).toContainText("56 bags");
 
+    // Audit reproduction: 12 x 12 ft, 4 in thick, 5% waste must stay invariant across unit switches
+    await page.getByRole("button", { name: "12 × 12 ft Shed" }).click();
+    await page.getByRole("button", { name: "5%", exact: true }).click();
+    for (const expected of ["1.87 cu yd", "84 bags", "112 bags", "7,200 lb"]) {
+      await expect(slabOutput).toContainText(expected);
+    }
+
     await page.getByRole("button", { name: "Meters / cm" }).click();
     await expect(page.getByLabel("Length (m)")).toBeVisible();
+    for (const expected of ["1.87 cu yd", "84 bags", "112 bags", "7,200 lb"]) {
+      await expect(slabOutput).toContainText(expected);
+    }
+
+    await page.getByRole("button", { name: "Feet / Inches" }).click();
+    await expect(page.getByLabel("Length (ft)")).toHaveValue("12");
+    for (const expected of ["1.87 cu yd", "84 bags", "112 bags", "7,200 lb"]) {
+      await expect(slabOutput).toContainText(expected);
+    }
+
+    await page.getByRole("button", { name: "Meters / cm" }).click();
     await page.getByLabel("Length (m)").fill("0");
     await expect(page.getByRole("alert")).toContainText("Enter a length between");
+
+    // Verify self-referential filler copy was removed from homepage Skills section
+    await page.goto("/");
+    const skillsText = await page.locator("section#skills").innerText();
+    expect(skillsText.toLowerCase()).not.toContain("arbitrary percentages");
+    expect(skillsText.toLowerCase()).not.toContain("progress bars");
 
     // 2. SkyBizz interactive synthetic-data workflow stepper
     await page.goto("/work/skybizz/", { waitUntil: "networkidle" });
@@ -572,11 +596,13 @@ test.describe("Keyboard Command Menu, Theme Persistence & Contact Form", () => {
     await sbDemo.getByRole("button", { name: /Next step/i }).click();
     await expect(sbState).toContainText("Rs. 1,100 / carton");
     await sbDemo.getByRole("button", { name: /Next step/i }).click();
+    await expect(sbState).toContainText("Rs. 7,500 (Approved credit)");
     await sbDemo.getByRole("button", { name: /Next step/i }).click();
     await expect(sbState).toContainText("Rs. 11,500 (+Rs. 7,500)");
 
     await sbDemo.getByRole("button", { name: "Cash Sale" }).click();
-    await expect(sbState).toContainText("Rs. 4,000 (Settled in cash)");
+    await expect(sbState).toContainText("Rs. 7,500 (Paid in cash)");
+    await expect(sbState).toContainText("Rs. 4,000 (unchanged — new bill paid in cash)");
 
     // 3. SchoolOS AI explanatory RLS boundary explorer
     await page.goto("/work/schoolos-ai/", { waitUntil: "networkidle" });

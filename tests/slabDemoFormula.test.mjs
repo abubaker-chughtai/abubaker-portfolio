@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateSlabDemo, convertSlabInputs } from "../src/utils/slabDemoFormula.js";
+import {
+  calculateSlabDemo,
+  convertSlabInputs,
+  createSlabState,
+  evaluateSlabState,
+  switchSlabUnitSystem,
+  updateSlabField,
+} from "../src/utils/slabDemoFormula.js";
 
 test("matches verified BuildCalcs benchmark: 20x10 ft slab, 4 in thick, 10% waste", () => {
   const res = calculateSlabDemo({
@@ -40,19 +47,94 @@ test("matches BuildCalcs Part 3E benchmark: 10x10 ft slab, 4 in thick, 0% waste"
   assert.equal(res.bags40Lb, 112);
 });
 
-test("handles metric conversion consistently with imperial benchmark", () => {
-  const metric = calculateSlabDemo({
+test("reproduction 12x12 ft, 4 in, 5% waste preserves exact outputs across repeated unit switches", () => {
+  let state = createSlabState({
+    unitSystem: "imperial",
+    lengthFt: 12,
+    widthFt: 12,
+    thicknessIn: 4,
+    wastePercent: 5,
+  });
+
+  const baseline = evaluateSlabState(state);
+  assert.equal(baseline.valid, true);
+  assert.equal(baseline.cubicYards, 1.87);
+  assert.equal(baseline.bags80Lb, 84);
+  assert.equal(baseline.bags60Lb, 112);
+  assert.equal(baseline.curedWeightLbs, 7200);
+
+  // Switch repeatedly imperial -> metric -> imperial -> metric -> imperial
+  for (const nextUnit of ["metric", "imperial", "metric", "imperial"]) {
+    state = switchSlabUnitSystem(state, nextUnit);
+    const evaluated = evaluateSlabState(state);
+    assert.equal(evaluated.valid, true);
+    assert.equal(evaluated.cubicYards, 1.87);
+    assert.equal(evaluated.bags80Lb, 84);
+    assert.equal(evaluated.bags60Lb, 112);
+    assert.equal(evaluated.curedWeightLbs, 7200);
+  }
+
+  assert.deepEqual(state.display, { length: "12", width: "12", thickness: "4" });
+});
+
+test("manual metric edit updates canonical values accurately and stays stable on unit switches", () => {
+  let state = createSlabState({
     unitSystem: "metric",
-    length: 6.096, // 20 ft
-    width: 3.048, // 10 ft
-    thickness: 10.16, // 4 in
+    lengthFt: 10,
+    widthFt: 10,
+    thicknessIn: 4,
     wastePercent: 10,
   });
 
-  assert.equal(metric.valid, true);
-  assert.equal(metric.cubicYards, 2.72);
-  assert.equal(metric.bags80Lb, 123);
-  assert.equal(metric.bags60Lb, 163);
+  // Manually enter exact metric equivalent of 20x10 ft @ 4 in
+  state = updateSlabField(state, "length", "6.096");
+  state = updateSlabField(state, "width", "3.048");
+  state = updateSlabField(state, "thickness", "10.16");
+
+  const metricRes = evaluateSlabState(state);
+  assert.equal(metricRes.valid, true);
+  assert.equal(metricRes.cubicYards, 2.72);
+  assert.equal(metricRes.bags80Lb, 123);
+  assert.equal(metricRes.bags60Lb, 163);
+  assert.equal(metricRes.curedWeightLbs, 10000);
+
+  state = switchSlabUnitSystem(state, "imperial");
+  assert.deepEqual(state.display, { length: "20", width: "10", thickness: "4" });
+  const backRes = evaluateSlabState(state);
+  assert.equal(backRes.cubicYards, 2.72);
+  assert.equal(backRes.bags80Lb, 123);
+  assert.equal(backRes.bags60Lb, 163);
+});
+
+test("presets and invalid manual inputs preserve error state across unit switches", () => {
+  let state = createSlabState({
+    unitSystem: "imperial",
+    lengthFt: 12,
+    widthFt: 12,
+    thicknessIn: 4,
+    wastePercent: 10,
+  });
+  const shed10 = evaluateSlabState(state);
+  assert.equal(shed10.valid, true);
+  assert.equal(shed10.cubicYards, 1.96);
+  assert.equal(shed10.bags80Lb, 88);
+  assert.equal(shed10.bags60Lb, 118);
+
+  state = updateSlabField(state, "length", "0");
+  let invalidEval = evaluateSlabState(state);
+  assert.equal(invalidEval.valid, false);
+  assert.ok(invalidEval.errors.length);
+
+  state = switchSlabUnitSystem(state, "metric");
+  invalidEval = evaluateSlabState(state);
+  assert.equal(invalidEval.valid, false);
+  assert.ok(invalidEval.errors.length);
+  assert.equal(state.display.length, "0");
+
+  state = updateSlabField(state, "length", "3.048");
+  const recovered = evaluateSlabState(state);
+  assert.equal(recovered.valid, true);
+  assert.equal(recovered.areaSqFt, 120);
 });
 
 test("rejects zero, negative, non-numeric, and out-of-range inputs cleanly", () => {
@@ -87,7 +169,7 @@ test("rejects zero, negative, non-numeric, and out-of-range inputs cleanly", () 
   assert.ok(oversizedMetric.errors.length);
 });
 
-test("convertSlabInputs preserves equivalent values between imperial and metric", () => {
+test("convertSlabInputs keeps backward-compatible pure helper behavior", () => {
   const toMetric = convertSlabInputs(
     { unitSystem: "imperial", length: "20", width: "10", thickness: "4" },
     "metric",
@@ -96,10 +178,4 @@ test("convertSlabInputs preserves equivalent values between imperial and metric"
   assert.equal(toMetric.length, "6.1");
   assert.equal(toMetric.width, "3.05");
   assert.equal(toMetric.thickness, "10.2");
-
-  const backToImp = convertSlabInputs(toMetric, "imperial");
-  assert.equal(backToImp.unitSystem, "imperial");
-  assert.equal(backToImp.length, "20.01");
-  assert.equal(backToImp.width, "10.01");
-  assert.equal(backToImp.thickness, "4");
 });

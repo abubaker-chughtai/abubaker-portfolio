@@ -31,7 +31,7 @@ const STEPS = [
     code: "04 · Customer Khata Ledger",
     title: "Receivable balance reconciled",
     summary:
-      "Customer ledger updates immediately based on settlement mode: Approved Credit adds Rs. 7,500 to Sample Trader Account (Rs. 4,000 opening -> Rs. 11,500); Cash leaves khata at Rs. 4,000.",
+      "Customer ledger updates immediately based on settlement mode: Approved Credit adds Rs. 7,500 to Sample Trader Account (Rs. 4,000 opening -> Rs. 11,500); Cash settles the new Rs. 7,500 invoice immediately, leaving the prior Rs. 4,000 receivable unchanged.",
     rule: "Previous balance + bill - payment received keeps shop khata exact without evening paper totals.",
   },
 ];
@@ -48,14 +48,14 @@ export default function SkyBizzWorkflowDemo() {
     stepIdx < 2
       ? "Not billed yet"
       : paymentMode === "credit"
-        ? "Rs. 7,500 (Credit)"
-        : "Rs. 7,500 (Cash paid)";
+        ? "Rs. 7,500 (Approved credit)"
+        : "Rs. 7,500 (Paid in cash)";
   const khataBalance =
     stepIdx < 3
       ? "Rs. 4,000 opening"
       : paymentMode === "credit"
         ? "Rs. 11,500 (+Rs. 7,500)"
-        : "Rs. 4,000 (Settled in cash)";
+        : "Rs. 4,000 (unchanged — new bill paid in cash)";
 
   return (
     <div

@@ -1,44 +1,53 @@
 import { useId, useState } from "react";
 import { ArrowUpRight, Calculator } from "lucide-react";
-import { calculateSlabDemo, convertSlabInputs } from "../utils/slabDemoFormula.js";
+import {
+  createSlabState,
+  evaluateSlabState,
+  switchSlabUnitSystem,
+  updateSlabField,
+} from "../utils/slabDemoFormula.js";
 
 const PRESETS = [
-  { label: "20 × 10 ft Patio", unitSystem: "imperial", length: "20", width: "10", thickness: "4", wastePercent: 10 },
-  { label: "10 × 10 ft Pad", unitSystem: "imperial", length: "10", width: "10", thickness: "4", wastePercent: 0 },
-  { label: "12 × 12 ft Shed", unitSystem: "imperial", length: "12", width: "12", thickness: "4", wastePercent: 10 },
+  { label: "20 × 10 ft Patio", lengthFt: 20, widthFt: 10, thicknessIn: 4, wastePercent: 10 },
+  { label: "10 × 10 ft Pad", lengthFt: 10, widthFt: 10, thicknessIn: 4, wastePercent: 0 },
+  { label: "12 × 12 ft Shed", lengthFt: 12, widthFt: 12, thicknessIn: 4, wastePercent: 10 },
 ];
 
 const WASTE_OPTIONS = [0, 5, 10];
 
 export default function ConcreteSlabDemo() {
   const uid = useId();
-  const [inputs, setInputs] = useState({
-    unitSystem: "imperial",
-    length: "20",
-    width: "10",
-    thickness: "4",
-    wastePercent: 10,
-  });
+  const [slabState, setSlabState] = useState(() =>
+    createSlabState({
+      unitSystem: "imperial",
+      lengthFt: 20,
+      widthFt: 10,
+      thicknessIn: 4,
+      wastePercent: 10,
+    }),
+  );
 
-  const result = calculateSlabDemo(inputs);
+  const result = evaluateSlabState(slabState);
 
   const handleUnitChange = (nextUnit) => {
-    setInputs((prev) => convertSlabInputs(prev, nextUnit));
+    setSlabState((prev) => switchSlabUnitSystem(prev, nextUnit));
   };
 
   const handlePreset = (preset) => {
-    setInputs({
-      unitSystem: preset.unitSystem,
-      length: preset.length,
-      width: preset.width,
-      thickness: preset.thickness,
-      wastePercent: preset.wastePercent,
-    });
+    setSlabState((prev) =>
+      createSlabState({
+        unitSystem: prev.unitSystem,
+        lengthFt: preset.lengthFt,
+        widthFt: preset.widthFt,
+        thicknessIn: preset.thicknessIn,
+        wastePercent: preset.wastePercent,
+      }),
+    );
   };
 
-  const lenLabel = inputs.unitSystem === "metric" ? "Length (m)" : "Length (ft)";
-  const widLabel = inputs.unitSystem === "metric" ? "Width (m)" : "Width (ft)";
-  const thkLabel = inputs.unitSystem === "metric" ? "Thickness (cm)" : "Thickness (in)";
+  const lenLabel = slabState.unitSystem === "metric" ? "Length (m)" : "Length (ft)";
+  const widLabel = slabState.unitSystem === "metric" ? "Width (m)" : "Width (ft)";
+  const thkLabel = slabState.unitSystem === "metric" ? "Thickness (cm)" : "Thickness (in)";
 
   const lenErrId = `${uid}-len-err`;
   const widErrId = `${uid}-wid-err`;
@@ -77,13 +86,17 @@ export default function ConcreteSlabDemo() {
 
       {/* Controls: Unit toggle + Quick Presets */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Measurement units" className="inline-flex rounded-md border border-[var(--border-strong)] bg-[var(--bg-paper)] p-0.5">
+        <div
+          role="group"
+          aria-label="Measurement units"
+          className="inline-flex rounded-md border border-[var(--border-strong)] bg-[var(--bg-paper)] p-0.5"
+        >
           <button
             type="button"
-            aria-pressed={inputs.unitSystem === "imperial"}
+            aria-pressed={slabState.unitSystem === "imperial"}
             onClick={() => handleUnitChange("imperial")}
             className={`min-h-[2.75rem] cursor-pointer rounded px-3 nb-mono transition-colors ${
-              inputs.unitSystem === "imperial"
+              slabState.unitSystem === "imperial"
                 ? "bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
                 : "bg-transparent text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
             }`}
@@ -92,10 +105,10 @@ export default function ConcreteSlabDemo() {
           </button>
           <button
             type="button"
-            aria-pressed={inputs.unitSystem === "metric"}
+            aria-pressed={slabState.unitSystem === "metric"}
             onClick={() => handleUnitChange("metric")}
             className={`min-h-[2.75rem] cursor-pointer rounded px-3 nb-mono transition-colors ${
-              inputs.unitSystem === "metric"
+              slabState.unitSystem === "metric"
                 ? "bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
                 : "bg-transparent text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
             }`}
@@ -128,10 +141,10 @@ export default function ConcreteSlabDemo() {
             id={`${uid}-len`}
             type="number"
             step="any"
-            value={inputs.length}
+            value={slabState.display.length}
             aria-invalid={Boolean(result.errors.length)}
             aria-describedby={result.errors.length ? lenErrId : undefined}
-            onChange={(e) => setInputs((prev) => ({ ...prev, length: e.target.value }))}
+            onChange={(e) => setSlabState((prev) => updateSlabField(prev, "length", e.target.value))}
             className="nb-input mt-1.5"
           />
           {result.errors.length ? (
@@ -149,10 +162,10 @@ export default function ConcreteSlabDemo() {
             id={`${uid}-wid`}
             type="number"
             step="any"
-            value={inputs.width}
+            value={slabState.display.width}
             aria-invalid={Boolean(result.errors.width)}
             aria-describedby={result.errors.width ? widErrId : undefined}
-            onChange={(e) => setInputs((prev) => ({ ...prev, width: e.target.value }))}
+            onChange={(e) => setSlabState((prev) => updateSlabField(prev, "width", e.target.value))}
             className="nb-input mt-1.5"
           />
           {result.errors.width ? (
@@ -170,10 +183,10 @@ export default function ConcreteSlabDemo() {
             id={`${uid}-thk`}
             type="number"
             step="any"
-            value={inputs.thickness}
+            value={slabState.display.thickness}
             aria-invalid={Boolean(result.errors.thickness)}
             aria-describedby={result.errors.thickness ? thkErrId : undefined}
-            onChange={(e) => setInputs((prev) => ({ ...prev, thickness: e.target.value }))}
+            onChange={(e) => setSlabState((prev) => updateSlabField(prev, "thickness", e.target.value))}
             className="nb-input mt-1.5"
           />
           {result.errors.thickness ? (
@@ -196,10 +209,10 @@ export default function ConcreteSlabDemo() {
               <button
                 key={pct}
                 type="button"
-                aria-pressed={inputs.wastePercent === pct}
-                onClick={() => setInputs((prev) => ({ ...prev, wastePercent: pct }))}
+                aria-pressed={slabState.wastePercent === pct}
+                onClick={() => setSlabState((prev) => ({ ...prev, wastePercent: pct }))}
                 className={`min-h-[2.875rem] cursor-pointer rounded border px-2 nb-mono transition-colors ${
-                  inputs.wastePercent === pct
+                  slabState.wastePercent === pct
                     ? "border-[var(--text-ink)] bg-[var(--text-ink)] font-medium text-[var(--bg-surface)]"
                     : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]"
                 }`}
